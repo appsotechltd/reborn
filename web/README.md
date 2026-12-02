@@ -3,7 +3,10 @@
 The Reborn website: public, server-rendered pages for every idea card, source and topic
 (readable by search engines and link previews), plus signed-in features (stashes, review,
 quizzes, the AI guide, contributions, moderation) that run in the browser against the same
-Go API (`../backend`, documented in `../docs/API.md`).
+API (`../api-worker` on Cloudflare Workers, documented in `../docs/API.md`).
+
+Live at https://iamreborn.app on Cloudflare Workers (built with OpenNext), with the API at
+https://api.iamreborn.app and media at https://media.iamreborn.app.
 
 Built with Next.js 16 (App Router, React Server Components), TypeScript (strict) and
 Tailwind CSS 4. Tests use Vitest + Testing Library.
@@ -23,7 +26,7 @@ The API must be running (by default at `http://localhost:8080`, see the reposito
 
 | Variable | Used by | Default | Notes |
 |---|---|---|---|
-| `API_URL` | server (RSC pages, sitemap) | `http://localhost:8080` | Read at request time. In Docker this is usually an internal hostname such as `http://api:8080`. |
+| `API_URL` | server (RSC pages, sitemap) | `http://localhost:8080` | Read at request time. Production: `https://api.iamreborn.app` (wrangler.jsonc). |
 | `NEXT_PUBLIC_API_URL` | browser (signed-in features, "load more") | `http://localhost:8080` | **Inlined at build time.** Must be reachable from users' browsers and allowed by the API's CORS settings. |
 | `SITE_URL` | canonical URLs, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` | `http://localhost:3000` | Set to the public origin (no trailing slash). Read when pages render; statically built pages pick it up at build time. |
 
@@ -37,24 +40,34 @@ page, drawn by `lib/og-image.tsx`), with `app/opengraph-image.tsx` as the site-w
 canonical URLs, JSON-LD (Article, Book, Person, CollectionPage, BreadcrumbList) and a sitemap of
 every card, book, author, topic and summary.
 
-### Moving to a custom domain
+### Domain
 
-Everything public is built from one setting per app, so a domain change is configuration only:
+The site runs on `iamreborn.app` (with `www.iamreborn.app` redirecting to it). Everything public is
+built from `SITE_URL` (wrangler.jsonc), so canonicals, previews, the sitemap and robots.txt follow
+it. Submit `https://iamreborn.app/sitemap.xml` in Google Search Console.
 
-1. Point the domain at the Render web service and add it there as a custom domain.
-2. Set `SITE_URL` on the web service (render.yaml) to `https://<domain>` and redeploy. Canonicals,
-   previews, the sitemap and robots.txt all follow.
-3. Set `WEB_BASE_URL` on the API service (password reset and invite links) and the `WEB_BASE_URL`
-   repository variable used by the APK workflow (links shared from the app), then build a new APK.
-4. Add the domain to Google Search Console and submit `https://<domain>/sitemap.xml`. Keep the old
-   onrender.com address redirecting to the new domain so shared links keep working.
+## Hosting on Cloudflare
+
+`wrangler.jsonc` describes the Worker: custom domains, the Images binding that turns pictures into
+1200×630 JPEG link previews (`lib/og-media.ts`), and the R2 bucket `reborn-next-cache` that keeps
+rendered pages for ISR (`open-next.config.ts`). Deploys run from GitHub Actions
+(`.github/workflows/deploy.yml`) on every push to `main` that touches `web/`, or by hand:
+
+```bash
+SITE_URL=https://iamreborn.app API_URL=https://api.iamreborn.app NEXT_PUBLIC_API_URL=https://api.iamreborn.app \
+  CLOUDFLARE_API_TOKEN=... npm run deploy
+```
+
+Deploy the API first when a change needs both: the build prerenders pages from the live API.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Production build (`output: "standalone"`) |
+| `npm run build` | Production build (Next.js) |
+| `npm run preview` | Build for Workers and run it locally in workerd |
+| `npm run deploy` | Build for Workers and deploy to Cloudflare |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint (Next.js core-web-vitals + TypeScript config) |
 | `npm run typecheck` | `tsc --noEmit` |

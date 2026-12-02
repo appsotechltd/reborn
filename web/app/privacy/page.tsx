@@ -58,8 +58,9 @@ export default function PrivacyPage() {
       <h2 className="mt-8 font-serif text-xl font-semibold">Who we share it with</h2>
       <p className="mt-3">Only with the services that run Reborn for us, and only what they need:</p>
       <ul className="mt-3 list-disc space-y-2 pl-6">
-        <li>Render (hosting of our servers and database, in the EU).</li>
-        <li>Cloudflare R2 (storage for audio, images and videos).</li>
+        <li>Cloudflare (hosting of our website, servers and database, with the database kept in western Europe;
+          storage for audio, images and videos; search; and the account emails we send, such as welcome and password
+          reset emails).</li>
         <li>OpenAI (Reborn AI replies, voice-to-text and AI images or audio you ask for). OpenAI does not use this data
           to train its models.</li>
         <li>Google Firebase Cloud Messaging and Apple Push Notification service (notifications).</li>

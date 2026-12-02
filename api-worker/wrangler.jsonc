@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reborn-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "3ef21b9c930e1dd6ce5711b728b97b79",
+  "routes": [{ "pattern": "api.iamreborn.app", "custom_domain": true }],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "reborn", "database_id": "60d3eb7e-9fc0-4629-aa5a-3cad4097e939", "migrations_dir": "migrations" }
+  ],
+  "vectorize": [{ "binding": "VECTORS", "index_name": "reborn-cards" }],
+  "ai": { "binding": "AI" },
+  "send_email": [{ "name": "EMAIL" }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "WEB_BASE_URL": "https://iamreborn.app",
+    "MEDIA_BASE_URL": "https://media.iamreborn.app",
+    "CORS_ORIGINS": "https://iamreborn.app,https://www.iamreborn.app",
+    "MAIL_FROM": "hello@iamreborn.app",
+    "MAIL_FROM_NAME": "Reborn",
+    "EMBED_MODEL": "@cf/baai/bge-m3",
+    "AI_MONTHLY_UNITS": "250",
+    "GIFT_COMMISSION_PERCENT": "30",
+    "STORE_FEE_PERCENT": "15"
+  }
+  // JWT_SECRET is a secret: wrangler secret put JWT_SECRET
+}

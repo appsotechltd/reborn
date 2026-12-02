@@ -18,7 +18,7 @@ ARG SITE_URL=http://localhost:3000
 # Optional: point at a reachable API to prebuild card/source pages. When it is
 # unreachable the build still succeeds and pages render on first request.
 ARG API_URL=http://localhost:8080
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL SITE_URL=$SITE_URL API_URL=$API_URL NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL SITE_URL=$SITE_URL API_URL=$API_URL NEXT_TELEMETRY_DISABLED=1 NEXT_OUTPUT=standalone
 RUN npm run build
 
 FROM node:22-alpine AS run

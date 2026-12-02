@@ -1,42 +1,58 @@
 # Deploying Reborn
 
-## Free: Render
+## Cloudflare (live)
 
-[`render.yaml`](../render.yaml) describes everything on Render's free plan, in Frankfurt:
+Reborn runs entirely on Cloudflare, in the account that holds the `iamreborn.app` zone
+(Workers Paid plan):
 
-| Service | What it is |
-|---|---|
-| `reborn-db` | Postgres 16 with pgvector |
-| `reborn-redis` | Render Key Value (Redis) for caching and rate limits |
-| `reborn-api` | The Go API, built from [`deploy/api.Dockerfile`](../deploy/api.Dockerfile). The card library is baked in and imported on every start |
-| `reborn-web` | The Next.js site, built from [`web/Dockerfile`](../web/Dockerfile) |
+| Piece | Where | What it is |
+|---|---|---|
+| Website | https://iamreborn.app (`www` redirects) | `web/`, Next.js on Workers via OpenNext. Pages are cached in R2 (`reborn-next-cache`) and refreshed every 10 minutes |
+| API | https://api.iamreborn.app | `api-worker/`, a TypeScript Worker (Hono) with the same endpoints as the Go API |
+| Database | D1 `reborn` (western Europe) | Schema in `api-worker/migrations/`; full-text search with FTS5 |
+| Meaning search | Vectorize `reborn-cards` + Workers AI (`@cf/baai/bge-m3`) | Card embeddings, filtered by topic |
+| Media | https://media.iamreborn.app | R2 bucket `reborn-media` (audio, pictures, explainer videos) |
+| Email | Cloudflare Email Sending from `hello@iamreborn.app` | Welcome, password reset and password changed emails |
 
-In the Render dashboard: **New > Blueprint**, pick this repository, paste the four `R2_*`
-values (so the API can see which explainer videos are in the bucket), and **Apply**.
-`OPENAI_API_KEY` and `ANTHROPIC_API_KEY` can stay empty: Reborn AI and the guide are then off.
+### Deploying
 
-Things to know about the free plan:
+`.github/workflows/deploy.yml` deploys on every push to `main`: the API when `api-worker/` or
+`content/` changes (applying new D1 migrations, reloading the card library and embedding new
+cards), then the website when `web/` changes. It needs the repository secret
+`CLOUDFLARE_API_TOKEN` (the "Reborn Token": Workers, D1, Vectorize, Workers AI, R2, DNS and Email
+Sending on the iamreborn.app account). Without it the workflow skips.
 
-- Web services sleep after 15 minutes without traffic; the next request wakes them in about a minute.
-- The free Postgres expires 30 days after it is created. To keep the data, create a free
-  database on Neon or Supabase (both support pgvector) and set `DATABASE_URL` on `reborn-api`
-  to its connection string (with `sslmode=require`).
-- Render added a suffix to the URLs (the names were taken): the live site is
-  https://reborn-web-8xy4.onrender.com and the API https://reborn-api-wpd5.onrender.com. If they
-  change again, update `WEB_BASE_URL`
-  on the API, `NEXT_PUBLIC_API_URL`, `API_URL` and `SITE_URL` on the web service, and
-  redeploy `reborn-web` (`NEXT_PUBLIC_API_URL` is baked in at build time).
+By hand, from `api-worker/`:
+
+```sh
+export CLOUDFLARE_API_TOKEN=...
+npx wrangler d1 migrations apply reborn --remote
+npm run seed:sql > seed.sql && npx wrangler d1 execute reborn --remote --yes --file seed.sql
+npm run embed          # embeds cards that are new or changed
+npm run deploy
+```
+
+then `npm run deploy` in `web/` (see `web/README.md`). Deploy the API first: the website build
+prerenders pages from the live API.
+
+Secrets: the API's `JWT_SECRET` is set with `wrangler secret put JWT_SECRET` (changing it signs
+everyone out). Payments, Reborn AI (OpenAI), the guide (Anthropic) and push notifications are not
+connected on Cloudflare yet; those endpoints answer `*_unavailable` as the Go API did without keys.
+
+Costs on Workers Paid ($5/month, already paid): D1, Vectorize, Workers AI embeddings, R2 and email
+all fit in the included amounts at today's size. Link-preview pictures use Cloudflare Images
+transformations: 5,000 a month are included, then $0.50 per 1,000.
 
 ## Android test APK
 
-The **Android test build** workflow builds a release APK against the hosted API and
-publishes it as the `apk-latest` release on GitHub. It runs on every push to `main` that
-touches `app/`, or by hand from the Actions tab. Set the repository variables
-`API_BASE_URL` and `WEB_BASE_URL` if the hosted URLs differ from the defaults.
+Release builds point at `https://api.iamreborn.app` and `https://iamreborn.app` by default
+(`app/lib/src/api/api_client.dart`); pass `--dart-define=API_BASE_URL=...` and
+`--dart-define=WEB_BASE_URL=...` to build against another server. See
+`app/android/PLAY_RELEASE.md` for Play Store builds.
 
 ## Your own server
 
-On any machine with Docker (for example a VPS), the repo's `docker-compose.yml` runs the
+The original Go API (`backend/`) still works on Postgres. On any machine with Docker (for example a VPS), the repo's `docker-compose.yml` runs the
 full stack, including Kokoro for Reborn AI's voice:
 
 ```sh

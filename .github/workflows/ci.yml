@@ -43,6 +43,25 @@ jobs:
         run: go run ./cmd/reborn validate ../content/library
       - run: go build ./cmd/reborn
 
+  api-worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api-worker/package-lock.json
+      - run: npm ci
+      - run: npm run build:media
+      - run: npm run typecheck
+      - run: npm test
+      - name: Seed SQL builds from the library
+        run: npm run --silent seed:sql > /dev/null
+
   web:
     runs-on: ubuntu-latest
     defaults:

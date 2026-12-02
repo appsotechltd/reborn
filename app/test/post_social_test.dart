@@ -160,7 +160,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       sharer.shared.single,
-      '${sampleCard().title}\nhttps://reborn.app/ideas/$postId',
+      '${sampleCard().title}\nhttps://iamreborn.app/ideas/$postId',
     );
     expect(server.called('POST /v1/posts/$postId/share').single.body, {
       'channel': 'native',

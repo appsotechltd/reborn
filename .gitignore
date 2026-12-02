@@ -1,1 +1,8 @@
 dump.rdb
+web/.open-next/
+api-worker/node_modules/
+api-worker/.wrangler/
+api-worker/.dev.vars
+*.dev.vars
+api-worker/src/generated/
+web/.wrangler/
