@@ -16,6 +16,7 @@
   "observability": { "enabled": true },
   "vars": {
     "SITE_URL": "https://iamreborn.app",
+    "CONTACT_EMAIL": "hello@iamreborn.app",
     "API_URL": "https://api.iamreborn.app",
     "NEXT_PUBLIC_API_URL": "https://api.iamreborn.app"
   }
