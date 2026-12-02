@@ -54,6 +54,6 @@ Reborn is not a substitute for medical, legal or financial advice. Cards about g
 
 - App icon 512 x 512: icon-512.png
 - Feature graphic 1024 x 500: feature-graphic-1024x500.png
-- Phone screenshots 1080 x 1920: screenshots/
+- Phone screenshots 1080 x 1920: screenshots/ ("Lit moments": candlelit photos of people + the app screen; redraw with `node app/tool/play_store_screens.js` from photos/ and raw/)
 
 Regenerate the icon and feature graphic with `node app/tool/play_store_graphics.js`.
