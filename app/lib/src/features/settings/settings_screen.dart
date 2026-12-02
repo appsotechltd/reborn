@@ -211,6 +211,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   const BlockedList(),
                   const SizedBox(height: 16),
                   const Divider(),
+                  ListTile(
+                    key: const ValueKey('privacy-policy'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: const Text('Privacy policy'),
+                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    onTap: () => openExternal(context, webLink('/privacy')),
+                  ),
+                  const Divider(),
                   const SizedBox(height: 8),
                   Text(
                     'Delete account',
