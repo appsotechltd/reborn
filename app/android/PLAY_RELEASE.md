@@ -25,9 +25,12 @@ PC). If the upload key is lost, ask Google Play support for an upload key reset.
 Shorebird builds the AAB with its own Flutter engine so later Dart-only fixes can
 ship as over-the-air patches without a Play review.
 
-One-time: `shorebird login` (or set `SHOREBIRD_TOKEN` from `shorebird login:ci`),
-then `shorebird init` in `app/` (writes `shorebird.yaml` with the app id and adds
-it to the pubspec assets).
+Already set up: `app/shorebird.yaml` holds the Reborn app id in the owner's
+Shorebird organization. Sign in with `shorebird login`, or set `SHOREBIRD_TOKEN`
+to a service-account API key (console.shorebird.dev, Settings, Service accounts;
+the "reborn-release" account has App manager rights).
+
+Release 1.0.0+1 was published on 2026-12-02.
 
 New release (needs a Play upload, bump the build number each time):
 
