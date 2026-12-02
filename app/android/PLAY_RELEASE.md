@@ -38,8 +38,8 @@ New release (needs a Play upload, bump the build number each time):
 cd app
 shorebird release android --flutter-version=3.50.1 -- \
   --build-number=<n> \
-  --dart-define=API_BASE_URL=https://reborn-api-wpd5.onrender.com \
-  --dart-define=WEB_BASE_URL=https://reborn-web-8xy4.onrender.com
+  --dart-define=API_BASE_URL=https://api.iamreborn.app \
+  --dart-define=WEB_BASE_URL=https://iamreborn.app
 # -> build/app/outputs/bundle/release/app-release.aab  (upload to Play)
 ```
 
