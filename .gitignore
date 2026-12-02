@@ -5,3 +5,4 @@ api-worker/.wrangler/
 api-worker/.dev.vars
 *.dev.vars
 api-worker/src/generated/
+web/.wrangler/

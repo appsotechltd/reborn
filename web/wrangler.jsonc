@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reborn-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "account_id": "3ef21b9c930e1dd6ce5711b728b97b79",
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "routes": [
+    { "pattern": "iamreborn.app", "custom_domain": true },
+    { "pattern": "www.iamreborn.app", "custom_domain": true }
+  ],
+  "images": { "binding": "IMAGES" },
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "reborn-next-cache" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "reborn-web" }],
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_URL": "https://iamreborn.app",
+    "API_URL": "https://api.iamreborn.app",
+    "NEXT_PUBLIC_API_URL": "https://api.iamreborn.app"
+  }
+}

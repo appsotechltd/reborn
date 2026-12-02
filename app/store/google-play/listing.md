@@ -46,9 +46,9 @@ Reborn is not a substitute for medical, legal or financial advice. Cards about g
 ## Contact details
 
 - Email: (Moses to choose; Play shows it publicly)
-- Website: https://reborn-web-8xy4.onrender.com (switch to the custom domain once bought)
-- Privacy policy: https://reborn-web-8xy4.onrender.com/privacy
-- Account deletion URL (Data safety form): https://reborn-web-8xy4.onrender.com/delete-account
+- Website: https://iamreborn.app
+- Privacy policy: https://iamreborn.app/privacy
+- Account deletion URL (Data safety form): https://iamreborn.app/delete-account
 
 ## Graphics (in this folder)
 

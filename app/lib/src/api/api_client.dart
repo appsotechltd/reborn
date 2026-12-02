@@ -10,7 +10,7 @@ import 'models.dart';
 /// Base URL of the Reborn API, from `--dart-define=API_BASE_URL=...`.
 const String apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
-  defaultValue: 'http://localhost:8080',
+  defaultValue: 'https://api.iamreborn.app',
 );
 
 /// Resolves a media URL from the API (explainer videos and posters): absolute
@@ -25,7 +25,7 @@ String resolveMediaUrl(String url, [String base = apiBaseUrl]) {
 /// Shared links and password reset pages live here.
 const String webBaseUrl = String.fromEnvironment(
   'WEB_BASE_URL',
-  defaultValue: 'https://reborn.app',
+  defaultValue: 'https://iamreborn.app',
 );
 
 /// A page on the Reborn website, such as `/privacy`.

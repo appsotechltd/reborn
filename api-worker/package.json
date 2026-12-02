@@ -5,6 +5,7 @@
   "scripts": {
     "build:media": "node scripts/build-media.mjs",
     "seed:sql": "node scripts/seed-sql.mjs",
+    "embed": "node scripts/embed.mjs",
     "dev": "npm run build:media && wrangler dev",
     "deploy": "npm run build:media && wrangler deploy",
     "typecheck": "tsc --noEmit",

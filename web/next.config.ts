@@ -6,7 +6,8 @@ import type { NextConfig } from "next";
 // first visit to an un-prebuilt URL blocks until real content is ready (good
 // for crawlers and link previews), and unknown ids return a real 404.
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Cloudflare (OpenNext) builds the normal output; the Docker image (Dockerfile) asks for standalone.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   poweredByHeader: false,
   turbopack: {
     rules: {
@@ -15,6 +16,17 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // www.iamreborn.app serves the same Worker; send it to the main address so links have one home.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.iamreborn.app" }],
+        destination: "https://iamreborn.app/:path*",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

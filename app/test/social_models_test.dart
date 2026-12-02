@@ -180,7 +180,7 @@ void main() {
       postShareText(sampleCard()),
       '${sampleCard().title}\n$webBaseUrl/ideas/meditations-marcus-aurelius--01',
     );
-    expect(webBaseUrl, 'https://reborn.app');
+    expect(webBaseUrl, 'https://iamreborn.app');
   });
 
   test('compactCount and timeAgo', () {

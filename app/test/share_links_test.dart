@@ -32,7 +32,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       sharer.shared.single,
-      'Meditations by Marcus Aurelius\nhttps://reborn.app/sources/$sourceId',
+      'Meditations by Marcus Aurelius\nhttps://iamreborn.app/sources/$sourceId',
     );
     expect(server.calls.where((c) => c.method == 'POST'), isEmpty);
   });
@@ -63,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       sharer.shared.single,
-      'Seneca on Reborn\nhttps://reborn.app/authors/Seneca',
+      'Seneca on Reborn\nhttps://iamreborn.app/authors/Seneca',
     );
   });
 

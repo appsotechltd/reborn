@@ -9,7 +9,7 @@
   "workers_dev": true,
   "observability": { "enabled": true },
   "d1_databases": [
-    { "binding": "DB", "database_name": "reborn", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "reborn", "database_id": "60d3eb7e-9fc0-4629-aa5a-3cad4097e939", "migrations_dir": "migrations" }
   ],
   "vectorize": [{ "binding": "VECTORS", "index_name": "reborn-cards" }],
   "ai": { "binding": "AI" },
