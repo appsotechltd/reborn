@@ -60,6 +60,7 @@ export function SiteFooter() {
           <Link href="/discover" className="hover:underline">Discover</Link>
           <Link href="/circles" className="hover:underline">Book circles</Link>
           <Link href="/premium" className="hover:underline">Premium</Link>
+          <Link href="/privacy" className="hover:underline">Privacy</Link>
         </p>
       </div>
     </footer>

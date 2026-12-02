@@ -83,6 +83,8 @@ flutter:
     - assets/audio/chime.mp3
     - assets/audio/listen-music.mp3
     - assets/audio/artwork.png
+    # Shorebird code push: the app id (see android/PLAY_RELEASE.md).
+    - shorebird.yaml
 
   # Candlelight fonts, bundled so nothing is fetched at runtime.
   # Both are SIL Open Font License 1.1 (licence texts above, shown on the

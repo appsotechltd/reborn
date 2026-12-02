@@ -28,6 +28,12 @@ const String webBaseUrl = String.fromEnvironment(
   defaultValue: 'https://reborn.app',
 );
 
+/// A page on the Reborn website, such as `/privacy`.
+String webLink(String path, {String base = webBaseUrl}) {
+  final b = base.endsWith('/') ? base.substring(0, base.length - 1) : base;
+  return '$b${path.startsWith('/') ? '' : '/'}$path';
+}
+
 /// The canonical web link of a post (an idea card).
 String postWebLink(String postId, {String base = webBaseUrl}) {
   final b = base.endsWith('/') ? base.substring(0, base.length - 1) : base;

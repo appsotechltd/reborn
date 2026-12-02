@@ -1,8 +1,21 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Play Store upload key. Put android/key.properties (never committed) next to the
+// keystore, see android/PLAY_RELEASE.md. Or set REBORN_UPLOAD_STORE_FILE,
+// REBORN_UPLOAD_STORE_PASSWORD, REBORN_UPLOAD_KEY_ALIAS, REBORN_UPLOAD_KEY_PASSWORD.
+val uploadProps = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun uploadSetting(prop: String, env: String): String? =
+    uploadProps.getProperty(prop) ?: System.getenv(env)
+val uploadStoreFile = uploadSetting("storeFile", "REBORN_UPLOAD_STORE_FILE")
 
 android {
     namespace = "com.appsotech.reborn"
@@ -38,11 +51,21 @@ android {
             keyAlias = "reborn-test"
             keyPassword = "reborn-test"
         }
+        if (uploadStoreFile != null) {
+            create("upload") {
+                storeFile = rootProject.file(uploadStoreFile)
+                storePassword = uploadSetting("storePassword", "REBORN_UPLOAD_STORE_PASSWORD")
+                keyAlias = uploadSetting("keyAlias", "REBORN_UPLOAD_KEY_ALIAS")
+                keyPassword = uploadSetting("keyPassword", "REBORN_UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("test")
+            // The upload key when it is present (Play Store builds), else the shared
+            // test key so test APKs keep installing over each other.
+            signingConfig = signingConfigs.getByName(if (uploadStoreFile != null) "upload" else "test")
         }
     }
 }
