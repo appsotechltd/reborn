@@ -55,6 +55,8 @@ jobs:
         working-directory: api-worker
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # The token can see more than one account; name Reborn's so nothing stops to ask.
+      CLOUDFLARE_ACCOUNT_ID: 3ef21b9c930e1dd6ce5711b728b97b79
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,6 +85,8 @@ jobs:
         working-directory: web
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # The token can see more than one account; name Reborn's so nothing stops to ask.
+      CLOUDFLARE_ACCOUNT_ID: 3ef21b9c930e1dd6ce5711b728b97b79
       SITE_URL: https://iamreborn.app
       CONTACT_EMAIL: hello@iamreborn.app
       API_URL: https://api.iamreborn.app
