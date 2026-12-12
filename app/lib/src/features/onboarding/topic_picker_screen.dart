@@ -98,7 +98,12 @@ class _TopicPickerScreenState extends ConsumerState<TopicPickerScreen> {
                         ],
                       ),
                       const SizedBox(height: 32),
-                      Row(
+                      OverflowBar(
+                        alignment: MainAxisAlignment.spaceBetween,
+                        overflowAlignment: OverflowBarAlignment.end,
+                        overflowDirection: VerticalDirection.up,
+                        spacing: 8,
+                        overflowSpacing: 8,
                         children: [
                           if (widget.onboarding)
                             TextButton(
@@ -112,7 +117,6 @@ class _TopicPickerScreenState extends ConsumerState<TopicPickerScreen> {
                                     },
                               child: const Text('Skip'),
                             ),
-                          const Spacer(),
                           FilledButton(
                             onPressed: _saving ? null : _save,
                             child: Text(

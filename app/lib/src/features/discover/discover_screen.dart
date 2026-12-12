@@ -448,7 +448,9 @@ class _Heading extends StatelessWidget {
           Expanded(
             child: Text(text, style: Theme.of(context).textTheme.titleMedium),
           ),
-          ?action,
+          // With large text the action shares the row instead of pushing
+          // past its end.
+          if (action != null) Flexible(child: action!),
         ],
       ),
     ),

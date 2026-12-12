@@ -222,14 +222,16 @@ class _ReportedItemState extends ConsumerState<_ReportedItem> {
             if (_decided != null)
               Text('$_decided ✓', style: theme.textTheme.labelLarge)
             else
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                spacing: 8,
+                overflowSpacing: 8,
+                overflowAlignment: OverflowBarAlignment.end,
                 children: [
                   OutlinedButton(
                     onPressed: _busy ? null : () => _decide(false),
                     child: const Text('Restore'),
                   ),
-                  const SizedBox(width: 8),
                   FilledButton(
                     onPressed: _busy ? null : () => _decide(true),
                     child: const Text('Hide'),

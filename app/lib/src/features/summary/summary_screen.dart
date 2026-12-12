@@ -341,21 +341,38 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
               child: ReadingWidth(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+                  // Labels shorten (rather than push past the edge) on a
+                  // narrow screen with large text.
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      OutlinedButton.icon(
-                        key: const ValueKey('summary-previous'),
-                        onPressed: _index == 0 ? null : () => _turn(-1, pages),
-                        icon: const Icon(Icons.chevron_left),
-                        label: const Text('Previous'),
+                      Flexible(
+                        child: OutlinedButton.icon(
+                          key: const ValueKey('summary-previous'),
+                          onPressed: _index == 0
+                              ? null
+                              : () => _turn(-1, pages),
+                          icon: const Icon(Icons.chevron_left),
+                          label: const Text(
+                            'Previous',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       if (_index <= last)
-                        FilledButton.icon(
-                          key: const ValueKey('summary-next'),
-                          onPressed: () => _turn(1, pages),
-                          icon: const Icon(Icons.chevron_right),
-                          label: Text(_index == last ? 'Finish' : 'Next'),
+                        Flexible(
+                          child: FilledButton.icon(
+                            key: const ValueKey('summary-next'),
+                            onPressed: () => _turn(1, pages),
+                            icon: const Icon(Icons.chevron_right),
+                            label: Text(
+                              _index == last ? 'Finish' : 'Next',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ),
                     ],
                   ),

@@ -95,33 +95,36 @@ class SignInPrompt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Scrolls when large text makes it taller than the screen.
     return Center(
-      child: ReadingWidth(
-        maxWidth: 420,
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 48, color: theme.colorScheme.primary),
-              const SizedBox(height: 16),
-              Text(
-                title,
-                style: theme.textTheme.titleLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(message, textAlign: TextAlign.center),
-              const SizedBox(height: 20),
-              FilledButton(
-                onPressed: () => context.push('/signin'),
-                child: const Text('Sign in'),
-              ),
-              TextButton(
-                onPressed: () => context.push('/register'),
-                child: const Text('Create an account'),
-              ),
-            ],
+      child: SingleChildScrollView(
+        child: ReadingWidth(
+          maxWidth: 420,
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 48, color: theme.colorScheme.primary),
+                const SizedBox(height: 16),
+                Text(
+                  title,
+                  style: theme.textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(message, textAlign: TextAlign.center),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => context.push('/signin'),
+                  child: const Text('Sign in'),
+                ),
+                TextButton(
+                  onPressed: () => context.push('/register'),
+                  child: const Text('Create an account'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
