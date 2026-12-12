@@ -1,0 +1,80 @@
+{
+ "card_id": "guide-speak-fluently--12",
+ "about": "Photo look: six habits for speaking clearly, one shot per habit.",
+ "theme": "photo",
+ "score": true,
+ "voice": "eric",
+ "scenes": [
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A young Black woman speaking into a studio microphone in a warm, dimly lit room, calm and confident, soft amber light, shallow focus." }
+   },
+   "narration": "Want to sound clearer when you speak? You don't need a perfect voice. Just six small habits."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A man of mixed heritage giving a short talk to a small group in a cosy bookshop at evening, pausing mid-talk with a relaxed smile, listeners nodding, warm lamplight." }
+   },
+   "narration": "One. Stop at the end of each sentence. A short pause lets your point land, and gives you a breath."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A wooden metronome ticking slowly on a dark desk beside a candle, warm light, close up, shallow focus." },
+    "beats": [
+     { "word": "calm", "image": { "prompt": "Two friends of different ethnicities talking slowly over coffee at a window table at dusk, one listening closely, relaxed and unhurried." } }
+    ]
+   },
+   "narration": "Two. Go slower than feels normal. Nerves speed you up, and what feels slow to you sounds calm to everyone else."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A smartphone on a wooden table recording a voice memo, the red record button glowing, a hand resting beside it, warm evening light, no readable text." },
+    "beats": [
+     { "word": "listen", "image": { "prompt": "A South Asian man wearing headphones, eyes closed, listening carefully to a recording at his desk at night, lit by a warm lamp." } }
+    ]
+   },
+   "narration": "Three. Record yourself and listen back. You'll hear the rushing and the fillers you never notice live."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A woman speaker on a small stage taking a calm, quiet pause, lips closed, eyes on the audience, a single warm spotlight, dark background." },
+    "zoom": "out"
+   },
+   "narration": "Four. When you feel an um coming, close your mouth, and let silence fill the gap. A pause sounds thoughtful. An um sounds unsure.",
+   "min_seconds": 8
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A young Latino man rehearsing a speech out loud alone in his living room, gesturing with one hand, notes on the coffee table, warm evening lamplight." }
+   },
+   "narration": "Five. Practise out loud, not in your head. Your mouth needs the rehearsal too."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "An older Black woman talking with joy about her garden to a young friend, holding a tomato plant, golden hour light in a backyard garden." },
+    "beats": [
+     { "word": "minute", "image": { "prompt": "A small brass hourglass with golden sand running on a wooden kitchen table, warm morning light, close up." } }
+    ]
+   },
+   "narration": "Six. Pick something you love, and talk about it for one minute. Passion keeps the words flowing, so you feel what clear speaking is like.",
+   "min_seconds": 8
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": { "prompt": "A young East Asian woman sitting on a sofa smiling as she plays back a recording on her phone, warm cosy lamplight, seen from the side." },
+    "lift": true
+   },
+   "narration": "Try it today. Set a one minute timer, talk about something you love, record it, and listen back once. Then pick one habit to improve on the next take.",
+   "min_seconds": 9
+  },
+  { "type": "end", "narration": "", "min_seconds": 4 }
+ ]
+}

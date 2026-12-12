@@ -66,6 +66,11 @@ jobs:
           cache-dependency-path: api-worker/package-lock.json
       - run: npm ci
       - run: npm run build:media
+      - name: Copy new media into the live bucket
+        # Files from `reborn media-upload` land in the upload bucket; copy any the manifests
+        # name that media.iamreborn.app doesn't have yet. A failure here doesn't stop the deploy.
+        continue-on-error: true
+        run: npm run copy:media
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply reborn --remote
       - name: Load the card library
