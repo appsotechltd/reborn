@@ -1,0 +1,62 @@
+name: Make Listen videos
+
+# Builds the "Listen video" of every card (content/listen/make.py) that media.iamreborn.app
+# doesn't serve yet, and puts each one in the reborn-media bucket at listen/<card>.mp4.
+# Run it by hand after new cards get their audio and picture; cards already live are skipped.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Card ids, comma-separated (empty = every card)
+        required: false
+        default: ""
+
+concurrency:
+  group: listen-videos
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 3ef21b9c930e1dd6ce5711b728b97b79
+      ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg, fonts and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          pip install -q pillow
+          npm i --prefix "$RUNNER_TEMP/wr" wrangler@4 >/dev/null
+      - name: Make the videos
+        working-directory: content/listen
+        run: |
+          args=()
+          if [ -n "$ONLY" ]; then args=(--only "$ONLY"); fi
+          JOBS=4 python3 make.py "$RUNNER_TEMP/out" ${{ matrix.shard }} 10 "${args[@]}" | tee "$RUNNER_TEMP/log.txt"
+          echo "made: $(grep -c '^made' "$RUNNER_TEMP/log.txt" || true), already live: $(grep -c '^live' "$RUNNER_TEMP/log.txt" || true), failed: $(grep -c '^FAIL' "$RUNNER_TEMP/log.txt" || true)"
+      - name: Upload to the media bucket
+        if: always()
+        run: |
+          wrangler="$RUNNER_TEMP/wr/node_modules/.bin/wrangler"
+          n=0
+          for f in "$RUNNER_TEMP"/out/*.mp4; do
+            [ -e "$f" ] || continue
+            for try in 1 2 3; do
+              "$wrangler" r2 object put "reborn-media/listen/$(basename "$f")" --file "$f" --content-type video/mp4 --remote >/dev/null && break
+              sleep 5
+            done
+            n=$((n+1))
+          done
+          echo "Uploaded $n videos to listen/"
