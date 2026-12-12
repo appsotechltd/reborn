@@ -1,0 +1,1009 @@
+{
+  "source": {
+    "id": "guide-first-principles-thinking-zero-to-pro",
+    "title": "First Principles Thinking: Zero to Pro",
+    "authors": [
+      "Reborn"
+    ],
+    "kind": "guide",
+    "url": "https://www.gutenberg.org/ebooks/59",
+    "licence": "original-summary",
+    "licence_url": "https://github.com/appsotechltd/reborn/blob/main/content/SOURCES.md#first-principles-thinking",
+    "attribution": "A Reborn guide drawing on Aristotle's Physics and Metaphysics, Descartes' Discourse on the Method, NASA's history of the Wright brothers' wind tunnel tests, the Stanford Encyclopedia of Philosophy and Elon Musk's published interviews.",
+    "publisher": "Reborn",
+    "language": "en",
+    "retrieved_at": "2026-12-12",
+    "notes": "Written by Reborn; no text copied. Four levels (beginner, learner, practitioner, pro), each part with a practice exercise. The Musk battery and rocket figures are presented as his own reported anecdotes, not audited facts. References: Aristotle, Physics Book I, trans. R. P. Hardie and R. K. Gaye, http://classics.mit.edu/Aristotle/physics.1.i.html; Aristotle, Metaphysics Book V, http://classics.mit.edu/Aristotle/metaphysics.5.v.html; René Descartes, Discourse on the Method (1637), trans. John Veitch, public domain, https://www.gutenberg.org/ebooks/59; Stanford Encyclopedia of Philosophy, Descartes' Epistemology, https://plato.stanford.edu/entries/descartes-epistemology/; NASA Glenn Research Center, The Wright brothers and Smeaton's coefficient, https://www.grc.nasa.gov/www/k-12/airplane/wrights/smeaton.html; NASA Glenn Research Center, 1901 wind tunnel tests, https://www.grc.nasa.gov/WWW/K-12/airplane/wrights/test1901.html; Chris Anderson, Elon Musk's Mission to Mars, Wired, October 2012, https://www.wired.com/2012/10/ff-elon-musk-qa/; APS News, Profiles in Versatility: Elon Musk, October 2013, https://www.aps.org/apsnews/2013/10/profiles-in-versatility"
+  },
+  "cards": [
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--01",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "overview",
+        "reasoning"
+      ],
+      "title": "Level 1: What first principles thinking is",
+      "body": "First principles thinking means breaking a problem down to the basic facts you are sure are true, then building a fresh answer up from those facts alone.\n\nMost of the time we do something else: we reason by analogy. We copy what worked before, what others do, or what 'everyone knows'. That is fast and usually fine. But it quietly carries along every old assumption, including the wrong ones.\n\nThis guide takes you from zero to pro in four levels. Level 1 builds the idea. Level 2 teaches the method. Level 3 applies it to money, work and life. Level 4 covers traps, advanced tools and a final project. Every part ends with a short exercise. Do them; this is a skill, not a fact.",
+      "apply_it": "Write down one problem in your life that feels stuck. Keep it; you will use it throughout this guide.",
+      "quiz": {
+        "question": "What is first principles thinking?",
+        "options": [
+          "Copying what experts do",
+          "Breaking a problem down to basic facts, then rebuilding from them",
+          "Thinking only about the first idea you have",
+          "Following tradition carefully"
+        ],
+        "answer": 1,
+        "explanation": "It means reducing a problem to what is certainly true and building a new answer from there."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--02",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "history",
+        "aristotle"
+      ],
+      "title": "Where the idea comes from",
+      "body": "The phrase goes back to Aristotle, more than 2,300 years ago. He described a first principle as the first basis from which a thing is known: something that does not need to be proved from anything deeper. He argued that we only really understand a subject when we know its principles, causes and elements.\n\nAbout 2,000 years later, René Descartes took it further. He doubted everything he could until he found one thing he could not doubt, and set out to rebuild his beliefs from there.\n\nToday scientists, engineers and founders use the same idea in a practical form: strip a problem back to the basic facts, then think forward from them.",
+      "apply_it": "In one sentence, write what Aristotle meant by a first principle, in your own words.",
+      "quiz": {
+        "question": "Who first described 'first principles' as the basis from which a thing is known?",
+        "options": [
+          "Elon Musk",
+          "Aristotle",
+          "Isaac Newton",
+          "Albert Einstein"
+        ],
+        "answer": 1,
+        "explanation": "Aristotle described first principles as the starting points of knowledge that need no deeper proof."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--03",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "analogy",
+        "comparison"
+      ],
+      "title": "Reasoning by analogy, and why it is usually fine",
+      "body": "Reasoning by analogy means: this is like that, so do what worked for that. A new restaurant copies the menu layout of successful ones. You price your service close to competitors. It saves enormous time, and life would be impossible without it.\n\nThe weakness is that analogy copies the limits along with the lessons. If everyone prices batteries high, analogy says batteries must be expensive. It never asks why.\n\nSo do not throw analogy away. Use it for everyday decisions. Switch to first principles when the stakes are high, when you are stuck, or when everyone accepts a limit that nobody has checked.",
+      "apply_it": "Name one thing you do by analogy that works well, and one where copying others might be holding you back.",
+      "quiz": {
+        "question": "When is reasoning by analogy most risky?",
+        "options": [
+          "For small daily choices",
+          "When it copies an unchecked limit everyone accepts",
+          "When you are in a hurry",
+          "When you are cooking"
+        ],
+        "answer": 1,
+        "explanation": "Analogy carries hidden assumptions forward; it is risky when those assumptions are the problem."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--04",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "assumptions",
+        "beliefs"
+      ],
+      "title": "Assumptions are beliefs you forgot to check",
+      "body": "Every plan sits on assumptions: 'customers want this', 'that costs too much', 'I'm not a numbers person'. Some are true. Many were picked up from parents, teachers, bosses or the internet and never examined.\n\nAn assumption is not wrong just because it is an assumption. The danger is not knowing which parts of your thinking are checked facts and which are borrowed guesses.\n\nThe first skill of a first principles thinker is simply noticing. When you hear yourself say 'that's just how it is' or 'that's impossible', mark it. That sentence is where the interesting work usually starts.",
+      "apply_it": "For one day, write down every time you say or think 'that's impossible' or 'that's just how it is'. Count them tonight.",
+      "quiz": {
+        "question": "What makes an assumption dangerous?",
+        "options": [
+          "It is always false",
+          "You don't know it is a guess rather than a checked fact",
+          "It was made by someone else",
+          "It is written down"
+        ],
+        "answer": 1,
+        "explanation": "Assumptions are not automatically wrong; the risk is treating an unchecked guess as fact."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--05",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "musk",
+        "example",
+        "batteries"
+      ],
+      "title": "The battery story",
+      "body": "Elon Musk has often told this story in interviews; the numbers are his reported figures, not audited ones. Around 2012, batteries cost about $600 for each kilowatt hour of storage, and many people assumed they would always be that expensive.\n\nInstead of accepting that, he says he asked: what is a battery made of? Cobalt, nickel, aluminium, carbon, some polymers and a steel can. Buying those materials on the open market came to roughly $80 per kilowatt hour.\n\nThe gap showed that the high price came mostly from how batteries were made and sold, not from what they were made of. That pointed to where costs could fall. Battery prices did fall sharply in the following decade, for many reasons.",
+      "apply_it": "Pick one expensive thing you buy often. Look up roughly what its raw materials cost. Write down the gap.",
+      "quiz": {
+        "question": "What did the battery story reveal?",
+        "options": [
+          "Batteries can never get cheaper",
+          "Most of the price came from how batteries were made, not their raw materials",
+          "Raw materials were the main cost",
+          "Musk invented batteries"
+        ],
+        "answer": 1,
+        "explanation": "By pricing the raw materials, the reported gap showed the cost was mainly in manufacturing, not physics."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--06",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "musk",
+        "rockets",
+        "example"
+      ],
+      "title": "The rocket story",
+      "body": "In a 2012 Wired interview, Musk explained how he approached rockets. People told him rockets were simply very expensive and always would be. That is reasoning by analogy: past rockets were costly, so future ones must be.\n\nHe described asking instead what a rocket is made of: aerospace-grade aluminium alloys, some titanium, copper and carbon fibre. He then asked what those materials were worth on the commodity market. By his account, the materials came to only around 2 percent of a typical rocket's price.\n\nThat single number reframed the problem from 'rockets are expensive' to 'rocket building is expensive', which can be worked on. Reusing rockets later became one of SpaceX's main ways to cut cost.",
+      "apply_it": "Write one sentence that starts 'X is expensive' about your life or work. Rewrite it as 'the way we do X is expensive'. Does it feel more solvable?",
+      "quiz": {
+        "question": "How did Musk reframe the cost of rockets?",
+        "options": [
+          "Rockets are made of gold",
+          "The raw materials were a small share of the price, so the cost lay in how rockets were built",
+          "Rockets could never be reused",
+          "Governments set the price"
+        ],
+        "answer": 1,
+        "explanation": "By his account, materials were about 2 percent of the price, so the real cost was in manufacture and use."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--07",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "questions",
+        "why"
+      ],
+      "title": "The most useful question: is this really true?",
+      "body": "The everyday tool of first principles thinking is a question. Two versions work best. 'Why?' follows a claim down to its reason. 'Is this really true, or just usually said?' tests whether the reason holds.\n\nTry it on 'I can't start a business without a big loan.' Why? Because businesses need money. Is that really true? Some need equipment, but many service businesses start with a phone and a laptop. Already the 'fact' is shrinking.\n\nAsk gently and with real curiosity, especially with yourself. The aim is not to win an argument but to find what is solid.",
+      "apply_it": "Take the stuck problem from Part 1. Ask 'is this really true?' about the main thing blocking you. Write the honest answer.",
+      "quiz": {
+        "question": "Which question is the core everyday tool of first principles thinking?",
+        "options": [
+          "Who said so?",
+          "Is this really true, or just usually said?",
+          "How fast can I finish?",
+          "What do my friends think?"
+        ],
+        "answer": 1,
+        "explanation": "Testing whether a claim is actually true, not just commonly repeated, is the basic move."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--08",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "facts",
+        "opinions"
+      ],
+      "title": "Facts, opinions and conventions",
+      "body": "To reach first principles, sort what you hear into three bins. Facts can be checked: water boils at 100°C at sea level; this part costs $4. Opinions are judgments: this design looks better. Conventions are agreements: we meet on Mondays, prices end in .99.\n\nFacts are your building blocks. Opinions can be useful but must be labelled. Conventions are the most interesting, because they feel like facts but are really choices someone made, often long ago, and they can be changed.\n\nA surprising amount of 'how things must be' turns out to be convention.",
+      "apply_it": "List five rules about how your work or home runs. Label each F (fact), O (opinion) or C (convention).",
+      "quiz": {
+        "question": "Why are conventions especially worth examining?",
+        "options": [
+          "They are always wrong",
+          "They feel like facts but are choices that can be changed",
+          "They are illegal",
+          "They never matter"
+        ],
+        "answer": 1,
+        "explanation": "Conventions look fixed but were chosen, so they are often the easiest 'facts' to change."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--09",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "mindset",
+        "curiosity"
+      ],
+      "title": "The first principles mindset",
+      "body": "Tools matter less than attitude. First principles thinkers share three habits. They are curious: they want to know how things actually work. They are humble: they accept they may be wrong, including about their favourite ideas. And they are patient: they will slow down to check a step instead of guessing.\n\nIt also helps to separate your identity from your beliefs. If 'I am right' is part of who you are, every question feels like an attack. If 'I want to find what is true' is who you are, being corrected becomes a win.",
+      "apply_it": "Write one belief you would find hard to give up. Ask: what evidence would change my mind? If you can't name any, mark it to revisit.",
+      "quiz": {
+        "question": "Which habit helps most when your ideas are challenged?",
+        "options": [
+          "Defending them at all costs",
+          "Seeing finding the truth, not being right, as your goal",
+          "Avoiding all disagreement",
+          "Changing your mind at random"
+        ],
+        "answer": 1,
+        "explanation": "If your aim is truth, correction becomes progress rather than a threat."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--10",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-1-beginner",
+        "recap",
+        "practice"
+      ],
+      "title": "Level 1 check: spot it in the wild",
+      "body": "You now know the core idea. First principles thinking breaks a problem down to checked facts and rebuilds from them. Analogy copies what exists. Assumptions are unchecked beliefs. 'Is this really true?' is your main tool, and facts, opinions and conventions are different things.\n\nBefore moving on, practise noticing. Each time you hear 'it's always been done this way', 'that's too expensive' or 'nobody does that', you are hearing reasoning by analogy. You don't need to fix it yet. Just see it.\n\nLevel 2 turns this awareness into a step-by-step method you can run on any problem.",
+      "apply_it": "Spend one day collecting three examples of reasoning by analogy you hear at work, online or at home. Write them down.",
+      "quiz": {
+        "question": "Which phrase is the clearest sign of reasoning by analogy?",
+        "options": [
+          "'Let me check the numbers'",
+          "'It's always been done this way'",
+          "'What is it made of?'",
+          "'Is this really true?'"
+        ],
+        "answer": 1,
+        "explanation": "Appealing to how it has always been done copies the past instead of checking the basics."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--11",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "method",
+        "steps"
+      ],
+      "title": "Level 2: The three-step method",
+      "body": "Here is the whole method in three steps.\n\n1. State the problem and your assumptions. Write the goal in plain words, then list everything you are taking for granted.\n\n2. Break it down to the basics. Question each assumption until you reach facts you cannot break down further: physical limits, real costs, real needs.\n\n3. Rebuild from the basics. Using only those facts, design solutions as if no one had solved this before. Then compare with how it is usually done.\n\nThe next nine parts take each step slowly, with tools for each. The method sounds simple; the skill is in doing each step honestly.",
+      "apply_it": "Take your stuck problem. Write the goal in one sentence, then list at least five assumptions under it.",
+      "quiz": {
+        "question": "What is the second step of the method?",
+        "options": [
+          "Copy the best competitor",
+          "Break the problem down to basic facts you can't reduce further",
+          "Ask for a vote",
+          "Pick the cheapest option"
+        ],
+        "answer": 1,
+        "explanation": "Step two questions assumptions until only basic, irreducible facts remain."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--12",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "goal",
+        "problem-definition"
+      ],
+      "title": "Step 1a: Define the real goal",
+      "body": "Many problems are stuck because the goal is stated as a solution. 'I need a faster car' is a solution. The goal might be 'I need to get to work in under 30 minutes', which could be solved by moving, a bike, a different shift or working from home.\n\nTo find the real goal, ask 'what is this for?' until you reach something you want for its own sake. A drill is for a hole; the hole is for a shelf; the shelf is for storing books.\n\nA clear goal widens your options before you even start breaking things down.",
+      "apply_it": "Rewrite your problem's goal by asking 'what is this for?' three times. Use the deepest answer as your new goal.",
+      "quiz": {
+        "question": "Why is 'I need a faster car' a weak goal statement?",
+        "options": [
+          "Cars are bad",
+          "It names a solution rather than the underlying need",
+          "It is too short",
+          "Speed is unimportant"
+        ],
+        "answer": 1,
+        "explanation": "Stating a solution hides other ways to meet the real need, such as a shorter commute."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--13",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "assumptions",
+        "listing"
+      ],
+      "title": "Step 1b: Dig out hidden assumptions",
+      "body": "Assumptions hide inside words like 'must', 'can't', 'always', 'need' and 'normal'. To find them, read your problem aloud and circle those words. Then ask of each one: says who?\n\nAnother trick is to imagine explaining the problem to a curious ten-year-old, or to someone from another country or century. Whatever you have to explain that they would find odd is probably a convention or assumption.\n\nAim for quantity first. Write every assumption you can find, even silly-looking ones. You will test them in the next step, so there is no cost to listing too many.",
+      "apply_it": "Circle every 'must', 'can't', 'need' and 'always' in your problem statement. Add each hidden assumption to your list.",
+      "quiz": {
+        "question": "Which words often signal a hidden assumption?",
+        "options": [
+          "'Maybe' and 'perhaps'",
+          "'Must', 'can't', 'always' and 'need'",
+          "'Hello' and 'thanks'",
+          "Numbers and dates"
+        ],
+        "answer": 1,
+        "explanation": "Absolute words often hide beliefs that have never been checked."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--14",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "five-whys",
+        "questions"
+      ],
+      "title": "Step 2a: Ask 'why?' five times",
+      "body": "To break a claim down, keep asking why. Manufacturers popularised this as the 'five whys', a way to find the root cause of a problem rather than its symptom.\n\nExample: 'My shop loses money.' Why? Sales are low on weekdays. Why? Few people walk by. Why? Most locals work in town during the day. Why does that matter? We only sell in person. Why? We never set up delivery.\n\nFive is not magic; stop when you reach something that is either a basic fact or an assumption you can test. The answers usually move from 'bad luck' to something you can act on.",
+      "apply_it": "Run the five whys on your stuck problem. Write each answer on its own line and circle the one you can act on.",
+      "quiz": {
+        "question": "What is the purpose of asking 'why?' repeatedly?",
+        "options": [
+          "To annoy people",
+          "To move from symptoms to the root cause or a testable assumption",
+          "To delay decisions",
+          "To reach exactly five answers"
+        ],
+        "answer": 1,
+        "explanation": "Repeated 'why' moves you past surface symptoms toward root causes you can act on."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--15",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "socratic",
+        "questions"
+      ],
+      "title": "Step 2b: Socratic questions for testing claims",
+      "body": "When a 'why' answer sounds solid, test it with sharper questions, in the spirit of Socrates. Use these:\n\n- What exactly do I mean? (clarity)\n- How do I know this? What is the evidence? (evidence)\n- What would have to be true for this to be false? (counter-case)\n- Is there another explanation? (alternatives)\n- If this is true, what follows? Does that match reality? (consequences)\n\nRun a claim through all five and you will quickly see whether it is a fact, a guess or a habit. Most borrowed 'facts' fail on evidence or alternatives.",
+      "apply_it": "Pick the biggest assumption on your list and answer all five Socratic questions about it in writing.",
+      "quiz": {
+        "question": "Which question checks the evidence behind a claim?",
+        "options": [
+          "What exactly do I mean?",
+          "How do I know this?",
+          "What follows from it?",
+          "Who said it first?"
+        ],
+        "answer": 1,
+        "explanation": "'How do I know this?' asks directly for evidence."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--16",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "decomposition",
+        "parts"
+      ],
+      "title": "Step 2c: Break the thing into its parts",
+      "body": "Questions break down beliefs; decomposition breaks down things. Take the object, process or cost and split it into parts until each part is simple.\n\nA product's price splits into materials, labour, energy, transport, rent, marketing, tax and profit. A morning routine splits into wake-up, getting ready, food and travel. A skill splits into sub-skills.\n\nDraw it as a tree. Keep splitting until each branch is something you can measure or look up. Then put rough numbers on each branch. The biggest branch is usually where the opportunity lies.",
+      "apply_it": "Draw a tree of your problem's parts, at least two levels deep. Put a rough number (time, money, effort) on each branch.",
+      "quiz": {
+        "question": "In decomposition, when should you stop splitting a branch?",
+        "options": [
+          "After one split",
+          "When each part is simple enough to measure or look up",
+          "Never",
+          "When it gets boring"
+        ],
+        "answer": 1,
+        "explanation": "You split until each piece can be measured or checked directly."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--17",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "bedrock",
+        "constraints"
+      ],
+      "title": "Step 2d: Know when you've hit bedrock",
+      "body": "How do you know you have reached a first principle? Three kinds of bedrock come up again and again.\n\nPhysical limits: the laws of nature, such as energy, materials and speed. These do not bend.\n\nReal human needs: people need food, safety, connection, time and meaning. These are stable even when fashions change.\n\nHard numbers: actual measured costs, times and quantities, not estimates repeated from memory.\n\nIf an answer is a rule, a habit, a price list or 'what experts say', you have not hit bedrock yet. Keep digging, or mark it as an assumption to test.",
+      "apply_it": "Look at the bottom of your problem tree. Label each item P (physical limit), N (human need), H (hard number) or A (still an assumption).",
+      "quiz": {
+        "question": "Which of these counts as bedrock?",
+        "options": [
+          "'Our industry always does it this way'",
+          "A measured cost of materials",
+          "A competitor's price list",
+          "A popular blog's advice"
+        ],
+        "answer": 1,
+        "explanation": "A measured hard number is checkable bedrock; the others are conventions or opinions."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--18",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "rebuild",
+        "creativity"
+      ],
+      "title": "Step 3a: Rebuild from the ground up",
+      "body": "Now the creative step. Take only your bedrock facts and ask: if nobody had ever solved this, what would I build from these pieces?\n\nThe Wright brothers did this. Published data on lift, including a long-trusted figure called Smeaton's coefficient, did not match what they measured with their gliders. So in 1901 they built their own small wind tunnel and tested about 200 wing shapes, producing their own figures. Their 1903 Flyer was designed from those measurements, not from the old tables.\n\nGenerate several rebuilt options, not one. Wild ones are fine at this stage. You are exploring what the facts allow.",
+      "apply_it": "Using only your bedrock facts, write three different solutions to your problem, including one that seems a bit crazy.",
+      "quiz": {
+        "question": "What did the Wright brothers do when published lift data failed them?",
+        "options": [
+          "Gave up",
+          "Copied other inventors",
+          "Built a wind tunnel and measured their own data",
+          "Asked the government"
+        ],
+        "answer": 2,
+        "explanation": "They went back to measurement and designed from their own tested figures."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--19",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "compare",
+        "decision"
+      ],
+      "title": "Step 3b: Compare the rebuild with the usual way",
+      "body": "Lay your rebuilt options next to the normal way of doing things. There are three possible results, and all are useful.\n\nThe usual way wins. Good: now you know why it works, and you can follow it with confidence instead of habit.\n\nYour rebuild wins. You have found a better path that analogy hid.\n\nThey mix. Often the best answer keeps most of the usual way but changes one part where the gap was biggest.\n\nThe point of first principles is not to be different. It is to know your reasons.",
+      "apply_it": "Make a simple table: usual way vs your best rebuilt option. Compare cost, time, risk and fit with your real goal.",
+      "quiz": {
+        "question": "If the usual way wins your comparison, what have you gained?",
+        "options": [
+          "Nothing",
+          "Understanding of why it works, so you follow it from knowledge rather than habit",
+          "A reason to change it anyway",
+          "Wasted time only"
+        ],
+        "answer": 1,
+        "explanation": "Confirming the standard approach still gives you real understanding and confidence."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--20",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-2-learner",
+        "recap",
+        "worked-example"
+      ],
+      "title": "Level 2 check: run the full method once",
+      "body": "Let's run the method on a common problem: 'I can't afford to learn to code.'\n\nGoal: get skills that lead to a better-paid job. Assumptions: I need a degree; courses cost thousands; I need a new computer.\n\nBreak down: what do employers actually check? Often a portfolio and an interview. What does learning actually need? Practice time, feedback and a working computer. Many quality courses are free, and older laptops run beginner tools.\n\nRebuild: free courses, three small projects, a mentor from an online community, apply in six months.\n\nCompare with the usual degree route: slower and costlier, but better for some careers. Now it is a real choice, not a wall.",
+      "apply_it": "Run all three steps on your stuck problem, start to finish, on one page. Keep it for Level 3.",
+      "quiz": {
+        "question": "In the example, what turned out to be bedrock about getting hired?",
+        "options": [
+          "A degree is always required",
+          "Employers often check a portfolio and an interview",
+          "Courses must cost thousands",
+          "You need a new computer"
+        ],
+        "answer": 1,
+        "explanation": "Checking what employers really look at replaced the assumed degree requirement."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--21",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "application",
+        "everyday"
+      ],
+      "title": "Level 3: Using it on real life",
+      "body": "You know the method. Level 3 is practice on the areas where it pays most: money, career, health, business, products and learning.\n\nA practical rule: use first principles on decisions that are big, repeated or stuck. Big, because the payoff is worth the effort. Repeated, because one good rebuild pays back every time. Stuck, because analogy has already failed.\n\nFor each part, try the exercise on your own life, not a made-up example. By the end of this level you should have rebuilt at least three real decisions.",
+      "apply_it": "List your three biggest, most repeated or most stuck decisions right now. You will work on them in the next parts.",
+      "quiz": {
+        "question": "Which decisions most deserve first principles thinking?",
+        "options": [
+          "What to eat for lunch",
+          "Big, repeated or stuck decisions",
+          "Every single decision",
+          "Only decisions at work"
+        ],
+        "answer": 1,
+        "explanation": "The effort pays back on decisions that are big, recurring or where copying has failed."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--22",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "money",
+        "budget"
+      ],
+      "title": "Money: rebuild your budget from zero",
+      "body": "Most budgets are analogies of last month: the same bills, plus a bit more. First principles budgeting starts from zero.\n\nStep 1: list your real needs: shelter, food, transport, health, debt payments, savings goals. Step 2: for each, ask what the cheapest way to fully meet that need is, not your current way. Step 3: add back the wants you truly value, one by one, knowing their price.\n\nYou may find you pay for convenience you don't value, or that one big cost, such as rent or a car, outweighs every small saving. That one branch is where to focus.",
+      "apply_it": "Write your monthly costs as a tree with needs at the top. For your biggest branch, write the cheapest way to meet that need fully.",
+      "quiz": {
+        "question": "What does zero-based budgeting start from?",
+        "options": [
+          "Last month's spending",
+          "Your real needs, building up from nothing",
+          "A friend's budget",
+          "Your bank's advice"
+        ],
+        "answer": 1,
+        "explanation": "It rebuilds spending from actual needs rather than copying past spending."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--23",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "career",
+        "work"
+      ],
+      "title": "Career: what does the job actually need?",
+      "body": "Careers are full of analogy: 'you need ten years before you can lead', 'you need this certificate', 'people like me don't get that role'.\n\nBreak a target job down. What does the person in it actually do each week? Which skills produce the results they are paid for? What proof would convince the person who hires them?\n\nYou will often find the real requirements are fewer and more specific than the job advert suggests. Then rebuild: what is the shortest honest path to those skills and that proof? Talking to two people already in the role is one of the best ways to get bedrock facts.",
+      "apply_it": "Pick a role you want. Ask someone in it: 'What do you actually spend your week doing, and what makes someone good at it?' Write down the answers.",
+      "quiz": {
+        "question": "What is the best source of bedrock facts about a job?",
+        "options": [
+          "The job title",
+          "People who actually do the job",
+          "Online rumours",
+          "Your own guesses"
+        ],
+        "answer": 1,
+        "explanation": "People in the role can tell you what the work really involves and what success needs."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--24",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "health",
+        "habits"
+      ],
+      "title": "Health: back to basics, safely",
+      "body": "Health advice is crowded with trends. First principles help you see the basics that stay true: sleep, movement, a balanced diet, not smoking, limiting alcohol and staying connected to people. Big public health bodies agree on these, while fashions come and go.\n\nUse the method to rebuild your habits, not to overrule doctors. Ask: what is the basic need here (rest, energy, strength)? What is the simplest habit that meets it? What is getting in the way?\n\nFor medical conditions, the bedrock facts come from qualified professionals, so they belong in your rebuild from the start.",
+      "apply_it": "Pick one health goal. Write the basic need underneath it and the simplest daily habit that would meet it. Check it with a trusted health source.",
+      "quiz": {
+        "question": "How should you use first principles on health?",
+        "options": [
+          "To ignore your doctor",
+          "To rebuild habits around the basics, using professional advice as bedrock",
+          "To follow every new trend",
+          "To avoid all advice"
+        ],
+        "answer": 1,
+        "explanation": "Basics and expert medical facts form the foundation; the method helps you build habits on them."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--25",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "business",
+        "customers"
+      ],
+      "title": "Business: start from the customer's problem",
+      "body": "Many businesses copy a competitor and try to be slightly cheaper. First principles start elsewhere: what problem does the customer actually have, and what does it cost them now in money, time and stress?\n\nThen break your offer down. Which parts truly solve that problem, and which are just industry habit? Can any step be removed, combined or done in a completely different way?\n\nA classic example is the shipping container. Instead of improving how dockworkers loaded loose cargo, it asked what moving goods really requires and redesigned the whole process around one standard box.",
+      "apply_it": "Write your customer's main problem in their words. List every step of your offer and mark which ones directly solve that problem.",
+      "quiz": {
+        "question": "Where does first principles business thinking start?",
+        "options": [
+          "With a competitor's price",
+          "With the customer's actual problem and what it costs them",
+          "With a logo",
+          "With office space"
+        ],
+        "answer": 1,
+        "explanation": "Understanding the real problem lets you design an offer from the need, not from industry habit."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--26",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "cost",
+        "products"
+      ],
+      "title": "Products: the cost floor",
+      "body": "A powerful habit is to work out the cost floor: the lowest possible cost to make something, set by its materials and the energy needed, before labour, overheads and profit.\n\nCompare the floor with the current price. A small gap means the product is already efficient. A huge gap, like Musk's reported 2 percent for rocket materials, means most of the cost comes from how it is made, sold or delivered, and that is where innovation can happen.\n\nThis works for small things too: a home-cooked meal versus a takeaway, a do-it-yourself repair versus a callout fee.",
+      "apply_it": "Choose one product or service you buy. Estimate its cost floor and compare it with the price. Where does the gap come from?",
+      "quiz": {
+        "question": "What does a big gap between cost floor and price suggest?",
+        "options": [
+          "The product is perfectly efficient",
+          "Most of the cost is in how it is made or delivered, where improvement may be possible",
+          "Materials are very expensive",
+          "Prices never change"
+        ],
+        "answer": 1,
+        "explanation": "A large gap shows the cost is mainly in process, which can be redesigned."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--27",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "learning",
+        "understanding"
+      ],
+      "title": "Learning: understand, don't memorise",
+      "body": "First principles thinking is also the best way to learn. Instead of memorising rules, ask why each rule is true until you reach something basic.\n\nIn maths, understanding why a formula works lets you rebuild it when you forget it. In cooking, knowing that heat, fat, acid and salt control flavour lets you fix any recipe. In language, knowing why a grammar pattern exists helps you use it in new sentences.\n\nA good test is to explain the idea simply, without jargon, to someone new. Where you get stuck is where your understanding rests on memory, not principles.",
+      "apply_it": "Choose something you learned by heart. Explain why it is true, in plain words, to a friend or on paper. Mark where you got stuck.",
+      "quiz": {
+        "question": "What is a sign that your understanding rests on memory rather than principles?",
+        "options": [
+          "You can explain it simply",
+          "You get stuck when explaining why it works",
+          "You enjoy the subject",
+          "You learned it recently"
+        ],
+        "answer": 1,
+        "explanation": "Getting stuck on 'why' shows the gap between memorised rules and real understanding."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--28",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "estimation",
+        "fermi"
+      ],
+      "title": "Quick estimates from first principles",
+      "body": "When you lack data, estimate from basics. Physicist Enrico Fermi was known for rough calculations that came surprisingly close using only simple known facts. Such questions are now called Fermi problems.\n\nExample: how many hours a year do you spend commuting? About 45 minutes each way, five days a week, roughly 46 working weeks: 1.5 × 5 × 46 is about 345 hours, more than eight full working weeks.\n\nBreak the unknown into parts you can guess, multiply them, and sanity-check the result. Being roughly right quickly beats waiting to be exactly right.",
+      "apply_it": "Estimate, from first principles, how much you spend a year on one regular habit such as coffee, takeaways or subscriptions. Then check it.",
+      "quiz": {
+        "question": "What is the core trick in a Fermi estimate?",
+        "options": [
+          "Guess one big number",
+          "Break the unknown into smaller parts you can estimate and combine them",
+          "Search for the exact answer",
+          "Ask an expert"
+        ],
+        "answer": 1,
+        "explanation": "Splitting an unknown into estimable parts gives a fast, reasonable answer."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--29",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "decisions",
+        "choices"
+      ],
+      "title": "Big decisions: rebuild the options",
+      "body": "Big decisions often shrink to two options: take the job or not, move or stay. That is usually an analogy too, copied from how others frame it.\n\nRebuild the decision. First, the real goal: what do you want your life to look like in three years? Second, the bedrock facts: money, time, people, health, skills. Third, generate at least four options from those facts, including combinations like 'take the job but negotiate remote days'.\n\nThen ask of each option: what would have to be true for this to be the best choice? Check the cheapest of those things first.",
+      "apply_it": "Take one big decision you face. Write at least four options, then for each write what would have to be true for it to be best.",
+      "quiz": {
+        "question": "Why rebuild a big decision's options?",
+        "options": [
+          "Two options are always enough",
+          "The usual either-or framing is often copied and hides better options",
+          "To delay deciding",
+          "To please others"
+        ],
+        "answer": 1,
+        "explanation": "Starting from goals and facts reveals options that a yes or no framing hides."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--30",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-3-practitioner",
+        "recap",
+        "practice"
+      ],
+      "title": "Level 3 check: three real rebuilds",
+      "body": "By now you have applied first principles to money, career, health, business, products, learning, estimates and big decisions. The pattern is always the same: real goal, bedrock facts, rebuilt options, compare.\n\nWhat changes is where the bedrock comes from. For money it is your actual numbers. For careers it is people in the job. For health it is professional advice and basic needs. For products it is materials and the cost floor.\n\nBefore Level 4, make sure you have finished at least three rebuilds on real decisions. The pro level is about refining a skill you already use.",
+      "apply_it": "Check you have completed three real rebuilds. If not, finish them now, one page each, and note what changed in each decision.",
+      "quiz": {
+        "question": "What stays the same across every application in Level 3?",
+        "options": [
+          "The source of bedrock facts",
+          "The pattern: real goal, bedrock facts, rebuilt options, compare",
+          "The final answer",
+          "The time it takes"
+        ],
+        "answer": 1,
+        "explanation": "The method is constant; only the source of the basic facts changes."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--31",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "pro",
+        "overview"
+      ],
+      "title": "Level 4: Thinking like a pro",
+      "body": "Pros are not people who use first principles on everything. They know when to use it, they avoid its traps, they combine it with other tools, and they test their conclusions against reality.\n\nThis final level covers the traps that catch clever people, advanced tools such as inversion and constraint testing, how to use first principles with a team, how to get faster with practice, and a capstone project.\n\nAt this level, the measure of skill is not how radical your ideas are. It is how often your rebuilt conclusions turn out to be right when tested.",
+      "apply_it": "Look back at your three Level 3 rebuilds. Which conclusions have you actually tested? Plan a test for one that you haven't.",
+      "quiz": {
+        "question": "What best measures skill at first principles thinking?",
+        "options": [
+          "How radical your ideas are",
+          "How often rebuilt conclusions prove right when tested",
+          "How often you disagree with experts",
+          "How long you spend thinking"
+        ],
+        "answer": 1,
+        "explanation": "Real skill shows in conclusions that hold up against reality."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--32",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "traps",
+        "fake-bedrock"
+      ],
+      "title": "Trap 1: fake bedrock",
+      "body": "The most common mistake is stopping too early, treating an assumption as a first principle. 'People will never pay for that' sounds like bedrock, but it is a prediction. 'Materials cost $80' sounds solid, but only if you checked current prices.\n\nTest your bedrock with one question: could a reasonable, informed person disagree with this? If yes, it is not bedrock yet. Real first principles are things nearly everyone informed accepts: measured numbers, physical limits, basic human needs.\n\nWhen in doubt, label it 'working assumption' and plan a test. Honest labels prevent confident mistakes.",
+      "apply_it": "Review the bedrock list from your best rebuild. For each item, ask: could an informed person disagree? Relabel any that fail.",
+      "quiz": {
+        "question": "What test helps spot fake bedrock?",
+        "options": [
+          "Whether it sounds confident",
+          "Whether an informed, reasonable person could disagree",
+          "Whether you like it",
+          "Whether it is short"
+        ],
+        "answer": 1,
+        "explanation": "If informed people could disagree, it is still an assumption, not a first principle."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--33",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "traps",
+        "chestertons-fence"
+      ],
+      "title": "Trap 2: tearing down fences you don't understand",
+      "body": "Writer G. K. Chesterton described a fence across a road. A hasty reformer says: I see no use for this, clear it away. A wiser one says: find out why it was put there first, then we can talk.\n\nFirst principles thinkers are especially prone to this trap. When you rebuild from scratch, old rules look pointless. But some exist for reasons you can't see from the outside: a safety incident, a legal duty, a lesson learned the hard way.\n\nBefore removing anything, ask why it exists. Sometimes the reason is gone. Sometimes it is still there, and you just avoided a costly mistake.",
+      "apply_it": "Find one rule you think is pointless. Ask the person who knows its history why it exists. Write down what you learn.",
+      "quiz": {
+        "question": "What should you do before removing a rule that seems useless?",
+        "options": [
+          "Remove it immediately",
+          "Find out why it was put there",
+          "Ignore it",
+          "Make more rules"
+        ],
+        "answer": 1,
+        "explanation": "Understanding a rule's reason first avoids repeating the mistake it was there to prevent."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--34",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "traps",
+        "overuse"
+      ],
+      "title": "Trap 3: using it everywhere",
+      "body": "First principles thinking is slow and tiring. Using it on every choice leads to decision fatigue and paralysis, and makes you exhausting to work with.\n\nPros budget it. They use it on a few decisions that are big, repeated or stuck, and use good analogies, habits and trusted experts for the rest. They also know when 'good enough' is the right answer.\n\nA simple rule: if a decision is cheap to reverse and the stakes are small, copy what works. Save deep thinking for decisions that are costly to reverse or that you will repeat many times.",
+      "apply_it": "List ten decisions you made this week. Mark the one or two that deserved first principles thinking and the rest that didn't.",
+      "quiz": {
+        "question": "When is copying what works the right choice?",
+        "options": [
+          "Never",
+          "For decisions that are cheap to reverse and low stakes",
+          "For every big decision",
+          "Only at work"
+        ],
+        "answer": 1,
+        "explanation": "Low-stakes, reversible choices don't justify the effort of rebuilding from scratch."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--35",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "traps",
+        "ego",
+        "bias"
+      ],
+      "title": "Trap 4: falling in love with your rebuild",
+      "body": "After working hard on a rebuild, it is tempting to defend it against all evidence. This is the same mistake as clinging to tradition, just with your own idea instead of someone else's.\n\nGuard against it. Before you commit, write down what result would prove your rebuild wrong. Ask a sharp, honest person to attack it. Look for evidence against it as hard as you looked for evidence for it.\n\nDescartes himself invited readers to send objections and promised to admit his errors plainly. A first principles thinker applies the method to their own conclusions too.",
+      "apply_it": "For your best rebuild, write: 'I will change my mind if…'. Then ask one critical person to find its weakest point.",
+      "quiz": {
+        "question": "How can you guard against falling in love with your own rebuild?",
+        "options": [
+          "Never share it",
+          "Decide in advance what evidence would prove it wrong, and invite criticism",
+          "Repeat it often",
+          "Only ask friends"
+        ],
+        "answer": 1,
+        "explanation": "Setting a test for being wrong and inviting criticism keeps your own ideas honest."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--36",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "inversion",
+        "tools"
+      ],
+      "title": "Advanced tool: inversion",
+      "body": "Sometimes the best way forward is backwards. Inversion means asking: what would guarantee failure? Then avoid those things.\n\nWant a healthy marriage? List what reliably destroys one: contempt, neglect, never talking about money. Want a successful product? List why products fail: nobody needs it, too expensive, too hard to use.\n\nInversion pairs well with first principles because failure causes are often easier to find and more certain than success formulas. Removing a basic cause of failure is often the highest-value move you can make.",
+      "apply_it": "For your main goal, list five things that would guarantee failure. Check you are not doing any of them.",
+      "quiz": {
+        "question": "What does inversion ask?",
+        "options": [
+          "What will make me famous?",
+          "What would guarantee failure, so I can avoid it?",
+          "What are others doing?",
+          "What is the fastest option?"
+        ],
+        "answer": 1,
+        "explanation": "Inversion works backwards from failure to find what must be avoided."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--37",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "constraints",
+        "tools"
+      ],
+      "title": "Advanced tool: test every constraint",
+      "body": "Pros sort constraints into hard and soft. Hard constraints come from physics, law, safety and real budgets. Soft constraints come from habit, policy, preference and 'we've always done it'.\n\nFor each constraint on your problem, ask: what would happen if we ignored this? If the answer is 'it would break', 'someone would get hurt' or 'it's illegal', it is hard. If the answer is 'someone might be annoyed' or 'it's not how we do it', it is soft and up for discussion.\n\nMost breakthroughs come from questioning a soft constraint that everyone treated as hard.",
+      "apply_it": "List every constraint on your problem. Label each hard or soft. Pick one soft one and imagine removing it.",
+      "quiz": {
+        "question": "Which is a soft constraint?",
+        "options": [
+          "A law of physics",
+          "A legal safety requirement",
+          "'We've always done it this way'",
+          "A real budget limit"
+        ],
+        "answer": 2,
+        "explanation": "Habit is a soft constraint that can be questioned; physics, law and real budgets are hard."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--38",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "second-order",
+        "consequences"
+      ],
+      "title": "Advanced tool: think one step further",
+      "body": "A rebuilt solution can look great until you ask: and then what? Second-order thinking traces consequences beyond the first effect.\n\nCut the price in half: more customers (first order). Then what? Competitors cut too, margins shrink, quality may suffer (second order). Remove a meeting: more focus time. Then what? Some decisions may now happen in hallways without the right people.\n\nFor every rebuild, run 'and then what?' twice. It does not mean never acting. It means you act knowing the likely ripples, and can prepare for them.",
+      "apply_it": "Take your favourite rebuilt solution. Ask 'and then what?' twice and write down the second-order effects.",
+      "quiz": {
+        "question": "What does second-order thinking add?",
+        "options": [
+          "Speed",
+          "Consideration of consequences beyond the first effect",
+          "More options",
+          "Less effort"
+        ],
+        "answer": 1,
+        "explanation": "It traces what happens after the immediate result, so ripple effects are not a surprise."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--39",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "teams",
+        "communication"
+      ],
+      "title": "Using first principles with a team",
+      "body": "Rebuilding alone is hard; rebuilding with a team can be powerful, or tense. A few habits help.\n\nAgree on the goal first, so you are rebuilding toward the same thing. Separate idea from person: you are questioning assumptions, not colleagues. Ask 'how do we know?' rather than 'you're wrong'. Write assumptions on a shared board and label them together as fact, assumption or convention.\n\nFinally, respect people's experience. Their knowledge is often the fastest route to bedrock facts and the fences whose reasons you can't see.",
+      "apply_it": "In your next team meeting, suggest listing the assumptions behind one plan and labelling them together. Note what changes.",
+      "quiz": {
+        "question": "What is a good way to challenge an idea in a team?",
+        "options": [
+          "Say 'you're wrong'",
+          "Ask 'how do we know?' and question the assumption, not the person",
+          "Stay silent",
+          "Overrule others"
+        ],
+        "answer": 1,
+        "explanation": "Questioning assumptions rather than people keeps the discussion focused and safe."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--40",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "speed",
+        "practice",
+        "habit"
+      ],
+      "title": "Getting fast: make it a habit",
+      "body": "At first the method takes an hour per problem. With practice it can take minutes, because you start recognising patterns: cost floors, fake bedrock, soft constraints.\n\nBuild the habit deliberately. Once a week, pick one thing you see, such as a product, a price or a rule, and spend ten minutes on it: what is it made of, what does it really cost, why is it this way? Keep a notebook of rebuilds and what you learned.\n\nOver months, your store of checked basic truths grows. Each one makes the next rebuild faster, because you don't have to rediscover it.",
+      "apply_it": "Set a weekly 10-minute reminder called 'First principles practice'. Keep a notebook of every rebuild.",
+      "quiz": {
+        "question": "Why does first principles thinking get faster with practice?",
+        "options": [
+          "You stop checking facts",
+          "You build a store of checked truths and recognise common patterns",
+          "Problems get easier",
+          "You skip the method"
+        ],
+        "answer": 1,
+        "explanation": "Accumulated verified knowledge and pattern recognition speed up each new rebuild."
+      }
+    },
+    {
+      "id": "guide-first-principles-thinking-zero-to-pro--41",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "level-4-pro",
+        "capstone",
+        "project",
+        "mastery"
+      ],
+      "title": "Final project: your first principles rebuild",
+      "body": "Your capstone brings everything together. Choose one real, meaningful problem: a career move, a business idea, a money goal or a stubborn habit.\n\n1. State the real goal and list every assumption.\n2. Break it down with five whys, Socratic questions and a parts tree, and label your bedrock.\n3. Check for fake bedrock and fences you don't understand.\n4. Rebuild at least four options, using inversion and constraint testing.\n5. Run 'and then what?' twice, and compare with the usual way.\n6. Choose, write down what would prove you wrong, test the cheapest assumption, and review in a month.\n\nComplete this and you are no longer learning first principles thinking. You are using it.",
+      "apply_it": "Do the six-step capstone on one real problem. Put a date one month away in your calendar to review the result.",
+      "quiz": {
+        "question": "What final step makes the capstone complete?",
+        "options": [
+          "Telling everyone your answer",
+          "Testing the cheapest assumption and reviewing the result later",
+          "Choosing the most radical option",
+          "Never changing your mind"
+        ],
+        "answer": 1,
+        "explanation": "Testing and reviewing keeps the rebuild tied to reality, which is what mastery requires."
+      }
+    }
+  ]
+}

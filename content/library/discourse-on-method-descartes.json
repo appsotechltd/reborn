@@ -1,0 +1,897 @@
+{
+  "source": {
+    "id": "discourse-on-method-descartes",
+    "title": "Discourse on the Method",
+    "authors": [
+      "René Descartes"
+    ],
+    "kind": "book",
+    "url": "https://www.gutenberg.org/ebooks/59",
+    "licence": "public-domain",
+    "licence_url": "https://www.gutenberg.org/policy/license.html",
+    "attribution": "René Descartes, Discourse on the Method, translated by John Veitch, Project Gutenberg, public domain",
+    "publisher": "Project Gutenberg",
+    "year": 1637,
+    "language": "en",
+    "translator": "John Veitch",
+    "retrieved_at": "2026-12-12",
+    "notes": "Descartes published the Discourse in French in 1637; John Veitch's English translation dates from 1850, so both are public domain everywhere (Gutenberg #59). Cards focus on the method of rebuilding beliefs from first principles: doubt, the four rules, the provisional rules for living while you rethink, the cogito as a first principle, testing and writing things down. Parts IV-V on proofs of God, anatomy and animal souls are not used beyond the cogito."
+  },
+  "cards": [
+    {
+      "id": "discourse-on-method-descartes--01",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "method",
+        "reasoning"
+      ],
+      "title": "A good mind is not enough; you need a good method",
+      "body": "Descartes opens with a joke: good sense is the one thing nobody wishes they had more of. Then he turns it into a serious point. If everyone has roughly the same power to reason, why do we disagree so much? His answer is that we steer our thinking down different roads and look at different things.\n\nSo the difference between clear and muddled thinkers is not raw brainpower. It is method: how you point your mind, in what order, and what you refuse to skip. That is good news, because a method can be learned.",
+      "quote": "For to be possessed of a vigorous mind is not enough; the prime requisite is rightly to apply it.",
+      "locator": "Part I ¶1",
+      "apply_it": "Think of one recent decision that went badly. Was the problem a lack of intelligence, or the way you approached it? Write one sentence on what a better method would have been.",
+      "quiz": {
+        "question": "According to Descartes, why do people reach different opinions?",
+        "options": [
+          "Some people are born with far more reason",
+          "They direct their thinking along different paths",
+          "Only scholars can reason well",
+          "Opinions are random"
+        ],
+        "answer": 1,
+        "explanation": "He argues reason is fairly equal in everyone; the difference comes from how we conduct our thoughts and what we attend to."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--02",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "patience",
+        "method"
+      ],
+      "title": "Slow and on the right road beats fast and lost",
+      "body": "Brilliant people, Descartes warns, can go badly wrong precisely because they move fast. The greatest minds are capable of the greatest mistakes. Someone slower who keeps to a straight, sound path can end up much further along than a runner who keeps leaving it.\n\nFirst principles thinking is like this. It is rarely the quickest way to an answer. But because every step rests on something checked, you seldom have to walk back. Speed that skips the checks only feels like progress.",
+      "quote": "those who travel very slowly may yet make far greater progress, provided they keep always to the straight road, than those who, while they run, forsake it.",
+      "locator": "Part I ¶1",
+      "apply_it": "Pick a problem you have been rushing. Write the next three steps you would take if you were walking slowly and checking each one.",
+      "quiz": {
+        "question": "What is Descartes' point about speed of thought?",
+        "options": [
+          "Fast thinkers always win",
+          "A slow thinker on a sound path can outpace a fast one who strays",
+          "Speed and accuracy are the same thing",
+          "Slow thinkers should not bother"
+        ],
+        "answer": 1,
+        "explanation": "Keeping to a sound path matters more than raw speed; the runner who leaves the road loses ground."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--03",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "humility",
+        "self-deception"
+      ],
+      "title": "We are poor judges of our own ideas",
+      "body": "Even as he presents his method, Descartes admits he might be fooling himself. What he takes for gold and diamonds could be cheap copper and glass. We are easily deceived about anything that concerns ourselves, and praise from friends is the least trustworthy kind.\n\nThis is the starting attitude of a first principles thinker. Your favourite idea gets no special pass. Because you are biased in its favour, it needs more checking, not less, and the people who like you are not the ones to check it.",
+      "quote": "it is but a little copper and glass, perhaps, that I take for gold and diamonds.",
+      "locator": "Part I ¶4",
+      "apply_it": "Name an idea of yours you are proud of. Ask someone who has no reason to flatter you to find its weakest point.",
+      "quiz": {
+        "question": "Why does Descartes distrust his friends' judgments of his work?",
+        "options": [
+          "Friends are usually uneducated",
+          "Judgments given in our favour are easy to be deceived by",
+          "Friends never read carefully",
+          "He did not have friends"
+        ],
+        "answer": 1,
+        "explanation": "We are prone to delusion about ourselves, and friendly verdicts are especially suspect."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--04",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "education",
+        "doubt"
+      ],
+      "title": "Finishing school can show you how little you know",
+      "body": "Descartes studied at one of the best schools in Europe and read everything he could find. When he finished, he expected clear, certain knowledge. Instead he found himself tangled in doubts and errors, and felt his learning had mostly revealed his own ignorance.\n\nThat discomfort became his starting point. Knowing many opinions is not the same as knowing what is true. A first principles thinker treats a pile of learned answers as material to examine, not as a finished building.",
+      "quote": "I was convinced I had advanced no farther in all my attempts at learning, than the discovery at every turn of my own ignorance.",
+      "locator": "Part I ¶6",
+      "apply_it": "List three things you were taught that you have never checked for yourself. Circle the one that matters most to your life.",
+      "quiz": {
+        "question": "What did Descartes conclude when he finished his schooling?",
+        "options": [
+          "He knew everything useful",
+          "His learning had mostly shown him his own ignorance",
+          "School had been a waste of time in every way",
+          "Only mathematics was false"
+        ],
+        "answer": 1,
+        "explanation": "He felt his studies uncovered doubts and errors, and above all his own ignorance."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--05",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "foundations",
+        "evidence"
+      ],
+      "title": "Beautiful ideas can stand on sand",
+      "body": "Descartes loved mathematics because its reasoning was certain, and was surprised that nothing grander had been built on such solid ground. Meanwhile the moral philosophers of his day built towering, magnificent palaces of praise for virtue, but on foundations of sand and mud: they never said clearly what virtue was.\n\nThe lesson works anywhere. An impressive structure tells you nothing about its base. Before you admire a plan, a theory or a business model, dig down and ask what it actually rests on.",
+      "quote": "very towering and magnificent palaces with no better foundation than sand and mud",
+      "locator": "Part I ¶10",
+      "apply_it": "Take a popular piece of advice you follow. Write down what it rests on: evidence, experience, or just repetition?",
+      "quiz": {
+        "question": "What was wrong with the moral philosophy Descartes criticised?",
+        "options": [
+          "It was too short",
+          "It praised virtue grandly but gave no solid criterion for it",
+          "It used mathematics",
+          "It was written in French"
+        ],
+        "answer": 1,
+        "explanation": "Its conclusions were impressive but its foundation was weak; it never defined virtue clearly."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--06",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "custom",
+        "beliefs"
+      ],
+      "title": "Custom is not proof",
+      "body": "Travelling, Descartes saw whole nations happily approve of things that looked absurd to him, and noticed his own country did the same in their eyes. The great lesson he drew was to stop holding firm beliefs about anything he had accepted only because of example and custom.\n\nMuch of what we treat as obvious is simply local habit. Spotting that is the first step of first principles thinking: separating 'this is true' from 'this is how things are done around here'.",
+      "quote": "I learned to entertain too decided a belief in regard to nothing of the truth of which I had been persuaded merely by example and custom",
+      "locator": "Part I ¶15",
+      "apply_it": "Write down one 'obvious' rule in your job or family. Find out whether people somewhere else do it differently, and why.",
+      "quiz": {
+        "question": "What did travel teach Descartes?",
+        "options": [
+          "Foreign customs are always wrong",
+          "Not to hold strong beliefs that rest only on example and custom",
+          "That his country had the best habits",
+          "To stop thinking about customs"
+        ],
+        "answer": 1,
+        "explanation": "Seeing customs vary widely showed him that habit alone is no ground for firm belief."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--07",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "consequences",
+        "real-world"
+      ],
+      "title": "Trust reasoning that has something at stake",
+      "body": "Descartes left his books to study 'the great book of the world'. He expected more truth in how ordinary people reason about their own affairs, where a bad judgment soon punishes them, than in a scholar's speculation that costs the scholar nothing if it is wrong.\n\nReal consequences keep reasoning honest. When you test an idea, look for places where reality pushes back quickly: a customer who will or won't pay, a bridge that will or won't hold. Feedback is the fastest teacher of what is actually true.",
+      "quote": "the issue of which must presently punish him if he has judged amiss",
+      "locator": "Part I ¶14",
+      "apply_it": "Find a cheap, quick way to let reality test one of your assumptions this week, such as asking five real customers instead of guessing.",
+      "quiz": {
+        "question": "Where did Descartes expect to find more truth?",
+        "options": [
+          "In speculation with no consequences",
+          "In people reasoning about affairs where a mistake will cost them",
+          "In ancient books only",
+          "In popular opinion"
+        ],
+        "answer": 1,
+        "explanation": "Reasoning that faces real consequences is corrected quickly, so it tends to be sounder."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--08",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "design",
+        "systems"
+      ],
+      "title": "One clear plan often beats a patched-up pile",
+      "body": "Descartes noticed that buildings designed by one architect are usually better than old ones many people have patched, and that towns grown from villages have crooked streets while planned towns are orderly. Patchwork happens when each new part is fitted to old walls built for other purposes.\n\nFirst principles thinking asks what you would design if you started fresh from the goal, instead of adding another patch. You will not always rebuild, but seeing the clean design shows how much the old walls are costing you.",
+      "quote": "the difficulty of reaching high perfection with but the materials of others to operate on, will be readily acknowledged.",
+      "locator": "Part II ¶1",
+      "apply_it": "Pick a messy process you use. Sketch how you would design it from scratch for its goal, ignoring how it grew.",
+      "quiz": {
+        "question": "Why are patched-up buildings and towns often worse, according to Descartes?",
+        "options": [
+          "Old materials are always weak",
+          "New parts are forced to fit old structures built for other purposes",
+          "Architects are lazy",
+          "Towns should never grow"
+        ],
+        "answer": 1,
+        "explanation": "Working around others' old walls makes it hard to reach a clean, well-ordered whole."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--09",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "beliefs",
+        "childhood"
+      ],
+      "title": "Many of your beliefs were installed before you could reason",
+      "body": "We were all children before we were adults, Descartes says, ruled for years by our desires and by teachers who often contradicted each other. So it is almost impossible that our judgments are as sound as they would be if we had used mature reason from birth.\n\nThis is not an insult; it is just how people grow up. But it means some of your deepest assumptions were never chosen. They arrived. A first principles thinker goes back and inspects them as an adult.",
+      "quote": "it is almost impossible that our judgments can be so correct or solid as they would have been, had our reason been mature from the moment of our birth",
+      "locator": "Part II ¶1",
+      "apply_it": "Write down a belief about money or success you picked up as a child. Ask: would I choose this belief today if I met it fresh?",
+      "quiz": {
+        "question": "Why does Descartes think our judgments are less solid than they could be?",
+        "options": [
+          "We are lazy",
+          "We formed many of them as children, guided by desires and conflicting teachers",
+          "Adults cannot reason",
+          "Teachers are always wrong"
+        ],
+        "answer": 1,
+        "explanation": "Beliefs formed before mature reason, under mixed guidance, are unlikely to be fully sound."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--10",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "rebuilding",
+        "beliefs"
+      ],
+      "title": "Clear the site, then rebuild your beliefs",
+      "body": "Descartes decided to sweep away all the opinions he had accepted on trust, so he could later let in better ones, or the same ones once reason had checked them. He thought this would serve his life far better than building on old foundations he had taken on trust as a young man.\n\nThis is the heart of first principles thinking. Notice the second half: you may end up keeping a belief. The point is not to reject everything but to know why you hold what you hold.",
+      "quote": "that I might afterwards be in a position to admit either others more correct, or even perhaps the same when they had undergone the scrutiny of reason.",
+      "locator": "Part II ¶2",
+      "apply_it": "Choose one belief that guides a big decision. Put it aside, rebuild an answer from facts you can check, and see whether you arrive back at it.",
+      "quiz": {
+        "question": "What may happen to an old belief after Descartes' scrutiny?",
+        "options": [
+          "It must always be thrown out",
+          "It may be replaced, or kept once reason has checked it",
+          "It becomes certain automatically",
+          "It is forgotten"
+        ],
+        "answer": 1,
+        "explanation": "He expected to admit better opinions, or even the same ones, once they passed the test of reason."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--11",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "caution",
+        "change"
+      ],
+      "title": "Rethink your own ideas before you overturn working systems",
+      "body": "Descartes is careful to say his project was to reform his own opinions, not to tear down states or institutions. Big structures are hard to rebuild once toppled. Long use has quietly fixed many of their flaws, like a winding mountain road that is smoother than a straight scramble over rocks.\n\nFirst principles thinking is powerful, and that is why it needs restraint. Rethink freely on paper. Before you tear down something that works, ask what its long history may have solved that you cannot see yet.",
+      "quote": "the defects are almost always more tolerable than the change necessary for their removal",
+      "locator": "Part II ¶2",
+      "apply_it": "Before changing a long-standing rule at work or home, list two problems it might be quietly solving.",
+      "quiz": {
+        "question": "Why does Descartes avoid overturning public institutions?",
+        "options": [
+          "They are perfect",
+          "Large structures are hard to rebuild, and custom has smoothed many of their flaws",
+          "He was not interested in politics",
+          "Rebuilding is always cheap"
+        ],
+        "answer": 1,
+        "explanation": "Toppled institutions are hard to set up again, and long use has corrected many defects."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--12",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "self-awareness",
+        "limits"
+      ],
+      "title": "Not everyone should start by doubting everything",
+      "body": "Descartes says plainly that stripping away all past beliefs is not for everyone. Two kinds of people should avoid it: the overconfident and hasty, who leave the beaten road and get lost for life, and those modest enough to know others judge better than they do, who are often wiser to learn from them.\n\nThe practical lesson: first principles thinking needs patience and honest self-knowledge. If you are rushing, slow down first. If you lack the basics, learn from good teachers before you rebuild.",
+      "quote": "The single design to strip one’s self of all past beliefs is one that ought not to be taken by every one.",
+      "locator": "Part II ¶3",
+      "apply_it": "Rate yourself honestly from 1 to 5 on patience with a problem you want to rethink. If under 3, set aside a fixed hour for it instead of rushing.",
+      "quiz": {
+        "question": "Which people does Descartes think should not attempt his radical doubt?",
+        "options": [
+          "The overconfident and hasty, and those better served by learning from wiser people",
+          "Only mathematicians",
+          "Everyone over thirty",
+          "People who travel"
+        ],
+        "answer": 0,
+        "explanation": "He names the precipitate who lack patience, and those who would do better to follow more able guides."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--13",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "majority",
+        "truth"
+      ],
+      "title": "A majority vote does not make something true",
+      "body": "Descartes noticed that every absurd opinion has been held by some philosopher, and that fashions that look ridiculous today were admired ten years ago. He concluded that our opinions rest far more on custom and example than on knowledge. And on hard questions, the number of people who agree proves nothing; one person is more likely to find a difficult truth than a crowd.\n\nWhen everyone agrees, that is information, not proof. Ask what they are agreeing on and why.",
+      "quote": "a plurality of suffrages is no guarantee of truth where it is at all of difficult discovery",
+      "locator": "Part II ¶4",
+      "apply_it": "Next time you hear 'everyone knows that…', ask for the evidence behind it before you nod.",
+      "quiz": {
+        "question": "What does Descartes say about majority agreement on difficult questions?",
+        "options": [
+          "It guarantees truth",
+          "It is no guarantee of truth",
+          "It is always wrong",
+          "Only experts should vote"
+        ],
+        "answer": 1,
+        "explanation": "Many voices agreeing does not establish truth, especially where truth is hard to find."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--14",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "caution",
+        "patience"
+      ],
+      "title": "Walk slowly when you are in the dark",
+      "body": "Once Descartes decided to rely on his own reason, he compared himself to someone walking alone in the dark. He chose to move so slowly and carefully that, even if he did not get far, he would at least not fall. He even refused to throw out old opinions in a hurry, and first studied what his task required.\n\nWhen you rebuild from first principles, you lose the comfort of 'how it's done'. Go slower, check every step, and accept less distance in return for fewer falls.",
+      "quote": "like one walking alone and in the dark, I resolved to proceed so slowly and with such circumspection, that if I did not advance far, I would at least guard against falling.",
+      "locator": "Part II ¶5",
+      "apply_it": "On a problem you are rethinking, write down how you will check each step before moving on, and what would make you stop.",
+      "quiz": {
+        "question": "Why did Descartes compare himself to someone walking in the dark?",
+        "options": [
+          "He was afraid of the night",
+          "Without received opinions to guide him, he chose to move slowly to avoid falling",
+          "He studied at night",
+          "He disliked travel"
+        ],
+        "answer": 1,
+        "explanation": "Relying on his own reason with no familiar guide, he chose caution over speed."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--15",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "method",
+        "rules"
+      ],
+      "title": "A few rules kept always beat many rules kept sometimes",
+      "body": "Logic textbooks of his time offered endless precepts, many useless or harmful. Descartes compared this to a state with too many laws, which is often worse governed than one with few laws strictly enforced. He chose just four rules for his thinking and resolved never to break them once.\n\nThat is a good model for any thinking habit. A short checklist you actually use every time beats a long one you admire and ignore.",
+      "quote": "a state is best governed when, with few laws, these are rigidly administered",
+      "locator": "Part II ¶6",
+      "apply_it": "Write a three-step checklist for how you will think through your next big decision, and tape it where you will see it.",
+      "quiz": {
+        "question": "Why did Descartes choose only four rules?",
+        "options": [
+          "He could not remember more",
+          "A few rules kept firmly work better than many loosely kept",
+          "Logic was forbidden",
+          "Four is a lucky number"
+        ],
+        "answer": 1,
+        "explanation": "Like a state with few laws strictly kept, a few firmly kept rules guide thinking better."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--16",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "four-rules",
+        "evidence"
+      ],
+      "title": "Rule one: accept only what you clearly know",
+      "body": "Descartes' first rule was never to accept anything as true unless he clearly knew it to be so. That meant avoiding two enemies: haste, jumping to conclusions, and prejudice, believing what you already wanted to believe. He would include in a judgment only what was so clear it left no room for doubt.\n\nThis is the filter at the bottom of first principles thinking. Before you build on something, ask: do I know this, or do I just assume it?",
+      "quote": "never to accept anything for true which I did not clearly know to be such",
+      "locator": "Part II ¶7",
+      "apply_it": "Take your current plan and mark each claim K (I know this) or A (I'm assuming this). Test one A this week.",
+      "quiz": {
+        "question": "What two faults does Descartes' first rule guard against?",
+        "options": [
+          "Laziness and pride",
+          "Haste and prejudice",
+          "Fear and anger",
+          "Memory and imagination"
+        ],
+        "answer": 1,
+        "explanation": "He set out to avoid precipitancy (haste) and prejudice, and accept only what was clear beyond doubt."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--17",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "four-rules",
+        "problem-solving"
+      ],
+      "title": "Rule two: break a hard problem into parts",
+      "body": "The second rule was to divide each difficulty into as many parts as possible and as needed to solve it. A big tangled problem often feels impossible. Split into pieces, each piece becomes something you can actually examine and check.\n\nThis is how first principles thinkers find the basic facts underneath. 'Why is this product so expensive?' becomes: materials, labour, transport, overheads, profit. Each part can be checked separately, and the surprise is usually hiding in one of them.",
+      "quote": "to divide each of the difficulties under examination into as many parts as possible, and as might be necessary for its adequate solution.",
+      "locator": "Part II ¶8",
+      "apply_it": "Write down a problem that feels too big. Break it into at least five smaller parts, and pick one you can work on today.",
+      "quiz": {
+        "question": "What does Descartes' second rule ask you to do?",
+        "options": [
+          "Avoid hard problems",
+          "Divide each difficulty into as many parts as needed to solve it",
+          "Solve everything at once",
+          "Ask an expert"
+        ],
+        "answer": 1,
+        "explanation": "Splitting a difficulty into parts makes each part examinable and solvable."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--18",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "four-rules",
+        "order"
+      ],
+      "title": "Rule three: start simple and climb step by step",
+      "body": "The third rule was to think in order: begin with the simplest, easiest things to know and climb little by little to the more complex. Descartes even imposed an order on things that have no natural sequence, just so his thinking had one.\n\nThis is the rebuilding half of first principles thinking. Once you have broken a problem down, do not jump to the clever conclusion. Start from the plainest fact you are sure of and add one step at a time, checking each.",
+      "quote": "by commencing with objects the simplest and easiest to know, I might ascend by little and little, and, as it were, step by step, to the knowledge of the more complex",
+      "locator": "Part II ¶9",
+      "apply_it": "For a problem you have broken down, number the parts from simplest to hardest and solve them in that order.",
+      "quiz": {
+        "question": "What order does the third rule recommend?",
+        "options": [
+          "Hardest first",
+          "Simplest first, then step by step to the complex",
+          "Random order",
+          "Whatever an expert says"
+        ],
+        "answer": 1,
+        "explanation": "Begin with the simplest things and climb gradually to the more complex."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--19",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "four-rules",
+        "review"
+      ],
+      "title": "Rule four: check that nothing is missing",
+      "body": "The last rule was to make lists so complete and reviews so broad that he could be sure nothing was left out. Breaking down and rebuilding are only as good as their coverage. One forgotten part, a hidden cost or an overlooked risk, can wreck a neat conclusion.\n\nFinish every piece of first principles work with a review. Ask: what have I not counted? Who would see a part I missed? Then check those before you act.",
+      "quote": "in every case to make enumerations so complete, and reviews so general, that I might be assured that nothing was omitted.",
+      "locator": "Part II ¶10",
+      "apply_it": "Before your next decision, ask one person: 'What am I missing here?' Add whatever they say to your list.",
+      "quiz": {
+        "question": "What is the purpose of the fourth rule?",
+        "options": [
+          "To speed things up",
+          "To make sure nothing has been left out",
+          "To memorise the other rules",
+          "To impress others"
+        ],
+        "answer": 1,
+        "explanation": "Complete lists and general reviews ensure no part of the problem is omitted."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--20",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "compounding",
+        "knowledge"
+      ],
+      "title": "Each truth you find becomes a tool for the next",
+      "body": "Using his four rules, Descartes found that in a few months he could solve questions he had once thought very hard. The reason, he says, is that he started from the simplest and most general truths, so each truth he found became a rule for finding the next.\n\nThis is why first principles work compounds. Basic truths are reusable. Once you really understand what drives cost, or how attention works, that understanding unlocks many later problems, not just the one in front of you.",
+      "quote": "each truth discovered was a rule available in the discovery of subsequent ones",
+      "locator": "Part II ¶12",
+      "apply_it": "Write down one basic truth you learned solving a past problem. Name two other problems it could help you solve.",
+      "quiz": {
+        "question": "Why did Descartes' progress speed up?",
+        "options": [
+          "He worked longer hours",
+          "Each simple truth he found became a rule for finding further truths",
+          "He copied other mathematicians",
+          "The problems got easier"
+        ],
+        "answer": 1,
+        "explanation": "Starting from general truths meant each discovery helped with the next."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--21",
+      "topic": "personal-development",
+      "tags": [
+        "first-principles",
+        "action",
+        "rebuilding"
+      ],
+      "title": "Have somewhere to live while you rebuild",
+      "body": "Before you knock down the house you live in, Descartes says, you need more than a plan and builders. You need another place to stay meanwhile. So while his reason held back judgment, he adopted a temporary code to live by, so he would not be stuck unable to act.\n\nRethinking from first principles takes time, and life does not pause. Keep sensible working rules while you question the deeper ones, so doubt never becomes paralysis.",
+      "quote": "it is likewise necessary that we be furnished with some other house in which we may live commodiously during the operations",
+      "locator": "Part III ¶1",
+      "apply_it": "If you are rethinking a big area of life, write three temporary rules you will follow until your rethink is done.",
+      "quiz": {
+        "question": "Why did Descartes adopt a provisional code of conduct?",
+        "options": [
+          "So he would not be paralysed in action while he doubted his opinions",
+          "Because he loved rules",
+          "To please the church",
+          "Because he had finished his inquiry"
+        ],
+        "answer": 0,
+        "explanation": "Like a temporary home during rebuilding, it let him act decisively while judgment was suspended."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--22",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "beliefs",
+        "behaviour"
+      ],
+      "title": "Watch what people do, not only what they say",
+      "body": "To learn what sensible people around him really believed, Descartes chose to look at how they acted rather than what they said. Few people say exactly what they believe, he notes, and many do not even know what they believe, because believing something and knowing that you believe it are different acts.\n\nWhen you gather facts for a first principles rebuild, behaviour is better evidence than talk. What customers buy, what people actually do with their time, tells you more than surveys and slogans.",
+      "quote": "I ought rather to take cognizance of what they practised than of what they said",
+      "locator": "Part III ¶2",
+      "apply_it": "Find one place where you rely on what people say they want. Look for evidence of what they actually do instead.",
+      "quiz": {
+        "question": "Why did Descartes prefer to observe people's practice?",
+        "options": [
+          "Words are always lies",
+          "Few say exactly what they believe, and many don't know what they believe",
+          "Practice is easier to record",
+          "He could not hear well"
+        ],
+        "answer": 1,
+        "explanation": "Speech is an unreliable guide to belief; action reveals it better."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--23",
+      "topic": "mental-strength",
+      "tags": [
+        "first-principles",
+        "decisions",
+        "commitment"
+      ],
+      "title": "Lost in a forest, pick a direction and keep going",
+      "body": "Descartes' second rule for living was to be firm in action once he had decided, even on doubtful opinions. Travellers lost in a forest should not wander in circles or stand still, but walk straight in one direction. They may not reach the exact spot they wanted, but they will end up somewhere better than the middle of the forest.\n\nFirst principles thinking can tempt you to keep reconsidering forever. When you must act and cannot be certain, choose the most probable path and commit.",
+      "quote": "when it is not in our power to determine what is true, we ought to act according to what is most probable",
+      "locator": "Part III ¶3",
+      "apply_it": "Name a decision you keep reopening. Set a date, choose the most probable option, and commit to it until real new evidence arrives.",
+      "quiz": {
+        "question": "What should travellers lost in a forest do, according to Descartes?",
+        "options": [
+          "Stay still until rescued",
+          "Change direction often",
+          "Walk steadily in one direction",
+          "Go back the way they came"
+        ],
+        "answer": 2,
+        "explanation": "Holding one direction eventually gets them out, which beats wandering or waiting."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--24",
+      "topic": "personal-development",
+      "tags": [
+        "first-principles",
+        "control",
+        "contentment"
+      ],
+      "title": "Change your desires before you try to change the world",
+      "body": "Descartes' third rule for living was to try to master himself rather than fortune, and to change his desires rather than the order of the world. Little is fully in our power except our own thoughts. If we do our best and still fail at something outside our control, we can treat it as impossible and stop tormenting ourselves.\n\nFirst principles include facts about yourself. Separate what you control from what you don't, and spend your effort where it can actually move something.",
+      "quote": "to endeavor always to conquer myself rather than fortune, and change my desires rather than the order of the world",
+      "locator": "Part III ¶4",
+      "apply_it": "List what worries you this week in two columns: in my control and not in my control. Plan one action for the first column only.",
+      "quiz": {
+        "question": "What did Descartes' third maxim advise?",
+        "options": [
+          "Trying to control fortune harder",
+          "Mastering himself and adjusting his desires rather than the world",
+          "Giving up all desires forever",
+          "Relying on luck"
+        ],
+        "answer": 1,
+        "explanation": "He aimed to conquer himself rather than fortune, since only our thoughts are fully in our power."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--25",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "doubt",
+        "certainty"
+      ],
+      "title": "Doubt to find bedrock, not just to doubt",
+      "body": "Descartes insists he was not like the sceptics who doubt for the sake of doubting. His aim was the opposite: to find solid ground. He cleared away loose earth and sand so he could reach rock or clay he could build on.\n\nThis is the difference between first principles thinking and cynicism. Questioning everything is easy and useless on its own. The goal of all that digging is to hit something firm enough to stand on, and then build.",
+      "quote": "my design was singly to find ground of assurance, and cast aside the loose earth and sand, that I might reach the rock or the clay.",
+      "locator": "Part III ¶6",
+      "apply_it": "For a belief you are questioning, write what 'bedrock' would look like: the evidence that would let you stop doubting and build.",
+      "quiz": {
+        "question": "How did Descartes' doubt differ from the sceptics'?",
+        "options": [
+          "He doubted more",
+          "He doubted in order to find firm ground, not for its own sake",
+          "He never doubted anything",
+          "He doubted only mathematics"
+        ],
+        "answer": 1,
+        "explanation": "Sceptics doubted for doubt's sake; he doubted to reach certainty he could build on."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--26",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "rebuilding",
+        "learning-from-mistakes"
+      ],
+      "title": "Keep the useful rubble of old beliefs",
+      "body": "When you knock down an old house, Descartes notes, you usually keep the rubble to help build the new one. In the same way, when he tore down beliefs he judged badly founded, he collected observations and experience that helped him build sounder ones.\n\nRejecting an old idea is not wasted effort. The reasons it failed, and the facts you checked along the way, are building material. Keep notes as you dismantle, because they often become your new foundation.",
+      "quote": "just as in pulling down an old house, we usually reserve the ruins to contribute towards the erection",
+      "locator": "Part III ¶6",
+      "apply_it": "Think of a belief you have dropped. Write down two useful things you learned while finding out it was wrong.",
+      "quiz": {
+        "question": "What does Descartes do with the 'ruins' of rejected beliefs?",
+        "options": [
+          "Throws them away",
+          "Uses the observations and experience gained to build sounder beliefs",
+          "Keeps believing them in secret",
+          "Teaches them to others"
+        ],
+        "answer": 1,
+        "explanation": "Like reusing rubble from a demolished house, the process yields material for better beliefs."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--27",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "cogito",
+        "certainty"
+      ],
+      "title": "Find one thing you cannot doubt, and build from there",
+      "body": "Descartes pushed doubt as far as it would go: the senses mislead, reasoning slips, and dreams feel real. Yet while he was doubting, he noticed that he, the one doubting, had to exist. 'I think, therefore I am' survived every attack he could imagine, so he made it the first principle of his philosophy.\n\nYou rarely need doubt that extreme. But the pattern is the whole skill: push until something will not break, then build on it.",
+      "quote": "I concluded that I might, without scruple, accept it as the first principle of the philosophy of which I was in search.",
+      "locator": "Part IV ¶1",
+      "apply_it": "For a problem you care about, keep asking 'is this really true?' until you reach one statement you cannot honestly doubt. Write it down.",
+      "quiz": {
+        "question": "Why did Descartes accept 'I think, therefore I am' as his first principle?",
+        "options": [
+          "It was popular",
+          "No doubt, however extreme, could shake it",
+          "His teachers taught it",
+          "It came to him in a dream"
+        ],
+        "answer": 1,
+        "explanation": "It survived every ground for doubt, so it was secure enough to build on."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--28",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "senses",
+        "evidence"
+      ],
+      "title": "Let reason, not first impressions, have the last word",
+      "body": "We see the sun clearly, Descartes says, but that does not mean it is as small as it looks. People with jaundice see everything yellow; distant stars look tiny. Whether awake or asleep, we should accept something as true only on the evidence of reason, not because of how vividly the senses or imagination present it.\n\nFirst impressions are data, not verdicts. Ask what the impression actually shows, and what else must be true before you trust it.",
+      "quote": "we ought never to allow ourselves to be persuaded of the truth of anything unless on the evidence of our reason",
+      "locator": "Part IV ¶8",
+      "apply_it": "Next time something looks obviously true, write down one other explanation that would produce the same impression.",
+      "quiz": {
+        "question": "What does the example of the sun show?",
+        "options": [
+          "The senses are always right",
+          "A clear impression can still mislead, so reason must judge",
+          "The sun is small",
+          "Imagination is better than reason"
+        ],
+        "answer": 1,
+        "explanation": "We see the sun clearly but not its true size; reason has to correct the impression."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--29",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "writing",
+        "clarity"
+      ],
+      "title": "Write it down and weak ideas show themselves",
+      "body": "Descartes resolved to write up every result he thought important, as carefully as if it would be published. People examine more closely what they expect others to read. And, he admits, things that seemed true when he first thought of them often looked false once he tried to put them in writing.\n\nWriting is a first principles tool. A vague idea can hide its gaps in your head. Spelling out each step on paper forces you to see which ones you actually know.",
+      "quote": "frequently what has seemed to me true when I first conceived it, has appeared false when I have set about committing it to writing",
+      "locator": "Part VI ¶4",
+      "apply_it": "Write out the reasoning behind one decision as if a sharp stranger will read it. Mark the step you found hardest to write.",
+      "quiz": {
+        "question": "What happened when Descartes wrote his ideas down?",
+        "options": [
+          "They always became clearer and truer",
+          "Some that seemed true at first appeared false",
+          "He forgot them",
+          "He lost interest"
+        ],
+        "answer": 1,
+        "explanation": "Writing exposed flaws that were hidden when the ideas were only thought."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--30",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "experiments",
+        "testing"
+      ],
+      "title": "When several theories fit, design a test that tells them apart",
+      "body": "Descartes found that his simple principles could explain almost anything in several different ways. His hardest task was to discover which way was right. The only way out, he says, was to seek experiments whose results would differ depending on which explanation was true.\n\nThis is how first principles thinking meets reality. Reasoning gives you candidate answers; a well-chosen test picks between them. Look for the experiment where your explanations predict different results.",
+      "quote": "my greatest difficulty usually is to discover in which of these modes the effect is dependent upon them",
+      "locator": "Part VI ¶3",
+      "apply_it": "Write two possible explanations for a problem you face. Design one small test whose result would differ depending on which is right.",
+      "quiz": {
+        "question": "How did Descartes decide between explanations that all fitted his principles?",
+        "options": [
+          "He picked the simplest",
+          "He sought experiments whose results would differ between them",
+          "He asked a vote",
+          "He chose the oldest"
+        ],
+        "answer": 1,
+        "explanation": "Experiments that give different results under each explanation reveal the true one."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--31",
+      "topic": "communication",
+      "tags": [
+        "first-principles",
+        "debate",
+        "truth-seeking"
+      ],
+      "title": "Arguing to win is not the same as searching for truth",
+      "body": "Descartes had never seen a new truth emerge from the formal debates of the schools. Each side, he says, was busy trying to win and making the most of what merely looked plausible, rather than weighing the reasons on both sides. Good advocates do not automatically make good judges.\n\nWhen you reason from first principles with others, agree first that you are looking for what is true, not who is right. Then weigh the best case on each side.",
+      "quote": "each is much more occupied in making the best of mere verisimilitude, than in weighing the reasons on both sides of the question",
+      "locator": "Part VI ¶5",
+      "apply_it": "In your next disagreement, state the other person's best argument back to them before you give yours.",
+      "quiz": {
+        "question": "Why did school debates rarely find new truths, according to Descartes?",
+        "options": [
+          "The topics were too easy",
+          "Each side strove for victory rather than weighing reasons on both sides",
+          "Debaters were not clever",
+          "They debated in Latin"
+        ],
+        "answer": 1,
+        "explanation": "Trying to win pushes people toward plausible-sounding points rather than fair weighing."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--32",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "understanding",
+        "learning"
+      ],
+      "title": "You own what you work out for yourself",
+      "body": "Descartes noticed that when he explained his ideas to sharp listeners, they seemed to understand, yet when they repeated them back the ideas were changed beyond recognition. His conclusion: you never grasp a thing as fully when you learn it from someone else as when you discover it yourself.\n\nThat is one reason first principles thinking is worth the effort. Rebuilding an idea from the ground up gives you understanding you can adapt and extend, not just a borrowed conclusion.",
+      "quote": "one cannot so well seize a thing and make it one’s own, when it has been learned from another, as when one has himself discovered it.",
+      "locator": "Part VI ¶6",
+      "apply_it": "Take one idea you learned recently. Close the book and rebuild the explanation from scratch on paper, then compare.",
+      "quiz": {
+        "question": "What did Descartes notice when others repeated his ideas?",
+        "options": [
+          "They improved them",
+          "They changed them so much he could not recognise them",
+          "They repeated them perfectly",
+          "They refused to listen"
+        ],
+        "answer": 1,
+        "explanation": "Ideas learned second-hand were distorted, showing that self-discovered understanding runs deeper."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--33",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "collaboration",
+        "progress"
+      ],
+      "title": "Begin where others left off",
+      "body": "Descartes knew one life is too short to run every experiment. So he wanted to share what he found and invite others to add their discoveries, so each new worker could start where the last had stopped. Joining many lives and efforts, people could go much further together than anyone could alone.\n\nFirst principles thinking does not mean ignoring others. Check their work, keep what survives, and build on it. Rebuilding everything yourself every time is not rigour; it is waste.",
+      "quote": "by the last beginning where those before them had left off",
+      "locator": "Part VI ¶2",
+      "apply_it": "Before rethinking a problem, spend 20 minutes finding what others have already tested. Note what you can trust and what you must check.",
+      "quiz": {
+        "question": "What did Descartes hope sharing his findings would achieve?",
+        "options": [
+          "Fame for himself",
+          "Others starting where he left off, so together they could go further",
+          "Ending all research",
+          "Keeping others from competing"
+        ],
+        "answer": 1,
+        "explanation": "Connecting many people's work lets knowledge advance further than one person could take it."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--34",
+      "topic": "skills-mastery",
+      "tags": [
+        "first-principles",
+        "practice",
+        "skill"
+      ],
+      "title": "Knowing the method is not the same as having the skill",
+      "body": "Descartes expected critics to say craftsmen could not build his lens machines at first try. He answered that skill and practice are needed. He would be as surprised if they succeeded at once as if someone became an accomplished guitarist in a day just by having excellent sheet music in front of them.\n\nThe same goes for first principles thinking. Reading about it gives you the sheet music. Only repeated practice on real problems makes you able to play.",
+      "quote": "if a person were in one day to become an accomplished performer on the guitar, by merely having excellent sheets of music set up before him",
+      "locator": "Part VI ¶11",
+      "apply_it": "Schedule 15 minutes, three times this week, to practise breaking down one real problem to its basic facts.",
+      "quiz": {
+        "question": "What is the point of Descartes' guitar comparison?",
+        "options": [
+          "Music is easy",
+          "Good instructions do not replace practice and skill",
+          "Guitars are hard to build",
+          "Everyone can play at once"
+        ],
+        "answer": 1,
+        "explanation": "Having excellent sheet music doesn't make you a performer; skill takes practice."
+      }
+    },
+    {
+      "id": "discourse-on-method-descartes--35",
+      "topic": "learning",
+      "tags": [
+        "first-principles",
+        "feedback",
+        "humility"
+      ],
+      "title": "Invite objections and admit errors plainly",
+      "body": "Descartes asked readers to send their objections to his publisher so he could print them alongside his replies, letting readers see both and judge where the truth lay. He promised no long defensive answers, only to admit his errors frankly if convinced, or else state simply why he held his view.\n\nGood first principles thinkers do the same. They publish their reasoning, ask for the strongest objections, and treat being shown wrong as progress, not defeat.",
+      "quote": "with perfect frankness to avow my errors if I am convinced of them",
+      "locator": "Part VI ¶9",
+      "apply_it": "Share the reasoning behind one decision with someone who disagrees with you, and ask for their strongest objection.",
+      "quiz": {
+        "question": "How did Descartes plan to respond to objections?",
+        "options": [
+          "Ignore them",
+          "Write long replies to defeat every critic",
+          "Frankly admit errors he was convinced of, and briefly defend the rest",
+          "Ban critics from reading"
+        ],
+        "answer": 2,
+        "explanation": "He promised frank admission of proven errors and short, plain defence of the rest."
+      }
+    }
+  ]
+}

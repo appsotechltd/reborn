@@ -1,0 +1,53 @@
+name: Upload media to R2
+
+# Copies a batch of media files (card audio, pictures, videos) into the reborn-media bucket that
+# https://media.iamreborn.app serves. Cloud sessions can only write to the old staging bucket
+# (public at source_base), so they stage files there and run this by hand to copy them across.
+# Run it before merging the manifest that names the files.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: Folder in both buckets, such as audio or images/cards/v1
+        required: true
+        default: audio
+      files:
+        description: File names in that folder, separated by spaces
+        required: true
+      source_base:
+        description: Public URL of the staging bucket
+        required: true
+        default: https://pub-4db332244cac498b85be80bcd4879ade.r2.dev
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 3ef21b9c930e1dd6ce5711b728b97b79
+      PREFIX: ${{ inputs.prefix }}
+      FILES: ${{ inputs.files }}
+      SOURCE: ${{ inputs.source_base }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy each file
+        run: |
+          npm i -g wrangler@4 >/dev/null
+          prefix="${PREFIX%/}"
+          mkdir files && cd files
+          n=0
+          for f in $FILES; do
+            case "$f" in
+              */*|..*) echo "skipping $f: names only"; exit 1 ;;
+              *.mp3) type=audio/mpeg ;; *.mp4) type=video/mp4 ;; *.webp) type=image/webp ;;
+              *.png) type=image/png ;; *.jpg) type=image/jpeg ;; *.json) type=application/json ;;
+              *) type=application/octet-stream ;;
+            esac
+            curl -fsSL --retry 3 -o "$f" "${SOURCE%/}/$prefix/$f"
+            wrangler r2 object put "reborn-media/$prefix/$f" --file "$f" --content-type "$type" --remote >/dev/null
+            n=$((n+1))
+          done
+          echo "Copied $n files to $prefix/"
