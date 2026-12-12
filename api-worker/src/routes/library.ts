@@ -140,6 +140,13 @@ export function libraryRoutes(app: Hono<AppEnv>, authed: any) {
     return new Response(out, { headers: { ...head, "Content-Length": String(out.length) } });
   });
 
+  // The card read aloud over its picture, with its words on screen, as a tall video (content: listen/<id>.mp4).
+  app.get("/v1/cards/:id/listen", async (c) => {
+    const id = c.req.param("id");
+    if (!audioFor(id)) throw new ApiError(404, "not_found", "this card has no audio");
+    return proxyMedia(mediaURL(`listen/${id}.mp4`), "video/mp4", `reborn-${id}-listen.mp4`);
+  });
+
   app.get("/v1/cards/:id/picture", async (c) => {
     const id = c.req.param("id");
     const p = postImageFor(id);
