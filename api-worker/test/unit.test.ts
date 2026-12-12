@@ -80,3 +80,14 @@ describe("days and shuffles", () => {
     expect(seed("2026-12-02")).not.toBe(seed("2026-12-03"));
   });
 });
+
+describe("shared audio", () => {
+  it("hides the Info header so an appended outro plays to the end", async () => {
+    const { unlockMp3Length } = await import("../src/routes/library");
+    const id3 = [0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 2, 0, 0];
+    const frame = [0xff, 0xfb, 0x90, 0x00, 0, 0, ..."Info".split("").map((c) => c.charCodeAt(0)), 9, 9];
+    const out = unlockMp3Length(new Uint8Array([...id3, ...frame]));
+    expect(String.fromCharCode(...out)).not.toContain("Info");
+    expect(out[out.length - 1]).toBe(9);
+  });
+});

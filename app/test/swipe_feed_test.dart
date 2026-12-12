@@ -580,7 +580,9 @@ void main() {
     expect(find.text('YouTube, Facebook, X, LinkedIn'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('share-video-wide')));
     await tester.pumpAndSettle();
-    expect(sharer.files.single.path, '/media/v1-wide.mp4');
+    // Through the API, which hands out the copy with the closing frame.
+    expect(sharer.files.single.path, '/v1/cards/v1/video');
+    expect(sharer.files.single.queryParameters['shape'], 'wide');
     expect(server.called('POST /v1/posts/v1/share').single.body, {
       'channel': 'native',
     });
@@ -589,7 +591,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('share-video-tall')));
     await tester.pumpAndSettle();
-    expect(sharer.files.last.path, '/media/v1.mp4');
+    expect(sharer.files.last.queryParameters['shape'], 'tall');
 
     await tester.tap(find.byKey(const ValueKey('post-share')).first);
     await tester.pumpAndSettle();
@@ -618,7 +620,7 @@ void main() {
     expect(find.text('WhatsApp, Telegram, messages'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('share-audio')));
     await tester.pumpAndSettle();
-    expect(sharer.files.single.path, '/media/audio/a1.mp3');
+    expect(sharer.files.single.path, '/v1/cards/a1/audio');
     expect(sharer.fileNames.single, 'reborn-a1.mp3');
     expect(server.called('POST /v1/posts/a1/share').single.body, {
       'channel': 'native',
