@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PLAY_STORE_URL } from "@/lib/android-app";
 import { AccountMenu } from "./AccountMenu";
 import { NavLinks } from "./NavLinks";
 import { NotificationBell } from "./NotificationBell";
@@ -60,6 +61,7 @@ export function SiteFooter() {
           <Link href="/discover" className="hover:underline">Discover</Link>
           <Link href="/circles" className="hover:underline">Book circles</Link>
           <Link href="/premium" className="hover:underline">Premium</Link>
+          <a href={PLAY_STORE_URL} rel="noopener" className="hover:underline">Android app</a>
           <Link href="/privacy" className="hover:underline">Privacy</Link>
         </p>
       </div>
