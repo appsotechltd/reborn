@@ -12,7 +12,8 @@
      "key": "images/space/GSFC_20171208_Archive_e000496.jpg",
      "credit": "NASA"
     },
-    "headline": "Are we alone?"
+    "headline": "Are we alone?",
+    "topWide": 470
    },
    "narration": "Life is known on exactly one world. This one."
   },
@@ -86,5 +87,6 @@
    "type": "end",
    "min_seconds": 4
   }
- ]
+ ],
+ "words": true
 }

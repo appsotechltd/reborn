@@ -12,7 +12,8 @@
      "key": "images/space/GSFC_20171208_Archive_e000496.jpg",
      "credit": "NASA"
     },
-    "headline": "How big is the universe?"
+    "headline": "How big is the universe?",
+    "topWide": 470
    },
    "narration": "Start with home. Earth, rising over the Moon. Light makes that trip in just over a second."
   },
@@ -55,7 +56,8 @@
      "key": "images/space/heic0406a.jpg",
      "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team (CC BY 4.0)"
     },
-    "headline": "A speck of sky. Thousands of galaxies."
+    "headline": "A speck of sky. Thousands of galaxies.",
+    "topWide": 470
    },
    "narration": "Hubble stared at a speck of empty sky, no bigger than a grain of sand held at arm's length. It found thousands of galaxies."
   },
@@ -90,7 +92,8 @@
      "credit": "NASA, ESA, G. Illingworth, D. Magee, and P. Oesch (University of California, Santa Cruz), R. Bouwens (Leiden University), and the HUDF09 Team (CC BY 4.0)"
     },
     "headline": "Does it ever end?",
-    "eyebrow": "Unknown"
+    "eyebrow": "Unknown",
+    "topWide": 470
    },
    "narration": "Beyond that edge, nobody knows. The universe may simply go on forever.",
    "min_seconds": 6
@@ -110,5 +113,6 @@
    "type": "end",
    "min_seconds": 4
   }
- ]
+ ],
+ "words": true
 }

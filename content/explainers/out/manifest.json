@@ -2,8 +2,8 @@
   "version": 1,
   "explainers": {
     "aesops-fables--07": {
-      "video": "aesops-fables--07.mp4",
-      "poster": "aesops-fables--07.jpg",
+      "video": "aesops-fables--07-v2.mp4",
+      "poster": "aesops-fables--07-v2.jpg",
       "duration_s": 63.3,
       "width": 720,
       "height": 1280,
@@ -12,15 +12,15 @@
       "kind": "animated",
       "script": "scripts/aesops-fables--07.json",
       "landscape": {
-        "video": "aesops-fables--07-wide.mp4",
-        "poster": "aesops-fables--07-wide.jpg",
+        "video": "aesops-fables--07-v2-wide.mp4",
+        "poster": "aesops-fables--07-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "art-of-war-sun-tzu--02": {
-      "video": "art-of-war-sun-tzu--02.mp4",
-      "poster": "art-of-war-sun-tzu--02.jpg",
+      "video": "art-of-war-sun-tzu--02-v2.mp4",
+      "poster": "art-of-war-sun-tzu--02-v2.jpg",
       "duration_s": 50.9,
       "width": 720,
       "height": 1280,
@@ -29,15 +29,15 @@
       "kind": "animated",
       "script": "scripts/art-of-war-sun-tzu--02.json",
       "landscape": {
-        "video": "art-of-war-sun-tzu--02-wide.mp4",
-        "poster": "art-of-war-sun-tzu--02-wide.jpg",
+        "video": "art-of-war-sun-tzu--02-v2-wide.mp4",
+        "poster": "art-of-war-sun-tzu--02-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "atomic-habits-clear--01": {
-      "video": "atomic-habits-clear--01.mp4",
-      "poster": "atomic-habits-clear--01.jpg",
+      "video": "atomic-habits-clear--01-v2.mp4",
+      "poster": "atomic-habits-clear--01-v2.jpg",
       "duration_s": 50.6,
       "width": 720,
       "height": 1280,
@@ -46,15 +46,15 @@
       "kind": "animated",
       "script": "scripts/atomic-habits-clear--01.json",
       "landscape": {
-        "video": "atomic-habits-clear--01-wide.mp4",
-        "poster": "atomic-habits-clear--01-wide.jpg",
+        "video": "atomic-habits-clear--01-v2-wide.mp4",
+        "poster": "atomic-habits-clear--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "autobiography-benjamin-franklin--01": {
-      "video": "autobiography-benjamin-franklin--01.mp4",
-      "poster": "autobiography-benjamin-franklin--01.jpg",
+      "video": "autobiography-benjamin-franklin--01-v2.mp4",
+      "poster": "autobiography-benjamin-franklin--01-v2.jpg",
       "duration_s": 64.6,
       "width": 720,
       "height": 1280,
@@ -63,15 +63,15 @@
       "kind": "animated",
       "script": "scripts/autobiography-benjamin-franklin--01.json",
       "landscape": {
-        "video": "autobiography-benjamin-franklin--01-wide.mp4",
-        "poster": "autobiography-benjamin-franklin--01-wide.jpg",
+        "video": "autobiography-benjamin-franklin--01-v2-wide.mp4",
+        "poster": "autobiography-benjamin-franklin--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-ask-better-questions--01": {
-      "video": "clarity-ask-better-questions--01.mp4",
-      "poster": "clarity-ask-better-questions--01.jpg",
+      "video": "clarity-ask-better-questions--01-v2.mp4",
+      "poster": "clarity-ask-better-questions--01-v2.jpg",
       "duration_s": 44.2,
       "width": 720,
       "height": 1280,
@@ -80,15 +80,15 @@
       "kind": "animated",
       "script": "scripts/clarity-ask-better-questions--01.json",
       "landscape": {
-        "video": "clarity-ask-better-questions--01-wide.mp4",
-        "poster": "clarity-ask-better-questions--01-wide.jpg",
+        "video": "clarity-ask-better-questions--01-v2-wide.mp4",
+        "poster": "clarity-ask-better-questions--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-explain-anything-simply--01": {
-      "video": "clarity-explain-anything-simply--01.mp4",
-      "poster": "clarity-explain-anything-simply--01.jpg",
+      "video": "clarity-explain-anything-simply--01-v2.mp4",
+      "poster": "clarity-explain-anything-simply--01-v2.jpg",
       "duration_s": 44.4,
       "width": 720,
       "height": 1280,
@@ -97,15 +97,15 @@
       "kind": "animated",
       "script": "scripts/clarity-explain-anything-simply--01.json",
       "landscape": {
-        "video": "clarity-explain-anything-simply--01-wide.mp4",
-        "poster": "clarity-explain-anything-simply--01-wide.jpg",
+        "video": "clarity-explain-anything-simply--01-v2-wide.mp4",
+        "poster": "clarity-explain-anything-simply--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-get-to-the-point--01": {
-      "video": "clarity-get-to-the-point--01.mp4",
-      "poster": "clarity-get-to-the-point--01.jpg",
+      "video": "clarity-get-to-the-point--01-v2.mp4",
+      "poster": "clarity-get-to-the-point--01-v2.jpg",
       "duration_s": 46.6,
       "width": 720,
       "height": 1280,
@@ -114,15 +114,15 @@
       "kind": "animated",
       "script": "scripts/clarity-get-to-the-point--01.json",
       "landscape": {
-        "video": "clarity-get-to-the-point--01-wide.mp4",
-        "poster": "clarity-get-to-the-point--01-wide.jpg",
+        "video": "clarity-get-to-the-point--01-v2-wide.mp4",
+        "poster": "clarity-get-to-the-point--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-give-and-take-feedback--01": {
-      "video": "clarity-give-and-take-feedback--01.mp4",
-      "poster": "clarity-give-and-take-feedback--01.jpg",
+      "video": "clarity-give-and-take-feedback--01-v2.mp4",
+      "poster": "clarity-give-and-take-feedback--01-v2.jpg",
       "duration_s": 46.6,
       "width": 720,
       "height": 1280,
@@ -131,15 +131,15 @@
       "kind": "animated",
       "script": "scripts/clarity-give-and-take-feedback--01.json",
       "landscape": {
-        "video": "clarity-give-and-take-feedback--01-wide.mp4",
-        "poster": "clarity-give-and-take-feedback--01-wide.jpg",
+        "video": "clarity-give-and-take-feedback--01-v2-wide.mp4",
+        "poster": "clarity-give-and-take-feedback--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-listen-so-people-feel-heard--01": {
-      "video": "clarity-listen-so-people-feel-heard--01.mp4",
-      "poster": "clarity-listen-so-people-feel-heard--01.jpg",
+      "video": "clarity-listen-so-people-feel-heard--01-v2.mp4",
+      "poster": "clarity-listen-so-people-feel-heard--01-v2.jpg",
       "duration_s": 44.4,
       "width": 720,
       "height": 1280,
@@ -148,15 +148,15 @@
       "kind": "animated",
       "script": "scripts/clarity-listen-so-people-feel-heard--01.json",
       "landscape": {
-        "video": "clarity-listen-so-people-feel-heard--01-wide.mp4",
-        "poster": "clarity-listen-so-people-feel-heard--01-wide.jpg",
+        "video": "clarity-listen-so-people-feel-heard--01-v2-wide.mp4",
+        "poster": "clarity-listen-so-people-feel-heard--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-say-what-you-mean-kindly--01": {
-      "video": "clarity-say-what-you-mean-kindly--01.mp4",
-      "poster": "clarity-say-what-you-mean-kindly--01.jpg",
+      "video": "clarity-say-what-you-mean-kindly--01-v2.mp4",
+      "poster": "clarity-say-what-you-mean-kindly--01-v2.jpg",
       "duration_s": 51.1,
       "width": 720,
       "height": 1280,
@@ -165,15 +165,15 @@
       "kind": "animated",
       "script": "scripts/clarity-say-what-you-mean-kindly--01.json",
       "landscape": {
-        "video": "clarity-say-what-you-mean-kindly--01-wide.mp4",
-        "poster": "clarity-say-what-you-mean-kindly--01-wide.jpg",
+        "video": "clarity-say-what-you-mean-kindly--01-v2-wide.mp4",
+        "poster": "clarity-say-what-you-mean-kindly--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "clarity-stop-misunderstandings--01": {
-      "video": "clarity-stop-misunderstandings--01.mp4",
-      "poster": "clarity-stop-misunderstandings--01.jpg",
+      "video": "clarity-stop-misunderstandings--01-v2.mp4",
+      "poster": "clarity-stop-misunderstandings--01-v2.jpg",
       "duration_s": 48.1,
       "width": 720,
       "height": 1280,
@@ -182,15 +182,15 @@
       "kind": "animated",
       "script": "scripts/clarity-stop-misunderstandings--01.json",
       "landscape": {
-        "video": "clarity-stop-misunderstandings--01-wide.mp4",
-        "poster": "clarity-stop-misunderstandings--01-wide.jpg",
+        "video": "clarity-stop-misunderstandings--01-v2-wide.mp4",
+        "poster": "clarity-stop-misunderstandings--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "eat-that-frog-tracy--01": {
-      "video": "eat-that-frog-tracy--01.mp4",
-      "poster": "eat-that-frog-tracy--01.jpg",
+      "video": "eat-that-frog-tracy--01-v2.mp4",
+      "poster": "eat-that-frog-tracy--01-v2.jpg",
       "duration_s": 43.2,
       "width": 720,
       "height": 1280,
@@ -199,15 +199,15 @@
       "kind": "animated",
       "script": "scripts/eat-that-frog-tracy--01.json",
       "landscape": {
-        "video": "eat-that-frog-tracy--01-wide.mp4",
-        "poster": "eat-that-frog-tracy--01-wide.jpg",
+        "video": "eat-that-frog-tracy--01-v2-wide.mp4",
+        "poster": "eat-that-frog-tracy--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "enchiridion-epictetus--01": {
-      "video": "enchiridion-epictetus--01.mp4",
-      "poster": "enchiridion-epictetus--01.jpg",
+      "video": "enchiridion-epictetus--01-v2.mp4",
+      "poster": "enchiridion-epictetus--01-v2.jpg",
       "duration_s": 58.1,
       "width": 720,
       "height": 1280,
@@ -216,15 +216,15 @@
       "kind": "animated",
       "script": "scripts/enchiridion-epictetus--01.json",
       "landscape": {
-        "video": "enchiridion-epictetus--01-wide.mp4",
-        "poster": "enchiridion-epictetus--01-wide.jpg",
+        "video": "enchiridion-epictetus--01-v2-wide.mp4",
+        "poster": "enchiridion-epictetus--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "festingers-principle-leon-festinger--01": {
-      "video": "festingers-principle-leon-festinger--01.mp4",
-      "poster": "festingers-principle-leon-festinger--01.jpg",
+      "video": "festingers-principle-leon-festinger--01-v2.mp4",
+      "poster": "festingers-principle-leon-festinger--01-v2.jpg",
       "duration_s": 59.1,
       "width": 720,
       "height": 1280,
@@ -233,8 +233,8 @@
       "kind": "animated",
       "script": "scripts/festingers-principle-leon-festinger--01.json",
       "landscape": {
-        "video": "festingers-principle-leon-festinger--01-wide.mp4",
-        "poster": "festingers-principle-leon-festinger--01-wide.jpg",
+        "video": "festingers-principle-leon-festinger--01-v2-wide.mp4",
+        "poster": "festingers-principle-leon-festinger--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
@@ -257,8 +257,8 @@
       }
     },
     "guide-speak-fluently--12": {
-      "video": "guide-speak-fluently--12-v3.mp4",
-      "poster": "guide-speak-fluently--12-v3.jpg",
+      "video": "guide-speak-fluently--12-v4.mp4",
+      "poster": "guide-speak-fluently--12-v4.jpg",
       "duration_s": 59.8,
       "width": 720,
       "height": 1280,
@@ -267,15 +267,15 @@
       "kind": "animated",
       "script": "scripts/guide-speak-fluently--12.json",
       "landscape": {
-        "video": "guide-speak-fluently--12-v3-wide.mp4",
-        "poster": "guide-speak-fluently--12-v3-wide.jpg",
+        "video": "guide-speak-fluently--12-v4-wide.mp4",
+        "poster": "guide-speak-fluently--12-v4-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "how-to-win-friends-carnegie--04": {
-      "video": "how-to-win-friends-carnegie--04.mp4",
-      "poster": "how-to-win-friends-carnegie--04.jpg",
+      "video": "how-to-win-friends-carnegie--04-v2.mp4",
+      "poster": "how-to-win-friends-carnegie--04-v2.jpg",
       "duration_s": 47.9,
       "width": 720,
       "height": 1280,
@@ -284,15 +284,15 @@
       "kind": "animated",
       "script": "scripts/how-to-win-friends-carnegie--04.json",
       "landscape": {
-        "video": "how-to-win-friends-carnegie--04-wide.mp4",
-        "poster": "how-to-win-friends-carnegie--04-wide.jpg",
+        "video": "how-to-win-friends-carnegie--04-v2-wide.mp4",
+        "poster": "how-to-win-friends-carnegie--04-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "mans-search-for-meaning-frankl--01": {
-      "video": "mans-search-for-meaning-frankl--01.mp4",
-      "poster": "mans-search-for-meaning-frankl--01.jpg",
+      "video": "mans-search-for-meaning-frankl--01-v2.mp4",
+      "poster": "mans-search-for-meaning-frankl--01-v2.jpg",
       "duration_s": 54.5,
       "width": 720,
       "height": 1280,
@@ -301,15 +301,15 @@
       "kind": "animated",
       "script": "scripts/mans-search-for-meaning-frankl--01.json",
       "landscape": {
-        "video": "mans-search-for-meaning-frankl--01-wide.mp4",
-        "poster": "mans-search-for-meaning-frankl--01-wide.jpg",
+        "video": "mans-search-for-meaning-frankl--01-v2-wide.mp4",
+        "poster": "mans-search-for-meaning-frankl--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "meditations-marcus-aurelius--02": {
-      "video": "meditations-marcus-aurelius--02.mp4",
-      "poster": "meditations-marcus-aurelius--02.jpg",
+      "video": "meditations-marcus-aurelius--02-v2.mp4",
+      "poster": "meditations-marcus-aurelius--02-v2.jpg",
       "duration_s": 50.1,
       "width": 720,
       "height": 1280,
@@ -318,15 +318,15 @@
       "kind": "animated",
       "script": "scripts/meditations-marcus-aurelius--02.json",
       "landscape": {
-        "video": "meditations-marcus-aurelius--02-wide.mp4",
-        "poster": "meditations-marcus-aurelius--02-wide.jpg",
+        "video": "meditations-marcus-aurelius--02-v2-wide.mp4",
+        "poster": "meditations-marcus-aurelius--02-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "nhs-breathing-exercises-for-stress--02": {
-      "video": "nhs-breathing-exercises-for-stress--02.mp4",
-      "poster": "nhs-breathing-exercises-for-stress--02.jpg",
+      "video": "nhs-breathing-exercises-for-stress--02-v2.mp4",
+      "poster": "nhs-breathing-exercises-for-stress--02-v2.jpg",
       "duration_s": 53.7,
       "width": 720,
       "height": 1280,
@@ -335,15 +335,15 @@
       "kind": "animated",
       "script": "scripts/nhs-breathing-exercises-for-stress--02.json",
       "landscape": {
-        "video": "nhs-breathing-exercises-for-stress--02-wide.mp4",
-        "poster": "nhs-breathing-exercises-for-stress--02-wide.jpg",
+        "video": "nhs-breathing-exercises-for-stress--02-v2-wide.mp4",
+        "poster": "nhs-breathing-exercises-for-stress--02-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "on-the-shortness-of-life-seneca--01": {
-      "video": "on-the-shortness-of-life-seneca--01.mp4",
-      "poster": "on-the-shortness-of-life-seneca--01.jpg",
+      "video": "on-the-shortness-of-life-seneca--01-v2.mp4",
+      "poster": "on-the-shortness-of-life-seneca--01-v2.jpg",
       "duration_s": 60.2,
       "width": 720,
       "height": 1280,
@@ -352,15 +352,15 @@
       "kind": "animated",
       "script": "scripts/on-the-shortness-of-life-seneca--01.json",
       "landscape": {
-        "video": "on-the-shortness-of-life-seneca--01-wide.mp4",
-        "poster": "on-the-shortness-of-life-seneca--01-wide.jpg",
+        "video": "on-the-shortness-of-life-seneca--01-v2-wide.mp4",
+        "poster": "on-the-shortness-of-life-seneca--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "psychology-of-money-housel--04": {
-      "video": "psychology-of-money-housel--04.mp4",
-      "poster": "psychology-of-money-housel--04.jpg",
+      "video": "psychology-of-money-housel--04-v2.mp4",
+      "poster": "psychology-of-money-housel--04-v2.jpg",
       "duration_s": 43.7,
       "width": 720,
       "height": 1280,
@@ -369,15 +369,15 @@
       "kind": "animated",
       "script": "scripts/psychology-of-money-housel--04.json",
       "landscape": {
-        "video": "psychology-of-money-housel--04-wide.mp4",
-        "poster": "psychology-of-money-housel--04-wide.jpg",
+        "video": "psychology-of-money-housel--04-v2-wide.mp4",
+        "poster": "psychology-of-money-housel--04-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "richest-man-in-babylon-clason--01": {
-      "video": "richest-man-in-babylon-clason--01.mp4",
-      "poster": "richest-man-in-babylon-clason--01.jpg",
+      "video": "richest-man-in-babylon-clason--01-v2.mp4",
+      "poster": "richest-man-in-babylon-clason--01-v2.jpg",
       "duration_s": 51.8,
       "width": 720,
       "height": 1280,
@@ -386,15 +386,15 @@
       "kind": "animated",
       "script": "scripts/richest-man-in-babylon-clason--01.json",
       "landscape": {
-        "video": "richest-man-in-babylon-clason--01-wide.mp4",
-        "poster": "richest-man-in-babylon-clason--01-wide.jpg",
+        "video": "richest-man-in-babylon-clason--01-v2-wide.mp4",
+        "poster": "richest-man-in-babylon-clason--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "story-of-my-life-helen-keller--04": {
-      "video": "story-of-my-life-helen-keller--04.mp4",
-      "poster": "story-of-my-life-helen-keller--04.jpg",
+      "video": "story-of-my-life-helen-keller--04-v2.mp4",
+      "poster": "story-of-my-life-helen-keller--04-v2.jpg",
       "duration_s": 46.2,
       "width": 720,
       "height": 1280,
@@ -403,15 +403,15 @@
       "kind": "animated",
       "script": "scripts/story-of-my-life-helen-keller--04.json",
       "landscape": {
-        "video": "story-of-my-life-helen-keller--04-wide.mp4",
-        "poster": "story-of-my-life-helen-keller--04-wide.jpg",
+        "video": "story-of-my-life-helen-keller--04-v2-wide.mp4",
+        "poster": "story-of-my-life-helen-keller--04-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-are-we-alone--01": {
-      "video": "universe-are-we-alone--01.mp4",
-      "poster": "universe-are-we-alone--01.jpg",
+      "video": "universe-are-we-alone--01-v2.mp4",
+      "poster": "universe-are-we-alone--01-v2.jpg",
       "duration_s": 61.3,
       "width": 720,
       "height": 1280,
@@ -420,15 +420,15 @@
       "kind": "animated",
       "script": "scripts/universe-are-we-alone--01.json",
       "landscape": {
-        "video": "universe-are-we-alone--01-wide.mp4",
-        "poster": "universe-are-we-alone--01-wide.jpg",
+        "video": "universe-are-we-alone--01-v2-wide.mp4",
+        "poster": "universe-are-we-alone--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-big-theories--01": {
-      "video": "universe-big-theories--01.mp4",
-      "poster": "universe-big-theories--01.jpg",
+      "video": "universe-big-theories--01-v2.mp4",
+      "poster": "universe-big-theories--01-v2.jpg",
       "duration_s": 70.1,
       "width": 720,
       "height": 1280,
@@ -437,15 +437,15 @@
       "kind": "animated",
       "script": "scripts/universe-big-theories--01.json",
       "landscape": {
-        "video": "universe-big-theories--01-wide.mp4",
-        "poster": "universe-big-theories--01-wide.jpg",
+        "video": "universe-big-theories--01-v2-wide.mp4",
+        "poster": "universe-big-theories--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-galaxies-and-black-holes--01": {
-      "video": "universe-galaxies-and-black-holes--01.mp4",
-      "poster": "universe-galaxies-and-black-holes--01.jpg",
+      "video": "universe-galaxies-and-black-holes--01-v2.mp4",
+      "poster": "universe-galaxies-and-black-holes--01-v2.jpg",
       "duration_s": 71.5,
       "width": 720,
       "height": 1280,
@@ -454,15 +454,15 @@
       "kind": "animated",
       "script": "scripts/universe-galaxies-and-black-holes--01.json",
       "landscape": {
-        "video": "universe-galaxies-and-black-holes--01-wide.mp4",
-        "poster": "universe-galaxies-and-black-holes--01-wide.jpg",
+        "video": "universe-galaxies-and-black-holes--01-v2-wide.mp4",
+        "poster": "universe-galaxies-and-black-holes--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-how-big-is-it--01": {
-      "video": "universe-how-big-is-it--01.mp4",
-      "poster": "universe-how-big-is-it--01.jpg",
+      "video": "universe-how-big-is-it--01-v2.mp4",
+      "poster": "universe-how-big-is-it--01-v2.jpg",
       "duration_s": 76.5,
       "width": 720,
       "height": 1280,
@@ -471,15 +471,15 @@
       "kind": "animated",
       "script": "scripts/universe-how-big-is-it--01.json",
       "landscape": {
-        "video": "universe-how-big-is-it--01-wide.mp4",
-        "poster": "universe-how-big-is-it--01-wide.jpg",
+        "video": "universe-how-big-is-it--01-v2-wide.mp4",
+        "poster": "universe-how-big-is-it--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-lives-of-stars--01": {
-      "video": "universe-lives-of-stars--01.mp4",
-      "poster": "universe-lives-of-stars--01.jpg",
+      "video": "universe-lives-of-stars--01-v2.mp4",
+      "poster": "universe-lives-of-stars--01-v2.jpg",
       "duration_s": 71.3,
       "width": 720,
       "height": 1280,
@@ -488,15 +488,15 @@
       "kind": "animated",
       "script": "scripts/universe-lives-of-stars--01.json",
       "landscape": {
-        "video": "universe-lives-of-stars--01-wide.mp4",
-        "poster": "universe-lives-of-stars--01-wide.jpg",
+        "video": "universe-lives-of-stars--01-v2-wide.mp4",
+        "poster": "universe-lives-of-stars--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-story-of-everything--01": {
-      "video": "universe-story-of-everything--01.mp4",
-      "poster": "universe-story-of-everything--01.jpg",
+      "video": "universe-story-of-everything--01-v2.mp4",
+      "poster": "universe-story-of-everything--01-v2.jpg",
       "duration_s": 91.6,
       "width": 720,
       "height": 1280,
@@ -505,15 +505,15 @@
       "kind": "animated",
       "script": "scripts/universe-story-of-everything--01.json",
       "landscape": {
-        "video": "universe-story-of-everything--01-wide.mp4",
-        "poster": "universe-story-of-everything--01-wide.jpg",
+        "video": "universe-story-of-everything--01-v2-wide.mp4",
+        "poster": "universe-story-of-everything--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "universe-what-we-dont-know--01": {
-      "video": "universe-what-we-dont-know--01.mp4",
-      "poster": "universe-what-we-dont-know--01.jpg",
+      "video": "universe-what-we-dont-know--01-v2.mp4",
+      "poster": "universe-what-we-dont-know--01-v2.jpg",
       "duration_s": 55.8,
       "width": 720,
       "height": 1280,
@@ -522,15 +522,15 @@
       "kind": "animated",
       "script": "scripts/universe-what-we-dont-know--01.json",
       "landscape": {
-        "video": "universe-what-we-dont-know--01-wide.mp4",
-        "poster": "universe-what-we-dont-know--01-wide.jpg",
+        "video": "universe-what-we-dont-know--01-v2-wide.mp4",
+        "poster": "universe-what-we-dont-know--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
     },
     "why-we-sleep-walker--01": {
-      "video": "why-we-sleep-walker--01.mp4",
-      "poster": "why-we-sleep-walker--01.jpg",
+      "video": "why-we-sleep-walker--01-v2.mp4",
+      "poster": "why-we-sleep-walker--01-v2.jpg",
       "duration_s": 55.5,
       "width": 720,
       "height": 1280,
@@ -539,8 +539,8 @@
       "kind": "animated",
       "script": "scripts/why-we-sleep-walker--01.json",
       "landscape": {
-        "video": "why-we-sleep-walker--01-wide.mp4",
-        "poster": "why-we-sleep-walker--01-wide.jpg",
+        "video": "why-we-sleep-walker--01-v2-wide.mp4",
+        "poster": "why-we-sleep-walker--01-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }

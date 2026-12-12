@@ -10,6 +10,7 @@
 
   let timeline = null;
   let mounted = [];
+  let words = [];
 
   function el(id) { return document.getElementById(id); }
 
@@ -38,6 +39,26 @@
       const state = impl.setup(node, ctx) || {};
       return { s, node, impl, ctx, state };
     });
+    // "words": the narration appears a phrase at a time (whole, easy to read), low in the frame. Scenes that show their
+    // own spoken words (shape with params.spoken) or a title/apply/end card are left alone.
+    words = [];
+    if (tl.words) {
+      const box = document.createElement("div");
+      box.id = "words";
+      host.appendChild(box);
+      const own = new Set(["title", "apply", "end"]);
+      for (const s of tl.scenes) {
+        if (own.has(s.type) || s.params?.spoken) continue;
+        for (const c of s.captions || []) {
+          const node = document.createElement("div");
+          node.className = "phrase";
+          node.textContent = c.text;
+          box.appendChild(node);
+          words.push({ node, start: c.start, end: c.end, sceneEnd: s.start + s.duration });
+        }
+      }
+      words.forEach((w, i) => { w.out = Math.min(words[i + 1] && words[i + 1].start < w.sceneEnd ? words[i + 1].start : w.end + 1.2, w.sceneEnd); });
+    }
     await document.fonts.ready;
     await R.bg.ready; // images for the photo look
     window.__seek(0);
@@ -61,6 +82,14 @@
       m.node.style.opacity = a.toFixed(3);
       m.node.style.visibility = a > 0 ? "visible" : "hidden";
       if (a > 0) m.impl.update(m.node, R.clamp(local, 0, d), m.ctx, m.state);
+    }
+
+    for (const w of words) {
+      const inP = R.easeOut(R.seg(t, w.start - 0.15, w.start + 0.25)); // the whole phrase glides in
+      const a = inP * R.clamp((w.out - t) / 0.15);
+      w.node.style.transform = `translateY(${((1 - inP) * 10).toFixed(2)}px)`;
+      w.node.style.opacity = a.toFixed(3);
+      w.node.style.visibility = a > 0 ? "visible" : "hidden";
     }
 
     el("progress").style.width = `${(R.clamp(t / timeline.duration) * 100).toFixed(2)}%`;
