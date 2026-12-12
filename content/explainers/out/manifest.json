@@ -240,8 +240,8 @@
       }
     },
     "guide-speak-fluently--12": {
-      "video": "guide-speak-fluently--12.mp4",
-      "poster": "guide-speak-fluently--12.jpg",
+      "video": "guide-speak-fluently--12-v2.mp4",
+      "poster": "guide-speak-fluently--12-v2.jpg",
       "duration_s": 59.8,
       "width": 720,
       "height": 1280,
@@ -250,8 +250,8 @@
       "kind": "animated",
       "script": "scripts/guide-speak-fluently--12.json",
       "landscape": {
-        "video": "guide-speak-fluently--12-wide.mp4",
-        "poster": "guide-speak-fluently--12-wide.jpg",
+        "video": "guide-speak-fluently--12-v2-wide.mp4",
+        "poster": "guide-speak-fluently--12-v2-wide.jpg",
         "width": 1280,
         "height": 720
       }
