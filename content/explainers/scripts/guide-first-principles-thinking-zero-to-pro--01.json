@@ -1,0 +1,189 @@
+{
+ "card_id": "guide-first-principles-thinking-zero-to-pro--01",
+ "about": "3D illustrated summary of first principles thinking (Moses 2026-12-12): emotional female narration (Bella through Chatterbox), animated headline and spoken words per scene, OpenAI 3D-style pictures. The battery figures are presented as Musk's own account.",
+ "theme": "photo",
+ "score": true,
+ "voice": "bella-chatterbox",
+ "scenes": [
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A young West African woman sitting alone at a kitchen table late at night, chin on her hand, staring at a pile of bills and a laptop, tired but determined, a single warm lamp. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "First principles",
+    "headline": "Think from the ground up",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "Have you ever been stuck on a problem... and everyone tells you, that's just how it is? What if they're wrong?"
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A long line of identical people walking the same worn path across a field, all following each other, one curious person at the back stopping to look sideways. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "The trap",
+    "headline": "We copy what's always been done",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "Most of the time, we copy. We do what worked before, what others do, what everyone knows. It's fast. It's easy. But it quietly carries every old mistake along with it."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A glowing complex machine gently coming apart in mid-air into its simple parts: gears, bolts, springs, floating in a dark workshop, a woman watching in wonder. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "The idea",
+    "headline": "Break it down. Build it back up.",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "First principles thinking is different. You break a problem down to the basic facts you know are true... and then you build a fresh answer, from those facts alone."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "An ancient Greek teacher in a sunlit stone courtyard drawing in the sand with a stick, students leaning in, then a quill and candle on a seventeenth-century desk in the background. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "An old idea",
+    "headline": "From Aristotle to Descartes",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "It's an old idea. Aristotle called first principles the first basis from which a thing is known. Descartes doubted everything he could, until he hit solid rock."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A large electric car battery on a workbench with its glowing cells revealed, small piles of raw metals beside it: shiny nickel, blue cobalt, silver aluminium, a man of mixed heritage examining them. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "The battery story",
+    "headline": "What is it really made of?",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "Here's a story Elon Musk likes to tell. Batteries cost about six hundred dollars for each kilowatt hour. Everyone said they'd always be expensive. So he asked... what are they actually made of?"
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A woman's face lighting up with surprise and delight in a dark lab, golden light on her face, a small pile of raw materials glowing in front of her. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "The aha",
+    "headline": "The materials cost far less",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "By his account, the raw materials came to about eighty dollars. Eighty! The high price wasn't in the metals. It was in how batteries were made. And that... can be changed."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A woman writing on sticky notes on a glass wall in a cosy home office at dusk, several notes with simple drawn icons, a cup of tea steaming, warm light. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "Step 1",
+    "headline": "Name the goal and your assumptions",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "So how do you do it? Step one. Say what you really want, then write down everything you're taking for granted."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A small figure with a lantern digging down through layers of soft earth and sand until reaching glowing solid bedrock, cross-section view, magical underground light. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "Step 2",
+    "headline": "Dig down to bedrock",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "Step two. Ask: is this really true? Ask why... and why again... until you reach facts you can't break down any further."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "Hands placing glowing building blocks one by one onto solid bedrock, a bright new structure rising, a young woman smiling as she builds. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "Step 3",
+    "headline": "Rebuild from the basics",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "Step three. Rebuild. Using only those facts, design an answer as if nobody had ever solved this before."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "Two brothers in early 1900s clothes leaning over a small wooden wind tunnel in a bicycle workshop, a tiny wing model inside, lamplight, sawdust in the air. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "The Wright brothers",
+    "headline": "Measure it yourself",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "The Wright brothers did exactly this. The old flight tables didn't match their gliders. So they built a little wind tunnel... and measured everything themselves. Two years later, they flew."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "A woman at a crossroads at golden hour choosing between several glowing paths, calm and thoughtful, a small backpack, wide landscape. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "Use it wisely",
+    "headline": "Save it for the problems that matter",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "You don't need this for every choice. Copying is fine for small things. Save first principles for the big decisions, the ones you'll repeat, and the ones that feel stuck."
+  },
+  {
+   "type": "shape",
+   "params": {
+    "image": {
+     "prompt": "The same young West African woman from before, now at sunrise by an open window, smiling with quiet confidence, a notebook open in her hands, warm hopeful light. Stylised 3D animated film style, soft rounded characters, warm cinematic lighting, candle amber and deep teal tones, rich depth of field, no text, no letters, no logos."
+    },
+    "eyebrow": "Your turn",
+    "headline": "Start with one stuck problem",
+    "top": 640,
+    "opacity": 0.8,
+    "topWide": 490,
+    "spoken": true
+   },
+   "narration": "So pick one stuck problem today. Break it down. Find what's really true. And build something new. You might be surprised... at what you find."
+  }
+ ]
+}
