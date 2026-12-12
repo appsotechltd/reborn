@@ -274,7 +274,7 @@ class ShareLinkButton extends ConsumerWidget {
 /// What to share of an idea with a video or audio: its link (with its
 /// picture, when it has one), the video itself in the shape that suits where
 /// it's going, or the idea read aloud as a sound file.
-enum ShareShape { link, tall, wide, audio }
+enum ShareShape { link, tall, wide, listen, audio }
 
 /// Asks whether to share the link, the video (tall for Status, Reels,
 /// Shorts and TikTok; wide for YouTube, Facebook, X and LinkedIn) or the
@@ -284,6 +284,7 @@ Future<ShareShape?> _pickShareShape(
   Explainer? e, {
   required bool withPicture,
   required bool withAudio,
+  bool withListen = false,
 }) => showModalBottomSheet<ShareShape>(
   context: context,
   showDragHandle: true,
@@ -318,11 +319,19 @@ Future<ShareShape?> _pickShareShape(
               subtitle: const Text('YouTube, Facebook, X, LinkedIn'),
               onTap: () => Navigator.pop(context, ShareShape.wide),
             ),
+          if (withListen)
+            ListTile(
+              key: const ValueKey('share-listen'),
+              leading: const Icon(Icons.headphones_rounded),
+              title: const Text('Listen video'),
+              subtitle: const Text('Status, Reels, TikTok, WhatsApp'),
+              onTap: () => Navigator.pop(context, ShareShape.listen),
+            ),
           if (withAudio)
             ListTile(
               key: const ValueKey('share-audio'),
               leading: const Icon(Icons.graphic_eq_rounded),
-              title: const Text('Audio'),
+              title: const Text('Audio only'),
               subtitle: const Text('WhatsApp, Telegram, messages'),
               onTap: () => Navigator.pop(context, ShareShape.audio),
             ),
@@ -359,6 +368,12 @@ Uri? audioShareUrl(IdeaCard card, {bool web = kIsWeb}) {
   );
 }
 
+/// The card read aloud over its picture, with its words on screen: a tall
+/// video made for every library card (through the API).
+Uri listenShareUrl(IdeaCard card) => Uri.parse(
+  resolveMediaUrl('/v1/cards/${Uri.encodeComponent(card.id)}/listen'),
+);
+
 /// Shares the card's video file in [shape] (or its audio), with its link as
 /// the text.
 Future<String?> _shareVideo(
@@ -373,13 +388,18 @@ Future<String?> _shareVideo(
       : null;
   final messenger = ScaffoldMessenger.maybeOf(context);
   final audio = shape == ShareShape.audio;
+  final listen = shape == ShareShape.listen;
   final what = audio ? 'audio' : 'video';
   messenger?.showSnackBar(SnackBar(content: Text('Getting the $what…')));
   try {
     final shared = await ref
         .read(sharerProvider)
         .shareFile(
-          url: audio ? audioShareUrl(card)! : videoShareUrl(card, shape),
+          url: audio
+              ? audioShareUrl(card)!
+              : listen
+              ? listenShareUrl(card)
+              : videoShareUrl(card, shape),
           fileName: audio
               ? 'reborn-${card.id}.mp3'
               : 'reborn-${card.id}-${shape.name}.mp4',
@@ -415,6 +435,7 @@ Future<void> sharePost(
   final e = post.card.explainer;
   final picture = cardPicture(post.card);
   final withAudio = audioShareUrl(post.card) != null;
+  final withListen = withAudio && !post.card.isMemberCard;
   // In the browser a file share needs the Web Share API.
   if ((e != null || withAudio) && (!kIsWeb || platformCanShare)) {
     final shape = await _pickShareShape(
@@ -422,6 +443,7 @@ Future<void> sharePost(
       e,
       withPicture: picture != null,
       withAudio: withAudio,
+      withListen: withListen,
     );
     if (shape == null || !context.mounted) return;
     if (shape != ShareShape.link) {

@@ -103,7 +103,7 @@ describe("<ShareMenu> for an idea with a video", () => {
       clicked.push(this.href);
     });
     renderMenu({ postId: "a--01", title: "An idea", audio: { cardId: "a--01" } });
-    fireEvent.click(screen.getByRole("button", { name: /Audio.*WhatsApp, Telegram/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Audio only.*WhatsApp, Telegram/ }));
     expect(clicked).toEqual([expect.stringMatching(/\/v1\/cards\/a--01\/audio$/)]);
   });
 
@@ -112,11 +112,21 @@ describe("<ShareMenu> for an idea with a video", () => {
     Object.assign(navigator, { share, canShare: () => true });
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("mp3", { headers: { "Content-Type": "audio/mpeg" } }))));
     renderMenu({ postId: "a--01", title: "An idea", audio: { cardId: "a--01" } });
-    fireEvent.click(screen.getByRole("button", { name: /Audio.*WhatsApp, Telegram/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Audio only.*WhatsApp, Telegram/ }));
     await waitFor(() => expect(share).toHaveBeenCalled());
     const arg = (share.mock.calls[0] as unknown as [ShareData])[0];
     expect(arg.files?.[0].name).toBe("reborn-a--01.mp3");
     expect(arg.files?.[0].type).toBe("audio/mpeg");
+  });
+
+  it("offers the listen video: the picture and words with the narration", () => {
+    const clicked: string[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      clicked.push(this.href);
+    });
+    renderMenu({ postId: "a--01", title: "An idea", audio: { cardId: "a--01" } });
+    fireEvent.click(screen.getByRole("button", { name: /Listen video.*Status, Reels, TikTok/ }));
+    expect(clicked).toEqual([expect.stringMatching(/\/v1\/cards\/a--01\/listen$/)]);
   });
 
   it("offers no audio for an idea that hasn't been read aloud", () => {

@@ -621,8 +621,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('share-audio')));
     await tester.pumpAndSettle();
     expect(sharer.files.single.path, '/v1/cards/a1/audio');
-    expect(sharer.fileNames.single, 'reborn-a1.mp3');
-    expect(server.called('POST /v1/posts/a1/share').single.body, {
+
+    await tester.tap(find.byKey(const ValueKey('post-share')).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('share-listen')));
+    await tester.pumpAndSettle();
+    expect(sharer.files.last.path, '/v1/cards/a1/listen');
+    expect(sharer.fileNames.last, 'reborn-a1-listen.mp4');
+    expect(sharer.fileNames.first, 'reborn-a1.mp3');
+    expect(server.called('POST /v1/posts/a1/share').first.body, {
       'channel': 'native',
     });
   });

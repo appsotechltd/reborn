@@ -22,7 +22,7 @@ import { Modal } from "./Modal";
  * has been read aloud also offers its narration as a sound file (WhatsApp, Telegram and the rest).
  */
 
-type Shape = "tall" | "wide" | "picture" | "audio";
+type Shape = "tall" | "wide" | "picture" | "audio" | "listen";
 export function ShareMenu({
   postId,
   path,
@@ -108,11 +108,13 @@ export function ShareMenu({
   function fileUrl(shape: Shape) {
     if (shape === "picture") return `${browserApiUrl()}/v1/cards/${encodeURIComponent(picture!.cardId)}/picture`;
     if (shape === "audio") return `${browserApiUrl()}/v1/cards/${encodeURIComponent(audio!.cardId)}/audio`;
+    if (shape === "listen") return `${browserApiUrl()}/v1/cards/${encodeURIComponent(audio!.cardId)}/listen`;
     return `${browserApiUrl()}/v1/cards/${encodeURIComponent(video!.cardId)}/video?shape=${shape}`;
   }
 
   function fileName(shape: Shape, type = "") {
     if (shape === "audio") return `reborn-${audio!.cardId}.mp3`;
+    if (shape === "listen") return `reborn-${audio!.cardId}-listen.mp4`;
     if (shape !== "picture") return `reborn-${video!.cardId}-${shape}.mp4`;
     const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : "jpg";
     return `reborn-${picture!.cardId}.${ext}`;
@@ -285,17 +287,32 @@ export function ShareMenu({
             <h3 id={`share-${key}-audio`} className="text-sm font-semibold">
               Share the audio
             </h3>
-            <p className="hint mt-0.5">The idea read aloud, as a sound file with the link.</p>
-            <button
-              type="button"
-              className="btn btn-small mt-2 h-auto w-full flex-col gap-0 py-2 sm:w-1/2"
-              data-shape="audio"
-              disabled={fetching !== null}
-              onClick={() => (ready?.shape === "audio" ? shareFile(ready.file, "audio") : shareMedia("audio"))}
-            >
-              <span>{fetching === "audio" ? "Getting the audio…" : ready?.shape === "audio" ? "Share the audio" : "Audio"}</span>
-              <span className="text-xs font-normal text-muted">WhatsApp, Telegram, messages</span>
-            </button>
+            <p className="hint mt-0.5">The idea read aloud: over its picture with the words on screen, or as a sound file.</p>
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {(
+                [
+                  { shape: "listen", label: "Listen video", fits: "Status, Reels, TikTok, WhatsApp" },
+                  { shape: "audio", label: "Audio only", fits: "WhatsApp, Telegram, messages" },
+                ] as const
+              ).map((s) => (
+                <li key={s.shape}>
+                  <button
+                    type="button"
+                    className="btn btn-small h-auto w-full flex-col gap-0 py-2"
+                    data-shape={s.shape}
+                    disabled={fetching !== null}
+                    onClick={() => (ready?.shape === s.shape ? shareFile(ready.file, s.shape) : shareMedia(s.shape))}
+                  >
+                    <span>
+                      {fetching === s.shape
+                        ? s.shape === "audio" ? "Getting the audio…" : "Getting the video…"
+                        : ready?.shape === s.shape ? `Share the ${s.label.toLowerCase()}` : s.label}
+                    </span>
+                    <span className="text-xs font-normal text-muted">{s.fits}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
         <p role="status" className="sr-only">
