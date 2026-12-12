@@ -239,6 +239,23 @@
         "height": 720
       }
     },
+    "guide-speak-fluently--12": {
+      "video": "guide-speak-fluently--12.mp4",
+      "poster": "guide-speak-fluently--12.jpg",
+      "duration_s": 59.8,
+      "width": 720,
+      "height": 1280,
+      "narrated": true,
+      "voice": "kokoro-82m/am_eric@0.95",
+      "kind": "animated",
+      "script": "scripts/guide-speak-fluently--12.json",
+      "landscape": {
+        "video": "guide-speak-fluently--12-wide.mp4",
+        "poster": "guide-speak-fluently--12-wide.jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
     "how-to-win-friends-carnegie--04": {
       "video": "how-to-win-friends-carnegie--04.mp4",
       "poster": "how-to-win-friends-carnegie--04.jpg",

@@ -268,6 +268,29 @@
         "answer": 0,
         "explanation": "Each small speaking moment teaches your brain it is safe, so confidence builds step by step."
       }
+    },
+    {
+      "id": "guide-speak-fluently--12",
+      "topic": "life-guides",
+      "tags": [
+        "speaking",
+        "clear-speech",
+        "practice"
+      ],
+      "title": "Speak clearly with six simple habits",
+      "body": "Clear speech is less about a perfect voice and more about a few small habits.\n\n1. Stop at the end of each sentence. A short pause lets the point land and gives you a breath.\n2. Go slower than feels normal. Nerves speed you up, and what feels slow to you sounds calm to others.\n3. Record yourself and listen back. You will hear rushing and fillers you never notice live.\n4. When you feel an um coming, close your mouth and let silence fill the gap. A pause sounds thoughtful; an um sounds unsure.\n5. Practise out loud, not in your head. Your mouth needs the rehearsal as much as your mind.\n6. Pick something you love and talk about it for one minute. Passion keeps you fluent, so you can feel what clear, easy speaking is like.",
+      "apply_it": "Set a one-minute timer and talk out loud about something you love, recording it. Play it back once and choose one habit to improve on the next take.",
+      "quiz": {
+        "question": "What should you do when you feel an um coming?",
+        "options": [
+          "Stop and let a short silence fill the gap",
+          "Say it quickly so nobody notices",
+          "Speed up to get past it",
+          "Replace it with 'so' or 'like'"
+        ],
+        "answer": 0,
+        "explanation": "A brief silent pause sounds calm and confident, and gives you a moment to find the next words."
+      }
     }
   ]
 }

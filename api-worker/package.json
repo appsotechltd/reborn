@@ -9,7 +9,8 @@
     "dev": "npm run build:media && wrangler dev",
     "deploy": "npm run build:media && wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "copy:media": "node scripts/copy-new-media.mjs"
   },
   "dependencies": {
     "hono": "^4.13.23"
