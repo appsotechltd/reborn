@@ -458,7 +458,7 @@
       const headline = params.headline === "title" ? card.title : params.headline || "";
       const sub = params.sub === "source" ? `From <i class="serif">${R.esc(card.sourceTitle)}</i> · ${R.esc(card.authors.join(", "))}` : R.esc(params.sub || "");
       node.innerHTML = `
-        <div class="center" style="top:${params.top ?? 560}px;gap:10px">
+        <div class="center" style="top:${(document.body.dataset.orient === "landscape" && params.topWide) || params.top || 560}px;gap:10px${params.opacity != null ? `;opacity:${Number(params.opacity)}` : ""}">
           ${params.eyebrow ? `<div class="eyebrow">${R.esc(params.eyebrow)}</div>` : ""}
           ${headline ? `<div class="serif hl" style="font-size:${params.size || (headline.length > 50 ? 26 : 32)}px;line-height:1.18;font-weight:700">${R.words(headline)}</div>` : ""}
           ${sub ? `<div class="sub" style="font-size:15px;color:var(--muted)">${sub}</div>` : ""}
