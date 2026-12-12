@@ -226,6 +226,20 @@ Changing Planet*, *The Science of Everyday Things* and *Think Like a Scientist*.
 Actually Works*, *Spot AI Fakes and Misinformation*, *Work Alongside AI* and *Use AI Safely and
 Fairly*. Covers reuse illustrations Reborn already paid for, so they cost nothing.
 
+## First principles thinking
+
+Added 2026-12-12 to Learning & Thinking (topic `learning`). *First Principles Thinking: Zero to
+Pro* is a Reborn-written guide of 41 parts in four levels (beginner, learner, practitioner, pro),
+each with a practice exercise and a quiz, ending in a capstone project. It follows the Life Guides
+rules above (`original-summary`, references in `notes`, no quotes): Aristotle's *Physics* and
+*Metaphysics*, Descartes' *Discourse on the Method*, the Stanford Encyclopedia of Philosophy, NASA's
+pages on the Wright brothers' 1901 wind tunnel tests, and Elon Musk's 2012 Wired and 2013 APS News
+interviews. Musk's battery and rocket figures are presented as his own reported anecdotes, not
+audited facts. Descartes' *Discourse on the Method* (1637, John Veitch's 1850 translation,
+Project Gutenberg #59, public domain) adds 35 idea cards with verified quotes. The subject
+`subjects/first-principles-thinking.json` reads the guide, then Descartes, *Think Like a Scientist*
+and Dewey's *How We Think*. Twelve cards reuse pictures Reborn already paid for, so they cost nothing.
+
 ## The pipeline
 
 Code lives in [pipeline/](pipeline/). Python 3.11+, standard library only.
