@@ -454,7 +454,7 @@
 
   // ---------- shape: the background forms an object (swarm, depth); a headline sits under it ----------
   R.scenes.shape = {
-    setup(node, { card, params }) {
+    setup(node, { card, params, captions = [] }) {
       const headline = params.headline === "title" ? card.title : params.headline || "";
       const sub = params.sub === "source" ? `From <i class="serif">${R.esc(card.sourceTitle)}</i> · ${R.esc(card.authors.join(", "))}` : R.esc(params.sub || "");
       node.innerHTML = `
@@ -462,14 +462,24 @@
           ${params.eyebrow ? `<div class="eyebrow">${R.esc(params.eyebrow)}</div>` : ""}
           ${headline ? `<div class="serif hl" style="font-size:${params.size || (headline.length > 50 ? 26 : 32)}px;line-height:1.18;font-weight:700">${R.words(headline)}</div>` : ""}
           ${sub ? `<div class="sub" style="font-size:15px;color:var(--muted)">${sub}</div>` : ""}
+          ${params.spoken ? `<div class="spoken" style="position:relative;width:440px;height:64px;margin-top:8px">${captions.map((c) =>
+            `<div class="phrase" style="position:absolute;inset:0;font-size:19px;line-height:1.35;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.85)">${R.words(c.text)}</div>`).join("")}</div>` : ""}
         </div>`;
-      return { eyebrow: node.querySelector(".eyebrow"), words: [...node.querySelectorAll(".hl .word")], sub: node.querySelector(".sub") };
+      const phrases = [...node.querySelectorAll(".spoken .phrase")].map((el, i) => ({ el, words: [...el.querySelectorAll(".word")], ...captions[i] }));
+      return { eyebrow: node.querySelector(".eyebrow"), words: [...node.querySelectorAll(".hl .word")], sub: node.querySelector(".sub"), phrases };
     },
     update(node, t, { params }, s) {
       const at = params.at ?? 1.2; // let the shape form first
       if (s.eyebrow) fadeIn(s.eyebrow, t, at - 0.4, at + 0.2);
       reveal(s.words, t, at, 0.06, 0.5, 12);
       if (s.sub) fadeIn(s.sub, t, at + 0.4 + s.words.length * 0.06, at + 1.0 + s.words.length * 0.06);
+      // Spoken words: one phrase at a time, each word rising in as it is said.
+      s.phrases.forEach((ph, i) => {
+        const next = s.phrases[i + 1];
+        const out = next ? next.start : ph.end + 1.2;
+        ph.el.style.opacity = (R.clamp((t - ph.start + 0.15) / 0.2) * R.clamp((out - t) / 0.2)).toFixed(3);
+        reveal(ph.words, t, ph.start, (ph.end - ph.start) / Math.max(1, ph.words.length), 0.35, 8);
+      });
     },
   };
 
