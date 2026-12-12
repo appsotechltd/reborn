@@ -284,35 +284,38 @@ Future<ShareShape?> _pickShareShape(
 }) => showModalBottomSheet<ShareShape>(
   context: context,
   showDragHandle: true,
+  isScrollControlled: true,
   builder: (context) => SafeArea(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ListTile(
-          key: const ValueKey('share-link'),
-          leading: const Icon(Icons.link_rounded),
-          title: Text(
-            withPicture ? 'Share the picture and link' : 'Share the link',
-          ),
-          subtitle: const Text('WhatsApp, Facebook, X, email and more'),
-          onTap: () => Navigator.pop(context, ShareShape.link),
-        ),
-        ListTile(
-          key: const ValueKey('share-video-tall'),
-          leading: const Icon(Icons.stay_current_portrait_rounded),
-          title: const Text('Tall video'),
-          subtitle: const Text('Status, Reels, Shorts, TikTok'),
-          onTap: () => Navigator.pop(context, ShareShape.tall),
-        ),
-        if (e.landscape != null)
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
           ListTile(
-            key: const ValueKey('share-video-wide'),
-            leading: const Icon(Icons.stay_current_landscape_rounded),
-            title: const Text('Wide video'),
-            subtitle: const Text('YouTube, Facebook, X, LinkedIn'),
-            onTap: () => Navigator.pop(context, ShareShape.wide),
+            key: const ValueKey('share-link'),
+            leading: const Icon(Icons.link_rounded),
+            title: Text(
+              withPicture ? 'Share the picture and link' : 'Share the link',
+            ),
+            subtitle: const Text('WhatsApp, Facebook, X, email and more'),
+            onTap: () => Navigator.pop(context, ShareShape.link),
           ),
-      ],
+          ListTile(
+            key: const ValueKey('share-video-tall'),
+            leading: const Icon(Icons.stay_current_portrait_rounded),
+            title: const Text('Tall video'),
+            subtitle: const Text('Status, Reels, Shorts, TikTok'),
+            onTap: () => Navigator.pop(context, ShareShape.tall),
+          ),
+          if (e.landscape != null)
+            ListTile(
+              key: const ValueKey('share-video-wide'),
+              leading: const Icon(Icons.stay_current_landscape_rounded),
+              title: const Text('Wide video'),
+              subtitle: const Text('YouTube, Facebook, X, LinkedIn'),
+              onTap: () => Navigator.pop(context, ShareShape.wide),
+            ),
+        ],
+      ),
     ),
   ),
 );

@@ -109,9 +109,13 @@ class SubjectProgressLine extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        Text(
-          '$done of $count done',
-          style: theme.textTheme.bodySmall?.copyWith(color: c.muted),
+        Flexible(
+          child: Text(
+            '$done of $count done',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: c.muted),
+          ),
         ),
       ],
     );
@@ -223,7 +227,14 @@ class SubjectsRow extends ConsumerWidget {
           ),
         ),
         SizedBox(
-          height: 92,
+          // Taller with large text, so the cards' lines aren't cut off.
+          height:
+              92 +
+              (MediaQuery.textScalerOf(context).scale(10) / 10 - 1).clamp(
+                    0,
+                    1,
+                  ) *
+                  220,
           child: LayoutBuilder(
             builder: (context, box) {
               // One subject takes the row; more scroll sideways.

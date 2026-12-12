@@ -7,6 +7,7 @@ import '../../api/models.dart';
 import '../../data/providers.dart';
 import '../../theme.dart';
 import '../listen/listen_controller.dart';
+import '../post/post_view.dart';
 import '../post/share.dart';
 import 'summary_controller.dart';
 
@@ -203,9 +204,13 @@ class SummaryProgressLine extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Text(
-          progress.finished ? 'Finished' : 'Part $done of $parts',
-          style: theme.textTheme.bodySmall?.copyWith(color: c.muted),
+        Flexible(
+          child: Text(
+            progress.finished ? 'Finished' : 'Part $done of $parts',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: c.muted),
+          ),
         ),
       ],
     );
@@ -320,24 +325,21 @@ class SwipeSummaryPage extends StatelessWidget {
       Expanded(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ...header,
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, c) => SingleChildScrollView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: c.maxHeight),
-                      child: Center(
-                        child: SummaryPostCard(summary: summary, large: true),
-                      ),
-                    ),
+          child: HeaderOrDrop(
+            header: header,
+            // Centred; on a short screen or with large text the whole card
+            // scales down to fit, so its buttons are never cut off.
+            child: LayoutBuilder(
+              builder: (context, c) => Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: c.maxWidth,
+                    child: SummaryPostCard(summary: summary, large: true),
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),

@@ -810,9 +810,13 @@ class _SwipeHint extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.keyboard_arrow_up, size: 18, color: color),
-            Text(
-              'Swipe up for the next idea',
-              style: theme.textTheme.bodySmall?.copyWith(color: color),
+            Flexible(
+              child: Text(
+                'Swipe up for the next idea',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(color: color),
+              ),
             ),
           ],
         ),

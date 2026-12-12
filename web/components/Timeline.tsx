@@ -226,6 +226,7 @@ export function Timeline({
 
   // Signed out, phones get the sign-up prompt in the first post's slide; today's idea and the streak
   // open from the header's streak chip there. Tablets have them above the grid, desktops beside the feed.
+  // On a short phone it steps aside when the first post would be cut off (see fitCover).
   const phoneLead = ready && !user ? <JoinPrompt className="md:hidden" /> : null;
   const tabletLead = (
     <div className="hidden md:block lg:hidden">

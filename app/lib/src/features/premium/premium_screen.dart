@@ -235,9 +235,11 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   color: scheme.primary,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  s.premium ? "You're Premium" : 'Reborn Premium',
-                  style: theme.textTheme.titleLarge,
+                Flexible(
+                  child: Text(
+                    s.premium ? "You're Premium" : 'Reborn Premium',
+                    style: theme.textTheme.titleLarge,
+                  ),
                 ),
               ],
             ),
@@ -289,7 +291,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
               children: [
                 Icon(Icons.schedule, size: 18),
                 SizedBox(width: 8),
-                Text('Premium in the app is coming soon'),
+                Flexible(child: Text('Premium in the app is coming soon')),
               ],
             ),
           ),

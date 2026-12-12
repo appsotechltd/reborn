@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,13 +70,7 @@ class PostView extends ConsumerWidget {
           if (disclaimer != null) _HealthNote(text: disclaimer),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 16, 0),
-            child: Row(
-              children: [
-                Expanded(child: _ReadTheIdea(card: card, onPressed: open)),
-                const SizedBox(width: 10),
-                _ListenPostButton(card: card),
-              ],
-            ),
+            child: _ReadAndListen(card: card, onRead: open),
           ),
           PostActionBar(post: p),
         ],
@@ -127,29 +122,21 @@ class SwipePostPage extends ConsumerWidget {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ...header,
-                Expanded(
-                  child: Card(
-                    margin: EdgeInsets.zero,
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                      side: BorderSide(
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? const Color(0x10F2E8D8)
-                            : Candlelight.of(context).line,
-                      ),
-                    ),
-                    child: _FitAtLeast(
-                      minHeight: 180,
-                      child: PostPreview(post: p),
-                    ),
+            child: HeaderOrDrop(
+              header: header,
+              child: Card(
+                margin: EdgeInsets.zero,
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                  side: BorderSide(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0x10F2E8D8)
+                        : Candlelight.of(context).line,
                   ),
                 ),
-              ],
+                child: _FitAtLeast(minHeight: 240, child: PostPreview(post: p)),
+              ),
             ),
           ),
         ),
@@ -255,6 +242,155 @@ class _ReadTheIdea extends StatelessWidget {
   );
 }
 
+/// "Read the idea" beside Listen. When the row is too narrow for both
+/// labels on one line (a small phone, large text), Listen becomes just its
+/// headphones icon; narrower still, the two stack.
+class _ReadAndListen extends StatelessWidget {
+  const _ReadAndListen({required this.card, required this.onRead});
+  final IdeaCard card;
+  final VoidCallback onRead;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      final style = Theme.of(context).textTheme.labelLarge;
+      final scaler = MediaQuery.textScalerOf(context);
+      double text(String s) {
+        final p = TextPainter(
+          text: TextSpan(text: s, style: style),
+          textDirection: TextDirection.ltr,
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        final w = p.width;
+        p.dispose();
+        return w;
+      }
+
+      // Button padding (24 a side), Listen's icon and its gap, the row gap.
+      final read = text('Read the idea') + 50;
+      final listen = text('Listen') + 50 + 27;
+      final button = _ReadTheIdea(card: card, onPressed: onRead);
+      if (c.maxWidth >= read + 10 + listen) {
+        return Row(
+          children: [
+            Expanded(child: button),
+            const SizedBox(width: 10),
+            _ListenPostButton(card: card),
+          ],
+        );
+      }
+      if (c.maxWidth >= read + 10 + 56) {
+        return Row(
+          children: [
+            Expanded(child: button),
+            const SizedBox(width: 10),
+            _ListenPostButton(card: card, iconOnly: true),
+          ],
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          button,
+          const SizedBox(height: 8),
+          _ListenPostButton(card: card),
+        ],
+      );
+    },
+  );
+}
+
+/// Lays out [header] above [child] (which takes the rest), leaving the
+/// header out when the space left under it would be less than [minChild]:
+/// on a short screen or with large text the post keeps the room.
+class HeaderOrDrop extends StatelessWidget {
+  const HeaderOrDrop({
+    super.key,
+    required this.header,
+    required this.child,
+    this.minChild = 360,
+  });
+
+  final List<Widget> header;
+  final Widget child;
+  final double minChild;
+
+  @override
+  Widget build(BuildContext context) {
+    if (header.isEmpty) return child;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final room = c.maxHeight - minChild;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: room > 0 ? room : 0),
+              child: _DropIfTaller(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: header,
+                ),
+              ),
+            ),
+            Expanded(child: child),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Its child at its natural height, or nothing at all (not laid out short,
+/// not painted, not read out) when that's taller than the room given.
+class _DropIfTaller extends SingleChildRenderObjectWidget {
+  const _DropIfTaller({required Widget super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderDropIfTaller();
+}
+
+class _RenderDropIfTaller extends RenderProxyBox {
+  bool _shown = true;
+
+  @override
+  void performLayout() {
+    final child = this.child;
+    if (child == null) {
+      size = constraints.smallest;
+      return;
+    }
+    child.layout(
+      BoxConstraints(
+        minWidth: constraints.minWidth,
+        maxWidth: constraints.maxWidth,
+      ),
+      parentUsesSize: true,
+    );
+    _shown = child.size.height <= constraints.maxHeight;
+    size = constraints.constrain(
+      Size(child.size.width, _shown ? child.size.height : 0),
+    );
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (_shown) super.paint(context, offset);
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      _shown && super.hitTestChildren(result, position: position);
+
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) {
+    if (_shown) super.visitChildrenForSemantics(visitor);
+  }
+}
+
 /// A post's health note, cut to two lines.
 class _HealthNote extends StatelessWidget {
   const _HealthNote({required this.text});
@@ -287,7 +423,8 @@ class _HealthNote extends StatelessWidget {
 }
 
 /// Gives [child] the height it's offered, but never less than [minHeight]
-/// (clipped at the bottom then), so a crowded first page can't overflow.
+/// (clipped at the top then, keeping the buttons at the bottom in view), so
+/// a crowded first page can't overflow.
 class _FitAtLeast extends StatelessWidget {
   const _FitAtLeast({required this.minHeight, required this.child});
   final double minHeight;
@@ -299,7 +436,7 @@ class _FitAtLeast extends StatelessWidget {
       if (c.maxHeight >= minHeight) return child;
       return ClipRect(
         child: OverflowBox(
-          alignment: Alignment.topCenter,
+          alignment: Alignment.bottomCenter,
           minHeight: minHeight,
           maxHeight: minHeight,
           child: child,
@@ -357,18 +494,7 @@ class PostPreview extends ConsumerWidget {
           if (disclaimer != null) _HealthNote(text: disclaimer),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 20, 18),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _ReadTheIdea(
-                    card: card,
-                    onPressed: () => _open(context),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                _ListenPostButton(card: card),
-              ],
-            ),
+            child: _ReadAndListen(card: card, onRead: () => _open(context)),
           ),
         ],
       );
@@ -387,90 +513,92 @@ class PostPreview extends ConsumerWidget {
             )
           : theme.textTheme.titleLarge,
     );
-    final buttons = Row(
-      children: [
-        Expanded(
-          child: FilledButton(
-            key: const ValueKey('read-more'),
-            onPressed: () => _open(context),
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 46)),
-            child: Text(
-              'Read the idea',
-              semanticsLabel: 'Read more: ${card.title}',
+    final buttons = _ReadAndListen(card: card, onRead: () => _open(context));
+
+    // The buttons are pinned under the rest, which is fitted into what's
+    // left: the cover (or video) gives way first, shrinking and then
+    // stepping aside, so on a short screen or with large text the title and
+    // "Read the idea" stay whole instead of being cut off at the bottom.
+    final Widget upper;
+    if (video == null) {
+      upper = _PreviewFit(
+        // A quarter of a tall screen at most.
+        mediaCap: (MediaQuery.sizeOf(context).height * 0.25).clamp(
+          110.0,
+          230.0,
+        ),
+        mediaMin: 96,
+        minFill: _minBodyHeight(context, theme),
+        media: PostCover(card: card, topic: topicName),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (reason != null) PostReasonLine(reason: reason),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: title,
             ),
+            AuthorByline(card: card),
+          ],
+        ),
+        fill: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+          child: _FittedBody(text: body, style: _bodyStyle(theme)),
+        ),
+      );
+    } else {
+      upper = _PreviewFit(
+        mediaMin: 80,
+        looseMedia: true,
+        lead: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (reason != null) PostReasonLine(reason: reason),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: CategoryTag(topicName),
+              ),
+            ),
+          ],
+        ),
+        media: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+          child: LayoutBuilder(
+            builder: (context, c) => explainer != null
+                ? ExplainerPlayer(
+                    explainer: explainer,
+                    title: card.title,
+                    autoplayId: card.id,
+                    maxHeight: c.maxHeight,
+                  )
+                : Center(
+                    child: IllustratedVideoPlayer(
+                      video: illustrated!,
+                      title: card.title,
+                      maxHeight: c.maxHeight,
+                    ),
+                  ),
           ),
         ),
-        const SizedBox(width: 10),
-        _ListenPostButton(card: card),
-      ],
-    );
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: title,
+            ),
+            AuthorByline(card: card),
+          ],
+        ),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (video == null)
-          SizedBox(
-            // A quarter of a tall screen; less on a short one.
-            height: (MediaQuery.sizeOf(context).height * 0.25).clamp(
-              110.0,
-              230.0,
-            ),
-            child: PostCover(card: card, topic: topicName),
-          ),
-        if (reason != null) PostReasonLine(reason: reason),
-        if (video != null) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: CategoryTag(topicName),
-            ),
-          ),
-          Flexible(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-              child: LayoutBuilder(
-                builder: (context, c) => explainer != null
-                    ? ExplainerPlayer(
-                        explainer: explainer,
-                        title: card.title,
-                        autoplayId: card.id,
-                        maxHeight: c.maxHeight,
-                      )
-                    : Center(
-                        child: IllustratedVideoPlayer(
-                          video: illustrated!,
-                          title: card.title,
-                          maxHeight: c.maxHeight,
-                        ),
-                      ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-            child: title,
-          ),
-          AuthorByline(card: card),
-        ] else ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-            child: title,
-          ),
-          AuthorByline(card: card),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-              child: _FittedBody(
-                text: body,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontSize: 16,
-                  height: 1.55,
-                ),
-              ),
-            ),
-          ),
-        ],
+        Expanded(child: upper),
         if (disclaimer != null) _HealthNote(text: disclaimer),
         // The full card always has more than the preview (the "Apply it"
         // step, any quote, the full credit), so a text post always offers
@@ -487,6 +615,126 @@ class PostPreview extends ConsumerWidget {
       ],
     );
   }
+
+  static TextStyle? _bodyStyle(ThemeData theme) =>
+      theme.textTheme.bodyLarge?.copyWith(fontSize: 16, height: 1.55);
+
+  /// Two lines of the body (and its top gap), so the cover gives way
+  /// before the idea's first lines do.
+  static double _minBodyHeight(BuildContext context, ThemeData theme) {
+    final style = _bodyStyle(theme);
+    final size = MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 16);
+    return 6 + 2 * size * (style?.height ?? 1.55);
+  }
+}
+
+/// Lays out a preview's upper part in the height it's given, top to bottom:
+/// [lead], [media], [content], then [fill] in what's left. [lead] and
+/// [content] keep their natural height; [media] takes up to [mediaCap] of
+/// the rest after leaving [minFill] for [fill], and is dropped when that's
+/// under [mediaMin]. With [looseMedia] it may be shorter (a video keeping
+/// its shape). Anything still too tall is clipped at the bottom, never
+/// pushing what's below the preview out of view.
+class _PreviewFit extends StatelessWidget {
+  const _PreviewFit({
+    this.lead,
+    required this.media,
+    required this.content,
+    this.fill,
+    this.mediaCap = double.infinity,
+    this.mediaMin = 0,
+    this.minFill = 0,
+    this.looseMedia = false,
+  });
+
+  final Widget? lead;
+  final Widget media;
+  final Widget content;
+  final Widget? fill;
+  final double mediaCap;
+  final double mediaMin;
+  final double minFill;
+  final bool looseMedia;
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    child: CustomMultiChildLayout(
+      delegate: _PreviewFitDelegate(
+        mediaCap: mediaCap,
+        mediaMin: mediaMin,
+        minFill: fill == null ? 0 : minFill,
+        looseMedia: looseMedia,
+      ),
+      children: [
+        if (lead != null) LayoutId(id: _Slot.lead, child: lead!),
+        LayoutId(
+          id: _Slot.media,
+          child: ClipRect(key: const ValueKey('preview-media'), child: media),
+        ),
+        LayoutId(id: _Slot.content, child: content),
+        if (fill != null) LayoutId(id: _Slot.fill, child: fill!),
+      ],
+    ),
+  );
+}
+
+enum _Slot { lead, media, content, fill }
+
+class _PreviewFitDelegate extends MultiChildLayoutDelegate {
+  _PreviewFitDelegate({
+    required this.mediaCap,
+    required this.mediaMin,
+    required this.minFill,
+    required this.looseMedia,
+  });
+
+  final double mediaCap;
+  final double mediaMin;
+  final double minFill;
+  final bool looseMedia;
+
+  @override
+  void performLayout(Size size) {
+    final w = size.width;
+    final natural = BoxConstraints(minWidth: w, maxWidth: w);
+    final lead = hasChild(_Slot.lead)
+        ? layoutChild(_Slot.lead, natural).height
+        : 0.0;
+    final content = layoutChild(_Slot.content, natural).height;
+    final room = size.height - lead - content - minFill;
+    var media = room < mediaCap ? room : mediaCap;
+    if (media < mediaMin || media <= 0) media = 0;
+    final mediaSize = layoutChild(
+      _Slot.media,
+      looseMedia && media > 0
+          ? BoxConstraints(minWidth: w, maxWidth: w, maxHeight: media)
+          : BoxConstraints.tightFor(width: w, height: media),
+    );
+    var y = 0.0;
+    if (hasChild(_Slot.lead)) {
+      positionChild(_Slot.lead, Offset.zero);
+      y += lead;
+    }
+    positionChild(_Slot.media, Offset(0, y));
+    y += mediaSize.height;
+    positionChild(_Slot.content, Offset(0, y));
+    y += content;
+    if (hasChild(_Slot.fill)) {
+      final left = size.height - y;
+      layoutChild(
+        _Slot.fill,
+        BoxConstraints.tightFor(width: w, height: left > 0 ? left : 0),
+      );
+      positionChild(_Slot.fill, Offset(0, y));
+    }
+  }
+
+  @override
+  bool shouldRelayout(_PreviewFitDelegate old) =>
+      old.mediaCap != mediaCap ||
+      old.mediaMin != mediaMin ||
+      old.minFill != minFill ||
+      old.looseMedia != looseMedia;
 }
 
 /// The body cut to the whole lines that fit the height it's given, ending
@@ -701,7 +949,10 @@ class PostActionBar extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
       child: LayoutBuilder(
         builder: (context, c) {
-          final narrow = c.maxWidth < (listen ? 400 : 360);
+          // Large text needs more room for the Gift label too.
+          final grow = MediaQuery.textScalerOf(context).scale(100) / 100;
+          final narrow =
+              c.maxWidth < (listen ? 400 : 360) + (grow - 1).clamp(0, 2) * 160;
           // The tablet grid's narrowest columns leave Save to the card page.
           final tight = c.maxWidth < 320;
           void gift() {
@@ -709,87 +960,115 @@ class PostActionBar extends ConsumerWidget {
             showGiftSheet(context, post);
           }
 
+          // The buttons on the left scale down a little rather than push
+          // past the edge when the counts are long or the text is large.
           return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _CountButton(
-                key: const ValueKey('post-favorite'),
-                label: 'Favourite',
-                toggled: post.favorited,
-                tooltip: post.favorited
-                    ? 'Remove from favourites'
-                    : 'Add to favourites',
-                icon: post.favorited
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
-                color: post.favorited ? Candlelight.of(context).react : null,
-                count: stats.favorites,
-                onPressed: () {
-                  if (!ensureSignedIn(context, ref)) return;
-                  _guard(context, () => store.toggleFavorite(post));
-                },
-              ),
-              _ReactButton(
-                post: post,
-                onReact: (r) {
-                  if (!ensureSignedIn(context, ref)) return;
-                  _guard(context, () => store.react(post, r));
-                },
-              ),
-              _CountButton(
-                key: const ValueKey('post-comments'),
-                label: 'Comments',
-                tooltip: 'Comments',
-                icon: Icons.chat_bubble_outline_rounded,
-                count: stats.comments,
-                onPressed: () => context.push(
-                  '/posts/${Uri.encodeComponent(post.id)}/comments',
-                  extra: post,
-                ),
-              ),
-              if (!post.isSummary && !tight)
-                IconButton(
-                  key: const ValueKey('post-save'),
-                  tooltip: 'Save to a collection',
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  onPressed: () => showStashPicker(context, ref, post.card),
-                  icon: const Icon(Icons.bookmark_border_rounded, size: 22),
-                ),
-              Builder(
-                builder: (context) => _CountButton(
-                  key: const ValueKey('post-share'),
-                  label: 'Share',
-                  tooltip: 'Share',
-                  icon: Icons.ios_share_rounded,
-                  count: stats.shares,
-                  onPressed: () => sharePost(context, ref, post),
-                ),
-              ),
-              if (listen) _ListenPostButton(card: post.card, compact: true),
-              const Spacer(),
-              // In a narrow column (the tablet grid) Gift is just its icon.
-              if (mine)
-                const SizedBox.shrink()
-              else if (narrow)
-                _CountButton(
-                  key: const ValueKey('post-gift'),
-                  label: 'Gift',
-                  tooltip: 'Gift',
-                  icon: Icons.volunteer_activism_outlined,
-                  count: stats.gifts,
-                  onPressed: gift,
-                )
-              else
-                TextButton.icon(
-                  key: const ValueKey('post-gift'),
-                  onPressed: gift,
-                  icon: const Icon(Icons.volunteer_activism_outlined, size: 20),
-                  label: Text(
-                    stats.gifts > 0
-                        ? 'Gift · ${compactCount(stats.gifts)}'
-                        : 'Gift',
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _CountButton(
+                        key: const ValueKey('post-favorite'),
+                        label: 'Favourite',
+                        toggled: post.favorited,
+                        tooltip: post.favorited
+                            ? 'Remove from favourites'
+                            : 'Add to favourites',
+                        icon: post.favorited
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        color: post.favorited
+                            ? Candlelight.of(context).react
+                            : null,
+                        count: stats.favorites,
+                        onPressed: () {
+                          if (!ensureSignedIn(context, ref)) return;
+                          _guard(context, () => store.toggleFavorite(post));
+                        },
+                      ),
+                      _ReactButton(
+                        post: post,
+                        onReact: (r) {
+                          if (!ensureSignedIn(context, ref)) return;
+                          _guard(context, () => store.react(post, r));
+                        },
+                      ),
+                      _CountButton(
+                        key: const ValueKey('post-comments'),
+                        label: 'Comments',
+                        tooltip: 'Comments',
+                        icon: Icons.chat_bubble_outline_rounded,
+                        count: stats.comments,
+                        onPressed: () => context.push(
+                          '/posts/${Uri.encodeComponent(post.id)}/comments',
+                          extra: post,
+                        ),
+                      ),
+                      if (!post.isSummary && !tight)
+                        IconButton(
+                          key: const ValueKey('post-save'),
+                          tooltip: 'Save to a collection',
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          onPressed: () =>
+                              showStashPicker(context, ref, post.card),
+                          icon: const Icon(
+                            Icons.bookmark_border_rounded,
+                            size: 22,
+                          ),
+                        ),
+                      Builder(
+                        builder: (context) => _CountButton(
+                          key: const ValueKey('post-share'),
+                          label: 'Share',
+                          tooltip: 'Share',
+                          icon: Icons.ios_share_rounded,
+                          count: stats.shares,
+                          onPressed: () => sharePost(context, ref, post),
+                        ),
+                      ),
+                      if (listen)
+                        _ListenPostButton(card: post.card, compact: true),
+                    ],
                   ),
                 ),
-              if (reportable) _PostMenu(post: post),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // In a narrow column (the tablet grid) Gift is just its icon.
+                  if (mine)
+                    const SizedBox.shrink()
+                  else if (narrow)
+                    _CountButton(
+                      key: const ValueKey('post-gift'),
+                      label: 'Gift',
+                      tooltip: 'Gift',
+                      icon: Icons.volunteer_activism_outlined,
+                      count: stats.gifts,
+                      onPressed: gift,
+                    )
+                  else
+                    TextButton.icon(
+                      key: const ValueKey('post-gift'),
+                      onPressed: gift,
+                      icon: const Icon(
+                        Icons.volunteer_activism_outlined,
+                        size: 20,
+                      ),
+                      label: Text(
+                        stats.gifts > 0
+                            ? 'Gift · ${compactCount(stats.gifts)}'
+                            : 'Gift',
+                      ),
+                    ),
+                  if (reportable) _PostMenu(post: post),
+                ],
+              ),
             ],
           );
         },
@@ -1016,9 +1295,17 @@ class _ReactionChip extends StatelessWidget {
 /// it's the card playing, pauses and resumes it. An outlined "Listen" pill,
 /// or just the icon when [compact].
 class _ListenPostButton extends ConsumerWidget {
-  const _ListenPostButton({required this.card, this.compact = false});
+  const _ListenPostButton({
+    required this.card,
+    this.compact = false,
+    this.iconOnly = false,
+  });
   final IdeaCard card;
   final bool compact;
+
+  /// An outlined square with just the icon, beside "Read the idea" in a
+  /// narrow row.
+  final bool iconOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1042,6 +1329,20 @@ class _ListenPostButton extends ConsumerWidget {
       size: compact ? 22 : 19,
     );
     final tooltip = playing ? 'Pause this idea' : 'Listen to this idea';
+    if (iconOnly) {
+      return Tooltip(
+        message: tooltip,
+        child: OutlinedButton(
+          key: const ValueKey('post-listen'),
+          onPressed: onPressed,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(56, 46),
+            padding: EdgeInsets.zero,
+          ),
+          child: Semantics(label: playing ? 'Pause' : 'Listen', child: icon),
+        ),
+      );
+    }
     if (compact) {
       return IconButton(
         key: const ValueKey('post-listen'),

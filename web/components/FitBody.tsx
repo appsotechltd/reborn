@@ -25,6 +25,37 @@ export function wholeLines(text: HTMLElement, room: number, line: number): { lin
   return { lines, fits: true };
 }
 
+/** Below this the cover is left out rather than shown as a sliver. */
+export const MIN_COVER = 72;
+
+/**
+ * Makes room in a phone feed post whose title, source and buttons don't fit under the full cover
+ * (a short screen, large text): the cover shrinks by what's missing, plus room for MIN_BODY_LINES of
+ * the body, and steps aside when that leaves less than MIN_COVER. So "Read the idea" and Listen are
+ * never cut off at the bottom of the card.
+ */
+export function fitCover(cover: HTMLElement, body: HTMLElement, line: number) {
+  const shell = cover.parentElement;
+  const button = shell?.querySelector<HTMLElement>("[data-read-more]")?.parentElement;
+  if (!shell || !button) return;
+  const pad = parseFloat(getComputedStyle(shell).paddingBottom) || 0;
+  const cut = button.getBoundingClientRect().bottom - (shell.getBoundingClientRect().bottom - pad);
+  const lines = Math.max(0, MIN_BODY_LINES * line - body.clientHeight);
+  const short = Math.max(0, cut) + (cut > -line ? lines : 0);
+  if (short <= 0.5) return;
+  const height = cover.getBoundingClientRect().height - short;
+  if (height >= MIN_COVER) {
+    cover.style.height = `${Math.floor(height)}px`;
+    return;
+  }
+  cover.style.display = "none";
+  // Still cut with no cover: the sign-up prompt above the first post steps aside too.
+  const prompt = shell.closest("li")?.querySelector<HTMLElement>("[data-join-prompt]");
+  if (prompt && button.getBoundingClientRect().bottom > shell.getBoundingClientRect().bottom - pad + 0.5) {
+    prompt.style.display = "none";
+  }
+}
+
 /**
  * The phone feed preview's body: takes the height it is given and shows the whole lines that fit,
  * the last one ending in "…" (as the app does), never scrolling and never showing part of a line:
@@ -51,9 +82,14 @@ export function FitBody({ className, children }: { className: string; children: 
       text.removeAttribute("data-empty");
       shrinkable().forEach((el) => el.removeAttribute("data-shrunk"));
       settled = -1;
+      const cover = card?.closest("[data-post-id]")?.querySelector<HTMLElement>("[data-post-cover]") ?? null;
+      cover?.style.removeProperty("height");
+      cover?.style.removeProperty("display");
+      cover?.closest("li")?.querySelector<HTMLElement>("[data-join-prompt]")?.style.removeProperty("display");
       if (!window.matchMedia?.(SNAP_QUERY).matches) return;
       const line = parseFloat(getComputedStyle(text).lineHeight);
       if (!line) return;
+      if (cover) fitCover(cover, box, line);
       let { lines, fits } = wholeLines(text, box.clientHeight, line);
       if (!fits && lines < MIN_BODY_LINES && shrinkable().length) {
         shrinkable().forEach((el) => el.setAttribute("data-shrunk", ""));
