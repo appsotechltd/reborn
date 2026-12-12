@@ -271,16 +271,19 @@ class ShareLinkButton extends ConsumerWidget {
   );
 }
 
-/// What to share of an idea with a video: its link (with its picture, when it
-/// has one), or the video itself in the shape that suits where it's going.
-enum ShareShape { link, tall, wide }
+/// What to share of an idea with a video or audio: its link (with its
+/// picture, when it has one), the video itself in the shape that suits where
+/// it's going, or the idea read aloud as a sound file.
+enum ShareShape { link, tall, wide, audio }
 
-/// Asks whether to share the link or the video (tall for Status, Reels,
-/// Shorts and TikTok; wide for YouTube, Facebook, X and LinkedIn).
+/// Asks whether to share the link, the video (tall for Status, Reels,
+/// Shorts and TikTok; wide for YouTube, Facebook, X and LinkedIn) or the
+/// audio (WhatsApp, Telegram, messages).
 Future<ShareShape?> _pickShareShape(
   BuildContext context,
-  Explainer e, {
+  Explainer? e, {
   required bool withPicture,
+  required bool withAudio,
 }) => showModalBottomSheet<ShareShape>(
   context: context,
   showDragHandle: true,
@@ -299,20 +302,29 @@ Future<ShareShape?> _pickShareShape(
             subtitle: const Text('WhatsApp, Facebook, X, email and more'),
             onTap: () => Navigator.pop(context, ShareShape.link),
           ),
-          ListTile(
-            key: const ValueKey('share-video-tall'),
-            leading: const Icon(Icons.stay_current_portrait_rounded),
-            title: const Text('Tall video'),
-            subtitle: const Text('Status, Reels, Shorts, TikTok'),
-            onTap: () => Navigator.pop(context, ShareShape.tall),
-          ),
-          if (e.landscape != null)
+          if (e != null)
+            ListTile(
+              key: const ValueKey('share-video-tall'),
+              leading: const Icon(Icons.stay_current_portrait_rounded),
+              title: const Text('Tall video'),
+              subtitle: const Text('Status, Reels, Shorts, TikTok'),
+              onTap: () => Navigator.pop(context, ShareShape.tall),
+            ),
+          if (e?.landscape != null)
             ListTile(
               key: const ValueKey('share-video-wide'),
               leading: const Icon(Icons.stay_current_landscape_rounded),
               title: const Text('Wide video'),
               subtitle: const Text('YouTube, Facebook, X, LinkedIn'),
               onTap: () => Navigator.pop(context, ShareShape.wide),
+            ),
+          if (withAudio)
+            ListTile(
+              key: const ValueKey('share-audio'),
+              leading: const Icon(Icons.graphic_eq_rounded),
+              title: const Text('Audio'),
+              subtitle: const Text('WhatsApp, Telegram, messages'),
+              onTap: () => Navigator.pop(context, ShareShape.audio),
             ),
         ],
       ),
@@ -334,7 +346,20 @@ Uri videoShareUrl(IdeaCard card, ShareShape shape, {bool web = kIsWeb}) {
   return Uri.parse(resolveMediaUrl(e.videoUrl));
 }
 
-/// Shares the card's video file in [shape], with its link as the text.
+/// The card read aloud: straight from the media store in the app, and through
+/// the API in the browser (library cards only there). Null when there's none.
+Uri? audioShareUrl(IdeaCard card, {bool web = kIsWeb}) {
+  final a = card.audio;
+  if (a == null || a.url.isEmpty) return null;
+  if (!web) return Uri.parse(resolveMediaUrl(a.url));
+  if (card.isMemberCard) return null;
+  return Uri.parse(
+    resolveMediaUrl('/v1/cards/${Uri.encodeComponent(card.id)}/audio'),
+  );
+}
+
+/// Shares the card's video file in [shape] (or its audio), with its link as
+/// the text.
 Future<String?> _shareVideo(
   BuildContext context,
   WidgetRef ref,
@@ -346,14 +371,18 @@ Future<String?> _shareVideo(
       ? box.localToGlobal(Offset.zero) & box.size
       : null;
   final messenger = ScaffoldMessenger.maybeOf(context);
-  messenger?.showSnackBar(const SnackBar(content: Text('Getting the video…')));
+  final audio = shape == ShareShape.audio;
+  final what = audio ? 'audio' : 'video';
+  messenger?.showSnackBar(SnackBar(content: Text('Getting the $what…')));
   try {
     final shared = await ref
         .read(sharerProvider)
         .shareFile(
-          url: videoShareUrl(card, shape),
-          fileName: 'reborn-${card.id}-${shape.name}.mp4',
-          mimeType: 'video/mp4',
+          url: audio ? audioShareUrl(card)! : videoShareUrl(card, shape),
+          fileName: audio
+              ? 'reborn-${card.id}.mp3'
+              : 'reborn-${card.id}-${shape.name}.mp4',
+          mimeType: audio ? 'audio/mpeg' : 'video/mp4',
           text: postShareText(card),
           origin: origin,
         );
@@ -362,7 +391,7 @@ Future<String?> _shareVideo(
   } catch (_) {
     messenger?.hideCurrentSnackBar();
     messenger?.showSnackBar(
-      const SnackBar(content: Text("Couldn't get the video. Try again.")),
+      SnackBar(content: Text("Couldn't get the $what. Try again.")),
     );
     return null;
   }
@@ -370,8 +399,9 @@ Future<String?> _shareVideo(
 
 /// Shares [post] through the native share sheet and counts the share
 /// (channel `native`). Falls back to copying the link (`copy_link`). An idea
-/// with a picture shares the picture with its link; one with a video first
-/// asks whether to share the link or the video, tall or wide.
+/// with a picture shares the picture with its link; one with a video or audio
+/// first asks whether to share the link, the video (tall or wide) or the
+/// audio.
 ///
 /// [countLocally] false skips the optimistic count, for views that show no
 /// stats (the [post] is then only a card).
@@ -383,12 +413,14 @@ Future<void> sharePost(
 }) async {
   final e = post.card.explainer;
   final picture = cardPicture(post.card);
-  // In the browser a video share needs the Web Share API.
-  if (e != null && (!kIsWeb || platformCanShare)) {
+  final withAudio = audioShareUrl(post.card) != null;
+  // In the browser a file share needs the Web Share API.
+  if ((e != null || withAudio) && (!kIsWeb || platformCanShare)) {
     final shape = await _pickShareShape(
       context,
       e,
       withPicture: picture != null,
+      withAudio: withAudio,
     );
     if (shape == null || !context.mounted) return;
     if (shape != ShareShape.link) {

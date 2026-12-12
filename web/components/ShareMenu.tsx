@@ -18,10 +18,11 @@ import { Modal } from "./Modal";
  * (9:16) for Status, Reels, Shorts and TikTok, wide (16:9) for YouTube, Facebook, X and LinkedIn.
  * Phones put the file in the share sheet; elsewhere it downloads. An idea with a picture (its
  * image post or card picture) puts the picture in the share sheet with the link ("More apps…").
- * Link shares already carry the page's own picture or video poster as their preview.
+ * Link shares already carry the page's own picture or video poster as their preview. An idea that
+ * has been read aloud also offers its narration as a sound file (WhatsApp, Telegram and the rest).
  */
 
-type Shape = "tall" | "wide" | "picture";
+type Shape = "tall" | "wide" | "picture" | "audio";
 export function ShareMenu({
   postId,
   path,
@@ -32,6 +33,7 @@ export function ShareMenu({
   onShared,
   video,
   picture,
+  audio,
 }: {
   /** The idea being shared; its share is counted. */
   postId?: string;
@@ -49,6 +51,8 @@ export function ShareMenu({
   video?: { cardId: string; explainer: Explainer } | null;
   /** The idea whose picture is offered as a file (an image post or card picture). */
   picture?: { cardId: string } | null;
+  /** The idea whose narration is offered as a sound file. */
+  audio?: { cardId: string } | null;
 }) {
   const { api } = useAuth();
   const site = useSiteUrl();
@@ -103,10 +107,12 @@ export function ShareMenu({
   // The API hands out the files: the media bucket sends no CORS headers.
   function fileUrl(shape: Shape) {
     if (shape === "picture") return `${browserApiUrl()}/v1/cards/${encodeURIComponent(picture!.cardId)}/picture`;
+    if (shape === "audio") return `${browserApiUrl()}/v1/cards/${encodeURIComponent(audio!.cardId)}/audio`;
     return `${browserApiUrl()}/v1/cards/${encodeURIComponent(video!.cardId)}/video?shape=${shape}`;
   }
 
   function fileName(shape: Shape, type = "") {
+    if (shape === "audio") return `reborn-${audio!.cardId}.mp3`;
     if (shape !== "picture") return `reborn-${video!.cardId}-${shape}.mp4`;
     const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : "jpg";
     return `reborn-${picture!.cardId}.${ext}`;
@@ -165,7 +171,7 @@ export function ShareMenu({
         const res = await fetch(href);
         if (!res.ok) throw new Error(String(res.status));
         const blob = await res.blob();
-        const type = shape === "picture" ? blob.type || "image/jpeg" : "video/mp4";
+        const type = shape === "picture" ? blob.type || "image/jpeg" : shape === "audio" ? "audio/mpeg" : "video/mp4";
         const file = new File([blob], fileName(shape, type), { type });
         if (navigator.canShare({ files: [file] })) return await shareFile(file, shape);
       } catch {
@@ -272,6 +278,24 @@ export function ShareMenu({
                 </li>
               ))}
             </ul>
+          </section>
+        ) : null}
+        {audio ? (
+          <section className="mt-5" aria-labelledby={`share-${key}-audio`}>
+            <h3 id={`share-${key}-audio`} className="text-sm font-semibold">
+              Share the audio
+            </h3>
+            <p className="hint mt-0.5">The idea read aloud, as a sound file with the link.</p>
+            <button
+              type="button"
+              className="btn btn-small mt-2 h-auto w-full flex-col gap-0 py-2 sm:w-1/2"
+              data-shape="audio"
+              disabled={fetching !== null}
+              onClick={() => (ready?.shape === "audio" ? shareFile(ready.file, "audio") : shareMedia("audio"))}
+            >
+              <span>{fetching === "audio" ? "Getting the audio…" : ready?.shape === "audio" ? "Share the audio" : "Audio"}</span>
+              <span className="text-xs font-normal text-muted">WhatsApp, Telegram, messages</span>
+            </button>
           </section>
         ) : null}
         <p role="status" className="sr-only">

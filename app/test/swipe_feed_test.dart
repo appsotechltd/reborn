@@ -17,6 +17,7 @@ Map<String, dynamic> post(
   Map<String, dynamic>? explainer,
   String? body,
   Map<String, dynamic>? postImage,
+  Map<String, dynamic>? audio,
 }) => postJson(
   cardJsonWith({
     'id': id,
@@ -25,6 +26,7 @@ Map<String, dynamic> post(
     'explainer': ?explainer,
     'body': ?body,
     'post_image': ?postImage,
+    'audio': ?audio,
   }),
   viewer: seen == null
       ? null
@@ -595,6 +597,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(sharer.shared.last, contains('/ideas/v1'));
     expect(sharer.files, hasLength(2));
+  });
+
+  testWidgets('sharing a voiced post offers its audio as a sound file', (
+    tester,
+  ) async {
+    final sharer = FakeSharer();
+    final server = FakeServer()
+      ..on(
+        'GET /v1/timeline',
+        (_) => page([
+          post('a1', audio: {'url': '/media/audio/a1.mp3', 'duration_s': 60}),
+        ]),
+      )
+      ..on('POST /v1/posts/a1/share', (_) => const Reply.empty());
+    await pumpApp(tester, server, size: phone, sharer: sharer);
+    await tester.tap(find.byKey(const ValueKey('post-share')).first);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('share-video-tall')), findsNothing);
+    expect(find.text('WhatsApp, Telegram, messages'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('share-audio')));
+    await tester.pumpAndSettle();
+    expect(sharer.files.single.path, '/media/audio/a1.mp3');
+    expect(sharer.fileNames.single, 'reborn-a1.mp3');
+    expect(server.called('POST /v1/posts/a1/share').single.body, {
+      'channel': 'native',
+    });
   });
 
   testWidgets('sharing a post with a picture puts the picture in the share '
