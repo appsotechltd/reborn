@@ -1,0 +1,54 @@
+name: Upload media to R2
+
+# Copies a batch of media files (card audio, pictures, videos) into the reborn-media bucket that
+# https://media.iamreborn.app serves. A cloud session renders the files, attaches them as a .tgz to
+# a GitHub release, then runs this by hand. Upload before merging the manifest that names them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag that holds the archive
+        required: true
+      asset:
+        description: Archive file name on that release (.tgz of the files, no folders)
+        required: true
+      prefix:
+        description: Folder in the bucket, such as audio or images/cards/v1
+        required: true
+        default: audio
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 3ef21b9c930e1dd6ce5711b728b97b79
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      ASSET: ${{ inputs.asset }}
+      PREFIX: ${{ inputs.prefix }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the archive
+        run: |
+          mkdir files
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --output media.tgz
+          tar -xzf media.tgz -C files
+      - name: Upload each file
+        working-directory: files
+        run: |
+          npm i -g wrangler@4 >/dev/null
+          n=0
+          for f in *; do
+            case "$f" in
+              *.mp3) type=audio/mpeg ;; *.mp4) type=video/mp4 ;; *.webp) type=image/webp ;;
+              *.png) type=image/png ;; *.jpg) type=image/jpeg ;; *.json) type=application/json ;;
+              *) type=application/octet-stream ;;
+            esac
+            wrangler r2 object put "reborn-media/${PREFIX%/}/$f" --file "$f" --content-type "$type" --remote >/dev/null
+            n=$((n+1))
+          done
+          echo "Uploaded $n files to ${PREFIX%/}/"
