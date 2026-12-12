@@ -225,6 +225,7 @@ class CardImage {
   const CardImage({
     required this.url,
     this.fullUrl,
+    this.stillUrl,
     this.type = '',
     this.caption = '',
     this.basis,
@@ -236,7 +237,17 @@ class CardImage {
   final String url;
   final String? fullUrl;
 
-  /// `illustration`, `3d`, `chart` or `photo` (a real space photo, credited).
+  /// Animated pictures (drawings) only: a still frame for readers who turn
+  /// animations off.
+  final String? stillUrl;
+
+  /// The picture to show: the still frame when animations are turned off.
+  String urlFor({required bool reduceMotion}) =>
+      reduceMotion && stillUrl != null && stillUrl!.isNotEmpty
+      ? stillUrl!
+      : url;
+
+  /// `drawing` (animated, drawn in code), `illustration`, `3d`, `chart` or `photo` (a real space photo, credited).
   final String type;
   final String caption;
 
@@ -252,6 +263,7 @@ class CardImage {
     '3d' => '3D',
     'chart' => 'Chart',
     'photo' => 'Photo',
+    'drawing' => 'Drawing',
     _ => 'Image',
   };
 
@@ -266,6 +278,7 @@ class CardImage {
   factory CardImage.fromJson(Map<String, dynamic> json) => CardImage(
     url: json['url'] as String? ?? '',
     fullUrl: json['full_url'] as String?,
+    stillUrl: json['still_url'] as String?,
     type: json['type'] as String? ?? '',
     caption: json['caption'] as String? ?? '',
     basis: json['basis'] as String?,
@@ -276,6 +289,7 @@ class CardImage {
   Map<String, dynamic> toJson() => {
     'url': url,
     if (fullUrl != null) 'full_url': fullUrl,
+    if (stillUrl != null) 'still_url': stillUrl,
     'type': type,
     'caption': caption,
     if (basis != null) 'basis': basis,

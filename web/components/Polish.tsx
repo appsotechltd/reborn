@@ -1,4 +1,4 @@
-import { mediaUrl } from "@/lib/config";
+import { CardImg } from "./CardPicture";
 import { coverColorsFor, firstSentence, personInitials, titleInitial } from "@/lib/polish";
 import type { Card } from "@/lib/types";
 
@@ -54,8 +54,7 @@ export function PostCover({ card, topic, className = "" }: { card: Card; topic: 
     >
       {image ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element -- media comes from R2, not next/image's optimiser */}
-          <img src={mediaUrl(image.url)} alt={image.caption} loading="lazy" decoding="async" className="size-full object-cover" />
+          <CardImg image={image} alt={image.caption} className="size-full object-cover" />
           <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-surface" />
         </>
       ) : (

@@ -13,7 +13,7 @@ type ExplainerEntry = {
   narrated: boolean;
   landscape?: { video: string; poster: string; width: number; height: number };
 };
-type ImageEntry = { file: string; full?: string; type: string; caption: string; basis?: string; source?: string; credit?: string };
+type ImageEntry = { file: string; full?: string; still?: string; type: string; caption: string; basis?: string; source?: string; credit?: string };
 type PostEntry = { file: string; width: number; height: number; alt: string };
 
 const M = manifest as unknown as {
@@ -60,6 +60,7 @@ export function imageFor(id: string) {
   if (!e) return undefined;
   const x: Record<string, unknown> = { url: mediaURL(e.file), type: e.type, caption: e.caption };
   if (e.full) x.full_url = mediaURL(e.full);
+  if (e.still) x.still_url = mediaURL(e.still);
   if (e.basis) x.basis = e.basis;
   if (e.source) x.source = e.source;
   if (e.credit) x.credit = e.credit;

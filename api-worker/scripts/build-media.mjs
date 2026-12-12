@@ -39,7 +39,7 @@ const im = read("content/images/manifest.json");
 for (const [id, e] of Object.entries(im?.cards ?? {})) {
   if (!e.file) continue;
   const x = { file: e.file, type: e.type ?? "", caption: e.caption ?? "" };
-  for (const k of ["full", "basis", "source", "credit"]) if (e[k]) x[k] = e[k];
+  for (const k of ["full", "still", "basis", "source", "credit"]) if (e[k]) x[k] = e[k];
   out.images[id] = x;
 }
 

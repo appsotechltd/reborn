@@ -125,7 +125,11 @@ class PostCover extends StatelessWidget {
             image: true,
             label: image.caption,
             child: Image.network(
-              resolveMediaUrl(image.url),
+              resolveMediaUrl(
+                image.urlFor(
+                  reduceMotion: MediaQuery.disableAnimationsOf(context),
+                ),
+              ),
               fit: BoxFit.cover,
               excludeFromSemantics: true,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),

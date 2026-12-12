@@ -365,7 +365,11 @@ class CardPicture extends StatelessWidget {
                 image: true,
                 label: image.caption,
                 child: Image.network(
-                  resolveMediaUrl(image.url),
+                  resolveMediaUrl(
+                    image.urlFor(
+                      reduceMotion: MediaQuery.disableAnimationsOf(context),
+                    ),
+                  ),
                   fit: BoxFit.cover,
                   excludeFromSemantics: true,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -500,4 +504,8 @@ String shareText(IdeaCard card) {
 /// a theory (their first tag).
 String? evidenceLabel(List<String> tags) => tags.isEmpty
     ? null
-    : const {'known': 'Known', 'unknown': 'Unknown', 'theory': 'Theory'}[tags.first];
+    : const {
+        'known': 'Known',
+        'unknown': 'Unknown',
+        'theory': 'Theory',
+      }[tags.first];
