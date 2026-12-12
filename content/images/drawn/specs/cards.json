@@ -30328,5 +30328,395 @@
 "scene": "ladder",
 "v": 1,
 "caption": "Choose to build towards a better future"
+},
+{
+"id": "discourse-on-method-descartes--01",
+"scene": "brain-sparks",
+"v": 0,
+"caption": "A good mind is not enough; you need a good method"
+},
+{
+"id": "discourse-on-method-descartes--02",
+"scene": "runner",
+"v": 0,
+"caption": "Slow and on the right road beats fast and lost"
+},
+{
+"id": "discourse-on-method-descartes--03",
+"scene": "gavel-scales",
+"v": 0,
+"caption": "We are poor judges of our own ideas"
+},
+{
+"id": "discourse-on-method-descartes--04",
+"scene": "graduation-cap",
+"v": 0,
+"caption": "Finishing school can show you how little you know"
+},
+{
+"id": "discourse-on-method-descartes--05",
+"scene": "lightbulb",
+"v": 0,
+"caption": "Beautiful ideas can stand on sand"
+},
+{
+"id": "discourse-on-method-descartes--06",
+"scene": "lightbulb",
+"v": 1,
+"caption": "Custom is not proof"
+},
+{
+"id": "discourse-on-method-descartes--07",
+"scene": "handshake",
+"v": 0,
+"caption": "Trust reasoning that has something at stake"
+},
+{
+"id": "discourse-on-method-descartes--08",
+"scene": "palette-brush",
+"v": 0,
+"caption": "One clear plan often beats a patched-up pile"
+},
+{
+"id": "discourse-on-method-descartes--09",
+"scene": "mirror-self",
+"v": 0,
+"caption": "Many of your beliefs were installed before you could reason"
+},
+{
+"id": "discourse-on-method-descartes--10",
+"scene": "brain-sparks",
+"v": 1,
+"caption": "Clear the site, then rebuild your beliefs"
+},
+{
+"id": "discourse-on-method-descartes--11",
+"scene": "lightbulb",
+"v": 0,
+"caption": "Rethink your own ideas before you overturn working systems"
+},
+{
+"id": "discourse-on-method-descartes--12",
+"scene": "brain-sparks",
+"v": 0,
+"caption": "Not everyone should start by doubting everything"
+},
+{
+"id": "discourse-on-method-descartes--13",
+"scene": "brain-sparks",
+"v": 1,
+"caption": "A majority vote does not make something true"
+},
+{
+"id": "discourse-on-method-descartes--15",
+"scene": "lightbulb",
+"v": 1,
+"caption": "A few rules kept always beat many rules kept sometimes"
+},
+{
+"id": "discourse-on-method-descartes--16",
+"scene": "lightbulb",
+"v": 0,
+"caption": "Rule one: accept only what you clearly know"
+},
+{
+"id": "discourse-on-method-descartes--17",
+"scene": "puzzle-pieces",
+"v": 0,
+"caption": "Rule two: break a hard problem into parts"
+},
+{
+"id": "discourse-on-method-descartes--18",
+"scene": "maze",
+"v": 0,
+"caption": "Rule three: start simple and climb step by step"
+},
+{
+"id": "discourse-on-method-descartes--19",
+"scene": "compass",
+"v": 0,
+"caption": "Rule four: check that nothing is missing"
+},
+{
+"id": "discourse-on-method-descartes--20",
+"scene": "puzzle-pieces",
+"v": 1,
+"caption": "Each truth you find becomes a tool for the next"
+},
+{
+"id": "discourse-on-method-descartes--21",
+"scene": "maze",
+"v": 1,
+"caption": "Have somewhere to live while you rebuild"
+},
+{
+"id": "discourse-on-method-descartes--22",
+"scene": "bridge",
+"v": 0,
+"caption": "Watch what people do, not only what they say"
+},
+{
+"id": "discourse-on-method-descartes--24",
+"scene": "maze",
+"v": 0,
+"caption": "Change your desires before you try to change the world"
+},
+{
+"id": "discourse-on-method-descartes--25",
+"scene": "brain-sparks",
+"v": 0,
+"caption": "Doubt to find bedrock, not just to doubt"
+},
+{
+"id": "discourse-on-method-descartes--27",
+"scene": "palette-brush",
+"v": 1,
+"caption": "Find one thing you cannot doubt, and build from there"
+},
+{
+"id": "discourse-on-method-descartes--28",
+"scene": "lamp-book",
+"v": 0,
+"caption": "Let reason, not first impressions, have the last word"
+},
+{
+"id": "discourse-on-method-descartes--30",
+"scene": "palette-brush",
+"v": 0,
+"caption": "When several theories fit, design a test that tells them apart"
+},
+{
+"id": "discourse-on-method-descartes--31",
+"scene": "pencil-paper",
+"v": 0,
+"caption": "Arguing to win is not the same as searching for truth"
+},
+{
+"id": "discourse-on-method-descartes--32",
+"scene": "two-talk",
+"v": 0,
+"caption": "You own what you work out for yourself"
+},
+{
+"id": "discourse-on-method-descartes--33",
+"scene": "lamp-book",
+"v": 1,
+"caption": "Begin where others left off"
+},
+{
+"id": "discourse-on-method-descartes--34",
+"scene": "stairs-sunrise",
+"v": 0,
+"caption": "Knowing the method is not the same as having the skill"
+},
+{
+"id": "discourse-on-method-descartes--35",
+"scene": "lightbulb",
+"v": 1,
+"caption": "Invite objections and admit errors plainly"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--02",
+"scene": "brain-sparks",
+"v": 1,
+"caption": "Where the idea comes from"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--03",
+"scene": "maze",
+"v": 1,
+"caption": "Reasoning by analogy, and why it is usually fine"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--05",
+"scene": "clock-face",
+"v": 0,
+"caption": "The battery story"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--06",
+"scene": "puzzle-pieces",
+"v": 0,
+"caption": "The rocket story"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--07",
+"scene": "lightbulb",
+"v": 0,
+"caption": "The most useful question: is this really true?"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--08",
+"scene": "handshake",
+"v": 1,
+"caption": "Facts, opinions and conventions"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--09",
+"scene": "mirror-self",
+"v": 1,
+"caption": "The first principles mindset"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--10",
+"scene": "dumbbell",
+"v": 0,
+"caption": "Level 1 check: spot it in the wild"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--11",
+"scene": "puzzle-pieces",
+"v": 1,
+"caption": "Level 2: The three-step method"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--12",
+"scene": "puzzle-pieces",
+"v": 0,
+"caption": "Step 1a: Define the real goal"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--13",
+"scene": "scroll-quill",
+"v": 0,
+"caption": "Step 1b: Dig out hidden assumptions"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--14",
+"scene": "runner",
+"v": 1,
+"caption": "Step 2a: Ask 'why?' five times"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--15",
+"scene": "lamp-book",
+"v": 0,
+"caption": "Step 2b: Socratic questions for testing claims"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--16",
+"scene": "megaphone",
+"v": 0,
+"caption": "Step 2c: Break the thing into its parts"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--18",
+"scene": "handshake",
+"v": 0,
+"caption": "Step 3a: Rebuild from the ground up"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--19",
+"scene": "checkbox-notebook",
+"v": 0,
+"caption": "Step 3b: Compare the rebuild with the usual way"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--20",
+"scene": "dumbbell",
+"v": 1,
+"caption": "Level 2 check: run the full method once"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--21",
+"scene": "runner",
+"v": 0,
+"caption": "Level 3: Using it on real life"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--22",
+"scene": "checklist-focus",
+"v": 0,
+"caption": "Money: rebuild your budget from zero"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--23",
+"scene": "giving-hands",
+"v": 0,
+"caption": "Career: what does the job actually need?"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--24",
+"scene": "dominoes",
+"v": 0,
+"caption": "Health: back to basics, safely"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--25",
+"scene": "lock-key",
+"v": 0,
+"caption": "Business: start from the customer's problem"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--26",
+"scene": "bars-up",
+"v": 0,
+"caption": "Products: the cost floor"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--28",
+"scene": "target",
+"v": 0,
+"caption": "Quick estimates from first principles"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--30",
+"scene": "books-stack",
+"v": 0,
+"caption": "Level 3 check: three real rebuilds"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--32",
+"scene": "compass",
+"v": 1,
+"caption": "Trap 1: fake bedrock"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--33",
+"scene": "letter-envelope",
+"v": 0,
+"caption": "Trap 2: tearing down fences you don't understand"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--34",
+"scene": "bridge",
+"v": 1,
+"caption": "Trap 3: using it everywhere"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--35",
+"scene": "two-candles",
+"v": 0,
+"caption": "Trap 4: falling in love with your rebuild"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--36",
+"scene": "campfire",
+"v": 0,
+"caption": "Advanced tool: inversion"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--37",
+"scene": "maze",
+"v": 0,
+"caption": "Advanced tool: test every constraint"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--38",
+"scene": "brain-sparks",
+"v": 0,
+"caption": "Advanced tool: think one step further"
+},
+{
+"id": "guide-first-principles-thinking-zero-to-pro--40",
+"scene": "seed-to-tree",
+"v": 0,
+"caption": "Getting fast: make it a habit"
+},
+{
+"id": "guide-speak-fluently--12",
+"scene": "checkbox-notebook",
+"v": 1,
+"caption": "Speak clearly with six simple habits"
 }
 ]
