@@ -1,6 +1,6 @@
 {
  "card_id": "guide-speak-fluently--12",
- "about": "Photo look: six habits for speaking clearly, one shot per habit, with an animated headline per habit (Moses asked for animated text, 2026-12-12).",
+ "about": "Photo look: six habits for speaking clearly, one shot per habit, with an animated headline per habit and the spoken words animating in below it (Moses asked for animated headline and narration text, 2026-12-12).",
  "theme": "photo",
  "score": true,
  "voice": "eric",
@@ -13,9 +13,10 @@
     },
     "eyebrow": "Six habits",
     "headline": "Speak clearly",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Want to sound clearer when you speak? You don't need a perfect voice. Just six small habits."
   },
@@ -27,9 +28,10 @@
     },
     "eyebrow": "Habit 1",
     "headline": "Pause at the end of each sentence",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "One. Stop at the end of each sentence. A short pause lets your point land, and gives you a breath."
   },
@@ -49,9 +51,10 @@
     ],
     "eyebrow": "Habit 2",
     "headline": "Slower than feels normal",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Two. Go slower than feels normal. Nerves speed you up, and what feels slow to you sounds calm to everyone else."
   },
@@ -71,9 +74,10 @@
     ],
     "eyebrow": "Habit 3",
     "headline": "Record yourself. Listen back.",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Three. Record yourself and listen back. You'll hear the rushing and the fillers you never notice live."
   },
@@ -86,9 +90,10 @@
     "zoom": "out",
     "eyebrow": "Habit 4",
     "headline": "Feel an um coming? Pause instead.",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Four. When you feel an um coming, close your mouth, and let silence fill the gap. A pause sounds thoughtful. An um sounds unsure.",
    "min_seconds": 8
@@ -101,9 +106,10 @@
     },
     "eyebrow": "Habit 5",
     "headline": "Practise out loud, not in your head",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Five. Practise out loud, not in your head. Your mouth needs the rehearsal too."
   },
@@ -123,9 +129,10 @@
     ],
     "eyebrow": "Habit 6",
     "headline": "Talk for one minute about what you love",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Six. Pick something you love, and talk about it for one minute. Passion keeps the words flowing, so you feel what clear speaking is like.",
    "min_seconds": 8
@@ -139,9 +146,10 @@
     "lift": true,
     "eyebrow": "Try it today",
     "headline": "One minute. Record. Listen back.",
-    "top": 720,
+    "top": 640,
     "opacity": 0.8,
-    "topWide": 570
+    "topWide": 490,
+    "spoken": true
    },
    "narration": "Try it today. Set a one minute timer, talk about something you love, record it, and listen back once. Then pick one habit to improve on the next take.",
    "min_seconds": 9

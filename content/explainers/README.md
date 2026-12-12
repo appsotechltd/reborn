@@ -58,7 +58,7 @@ A scene lasts as long as its line takes to say (or `min_seconds`). Scenes crossf
 | Type | Shows | Params |
 |---|---|---|
 | `title` | Topic, card title, source | `eyebrow` |
-| `shape` | A photo or particle shot with an optional headline that animates in word by word | `image`, `beats`, `eyebrow`, `headline`, `sub`, `top` (`topWide` in the landscape cut), `opacity` |
+| `shape` | A photo or particle shot with an optional headline that animates in word by word | `image`, `beats`, `eyebrow`, `headline`, `sub`, `spoken` (true: the narration animates in phrase by phrase under the headline), `top` (`topWide` in the landscape cut), `opacity` |
 | `statement` | Kinetic lines of text | `lines`, `emphasis` (indexes), `strike` (index), `strikeAt`, `kicker`, `size` |
 | `quote` | The card's quote (or `text`), word by word | `text`, `by` |
 | `apply` | The card's "Apply it" | `text` |

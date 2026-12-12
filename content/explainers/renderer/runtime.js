@@ -33,7 +33,8 @@
       node.className = "scene";
       node.style.opacity = "0";
       host.appendChild(node);
-      const ctx = { card, params: s.params || {}, duration: s.duration, index: i };
+      const ctx = { card, params: s.params || {}, duration: s.duration, index: i,
+        captions: (s.captions || []).map((c) => ({ start: c.start - s.start, end: c.end - s.start, text: c.text })) };
       const state = impl.setup(node, ctx) || {};
       return { s, node, impl, ctx, state };
     });
