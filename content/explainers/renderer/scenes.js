@@ -456,16 +456,17 @@
   R.scenes.shape = {
     setup(node, { card, params, captions = [] }) {
       const headline = params.headline === "title" ? card.title : params.headline || "";
+      const see = params.opacity != null ? `filter:opacity(${Number(params.opacity)});` : "";
       const sub = params.sub === "source" ? `From <i class="serif">${R.esc(card.sourceTitle)}</i> · ${R.esc(card.authors.join(", "))}` : R.esc(params.sub || "");
       node.innerHTML = `
-        <div class="center" style="top:${(document.body.dataset.orient === "landscape" && params.topWide) || params.top || 560}px;gap:10px${params.opacity != null ? `;opacity:${Number(params.opacity)}` : ""}">
-          ${params.eyebrow ? `<div class="eyebrow">${R.esc(params.eyebrow)}</div>` : ""}
-          ${headline ? `<div class="serif hl" style="font-size:${params.size || (headline.length > 50 ? 26 : 32)}px;line-height:1.18;font-weight:700">${R.words(headline)}</div>` : ""}
-          ${sub ? `<div class="sub" style="font-size:15px;color:var(--muted)">${sub}</div>` : ""}
+        <div class="center" style="top:${(document.body.dataset.orient === "landscape" && params.topWide) || params.top || 560}px;gap:10px">
+          ${params.eyebrow ? `<div class="eyebrow" style="${see}">${R.esc(params.eyebrow)}</div>` : ""}
+          ${headline ? `<div class="serif hl" style="${see}font-size:${params.size || (headline.length > 50 ? 26 : 32)}px;line-height:1.18;font-weight:700">${R.words(headline)}</div>` : ""}
+          ${sub ? `<div class="sub" style="${see}font-size:15px;color:var(--muted)">${sub}</div>` : ""}
           ${params.spoken ? `<div class="spoken" style="position:relative;width:440px;height:64px;margin-top:8px">${captions.map((c) =>
-            `<div class="phrase" style="position:absolute;inset:0;font-size:19px;line-height:1.35;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.85)">${R.words(c.text)}</div>`).join("")}</div>` : ""}
+            `<div class="phrase" style="position:absolute;inset:0;font-size:19px;line-height:1.35;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8)">${R.esc(c.text)}</div>`).join("")}</div>` : ""}
         </div>`;
-      const phrases = [...node.querySelectorAll(".spoken .phrase")].map((el, i) => ({ el, words: [...el.querySelectorAll(".word")], ...captions[i] }));
+      const phrases = [...node.querySelectorAll(".spoken .phrase")].map((el, i) => ({ el, ...captions[i] }));
       return { eyebrow: node.querySelector(".eyebrow"), words: [...node.querySelectorAll(".hl .word")], sub: node.querySelector(".sub"), phrases };
     },
     update(node, t, { params }, s) {
@@ -473,12 +474,13 @@
       if (s.eyebrow) fadeIn(s.eyebrow, t, at - 0.4, at + 0.2);
       reveal(s.words, t, at, 0.06, 0.5, 12);
       if (s.sub) fadeIn(s.sub, t, at + 0.4 + s.words.length * 0.06, at + 1.0 + s.words.length * 0.06);
-      // Spoken words: one phrase at a time, each word rising in as it is said.
+      // Spoken words: one whole phrase at a time, shown as it is said, solid so it reads easily.
       s.phrases.forEach((ph, i) => {
         const next = s.phrases[i + 1];
         const out = next ? next.start : ph.end + 1.2;
-        ph.el.style.opacity = (R.clamp((t - ph.start + 0.15) / 0.2) * R.clamp((out - t) / 0.2)).toFixed(3);
-        reveal(ph.words, t, ph.start, (ph.end - ph.start) / Math.max(1, ph.words.length), 0.35, 8);
+        const inP = R.easeOut(R.seg(t, ph.start - 0.15, ph.start + 0.25)); // the whole phrase glides in
+        ph.el.style.opacity = (inP * R.clamp((out - t) / 0.15)).toFixed(3);
+        ph.el.style.transform = `translateY(${((1 - inP) * 10).toFixed(2)}px)`;
       });
     },
   };

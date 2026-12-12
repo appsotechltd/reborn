@@ -13,7 +13,8 @@
      "credit": "NASA, ESA, CSA, and STScI (CC BY 4.0)",
      "fx": 0.5
     },
-    "headline": "Big theories"
+    "headline": "Big theories",
+    "topWide": 470
    },
    "narration": "Where the evidence runs out, theories begin. Some of today's wildest ideas may be tomorrow's facts. Most will not."
   },
@@ -89,5 +90,6 @@
    "type": "end",
    "min_seconds": 4
   }
- ]
+ ],
+ "words": true
 }

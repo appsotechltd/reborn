@@ -12,7 +12,8 @@
      "key": "images/space/heic0406a.jpg",
      "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team (CC BY 4.0)"
     },
-    "headline": "Galaxies and black holes"
+    "headline": "Galaxies and black holes",
+    "topWide": 470
    },
    "narration": "In two thousand three, Hubble stared at a patch of sky that looked empty. It found about ten thousand galaxies."
   },
@@ -56,7 +57,8 @@
      "credit": "EHT Collaboration (CC BY 4.0)",
      "fx": 0.5
     },
-    "headline": "The first picture of a black hole"
+    "headline": "The first picture of a black hole",
+    "topWide": 470
    },
    "narration": "At the heart of most big galaxies lies a black hole. In twenty nineteen we saw one for the first time. It weighs six and a half billion Suns."
   },
@@ -98,5 +100,6 @@
    "type": "end",
    "min_seconds": 4
   }
- ]
+ ],
+ "words": true
 }

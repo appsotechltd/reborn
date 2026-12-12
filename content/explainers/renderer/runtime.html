@@ -81,6 +81,10 @@
     transform: translate(291px, -8px) scale(0.7); }
   body[data-orient="landscape"] #header { left: 32px; right: 32px; top: 20px; }
   body[data-orient="landscape"] #health { left: 50%; right: auto; top: 18px; transform: translateX(-50%); white-space: nowrap; }
+  #words { position: absolute; left: 50px; width: 440px; top: 800px; height: 70px; pointer-events: none; }
+  #words .phrase { position: absolute; inset: 0; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 500; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.8); }
+  body[data-orient="landscape"] #words { top: 650px; }
+  body:not([data-theme]) #words .phrase { color: var(--ink); text-shadow: 0 0 12px rgba(255,255,255,.9); }
   body[data-orient="landscape"] #footer { left: 32px; right: 32px; bottom: 16px; }
 
   /* scene helpers */

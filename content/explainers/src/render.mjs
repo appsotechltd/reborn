@@ -12,8 +12,8 @@
 //   ... --image-provider openai|ideogram|imagen   force one image provider (default: picked per image)
 //   ... --regenerate-images                       pay for new images instead of reusing the saved ones
 //
-// A script can set "voice" too; --voice wins. Videos have no captions (they hide the picture),
-// on screen or as a caption track. Each render writes the .mp4 and a .jpg poster; upload both with
+// A script can set "voice" too; --voice wins. No caption track; `"words": true` in a script animates the
+// spoken words in, phrase by phrase, low in the frame (Moses chose this for every video, 2026-12-12). Each render writes the .mp4 and a .jpg poster; upload both with
 // `reborn media-upload content/explainers/out explainers`.
 // Env: CHROMIUM_PATH points at a Chromium binary if Playwright's own is not installed.
 import { readFile, writeFile, mkdir, rm, rename } from "node:fs/promises";
@@ -94,7 +94,7 @@ async function renderCard(browser, cardId, opt) {
   const script = JSON.parse(await readFile(path.join(SCRIPTS, `${cardId}.json`), "utf8"));
   const card = await loadCard(script.card_id || cardId);
   const entry = await renderScenes(browser, card, script.scenes, { ...opt, voice: opt.voice ?? script.voice, label: cardId, base: path.join(OUT, opt.landscape ? `${card.id}-wide` : card.id), fps: script.fps, theme: opt.theme || script.theme,
-    captionMax: script.captionMax, score: script.score });
+    captionMax: script.captionMax, score: script.score, words: script.words });
   return entry && { ...entry, script: `scripts/${cardId}.json` };
 }
 
@@ -107,7 +107,7 @@ export async function renderScenes(browser, card, scenes, opt) {
   const provider = opt.provider !== undefined ? opt.provider : narrator(opt.voice);
   const audio = await narrate(provider, card.id, scenes.map((s) => s.narration || ""));
   await resolveImages(scenes, { provider: opt.imageProvider, providerName: opt.imageProviderName, regenerate: opt.regenerateImages });
-  const timeline = { ...buildTimeline({ card, scenes, audio, fps: opt.fps || 30, captionMax: opt.captionMax, landscape: opt.landscape }), theme: opt.theme || null };
+  const timeline = { ...buildTimeline({ card, scenes, audio, fps: opt.fps || 30, captionMax: opt.captionMax, landscape: opt.landscape }), theme: opt.theme || null, words: Boolean(opt.words) };
   const [outW, outH] = opt.landscape ? [1280, 720] : [720, 1280];
 
   const page = await browser.newPage({ viewport: { width: timeline.width, height: timeline.height }, deviceScaleFactor: timeline.scale });
@@ -187,7 +187,7 @@ async function renderSample(file, opt) {
   try {
     await renderScenes(browser, card, script.scenes, { ...opt, voice: opt.voice ?? script.voice, label: path.basename(file, ".json"),
       base: path.join(OUT, "samples", path.basename(file, ".json")), fps: script.fps, theme: opt.theme || script.theme,
-      captionMax: script.captionMax, score: script.score });
+      captionMax: script.captionMax, score: script.score, words: script.words });
   } finally {
     await browser.close();
   }
