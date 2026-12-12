@@ -24,6 +24,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SPEED = 1.0
 VOICES = json.loads((HERE / "voices.json").read_text())
+# Optional per-voice pace in voices.json "speed" (Moses wanted Heart smoother, 0.9, 2026-12-12).
+
+
+def speed_for(voice):
+    return float(VOICES.get("speed", {}).get(voice, SPEED))
 # Mirrors content/explainers/src/voices.mjs (Moses's approved Kokoro voices).
 APPROVED = {"af_heart", "af_bella", "bf_emma", "am_michael", "bm_george", "af_sarah", "af_alloy",
             "af_nova", "am_adam", "am_echo", "am_eric", "am_liam"}
@@ -74,7 +79,7 @@ def voice_for(source_id):
 
 
 def digest(voice, parts):
-    h = hashlib.sha256(f"{voice}@{SPEED}\n".encode())
+    h = hashlib.sha256(f"{voice}@{speed_for(voice)}\n".encode())
     h.update("\n\n".join(parts).encode())
     return h.hexdigest()[:16]
 
@@ -95,7 +100,7 @@ def render(job):
         _kokoro = Kokoro(str(kdir / "kokoro-v1.0.onnx"), str(kdir / "voices-v1.0.bin"))
     audio, rate = [], 24000
     for p in parts:
-        samples, rate = _kokoro.create(p, voice=voice, speed=SPEED, lang="en-gb" if voice.startswith("b") else "en-us")
+        samples, rate = _kokoro.create(p, voice=voice, speed=speed_for(voice), lang="en-gb" if voice.startswith("b") else "en-us")
         audio += [samples, np.zeros(int(rate * PAUSE_S), dtype=samples.dtype)]
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "a.wav"

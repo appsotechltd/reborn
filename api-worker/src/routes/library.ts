@@ -11,7 +11,7 @@ import { search } from "../store/search";
 import { circles } from "../store/circles";
 import { getPublicStash, publicStashes } from "../store/learning";
 import { profileByHandle } from "../store/social";
-import { explainerFor, imageFor, postImageFor } from "../media";
+import { audioFor, explainerFor, imageFor, postImageFor } from "../media";
 import { TOPICS } from "../content";
 
 export const SUMMARY_EVERY = 6;
@@ -96,6 +96,13 @@ export function libraryRoutes(app: Hono<AppEnv>, authed: any) {
       src = e.landscape.video_url;
     } else throw bad("shape must be tall or wide");
     return proxyMedia(src, "video/mp4", `reborn-${id}-${shape}.mp4`);
+  });
+
+  app.get("/v1/cards/:id/audio", async (c) => {
+    const id = c.req.param("id");
+    const a = audioFor(id);
+    if (!a) throw new ApiError(404, "not_found", "this card has no audio");
+    return proxyMedia(a.url, "audio/mpeg", `reborn-${id}.mp3`);
   });
 
   app.get("/v1/cards/:id/picture", async (c) => {
