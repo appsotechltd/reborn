@@ -12,7 +12,8 @@
      "key": "images/space/PIA16873.jpg",
      "credit": "ESA and the Planck Collaboration (CC BY-SA 3.0 IGO)"
     },
-    "headline": "The story of everything"
+    "headline": "The story of everything",
+    "topWide": 470
    },
    "narration": "Thirteen point eight billion years ago, everything we can see was packed into a hot, dense state. Then space itself began to stretch."
   },
@@ -78,7 +79,8 @@
      "key": "images/space/GSFC_20171208_Archive_e000496.jpg",
      "credit": "NASA"
     },
-    "headline": "We arrived in the last seconds."
+    "headline": "We arrived in the last seconds.",
+    "topWide": 470
    },
    "narration": "Squeeze all of cosmic history into one year, and all of recorded human history fits in the last few seconds before midnight."
   },
@@ -112,5 +114,6 @@
    "type": "end",
    "min_seconds": 4
   }
- ]
+ ],
+ "words": true
 }

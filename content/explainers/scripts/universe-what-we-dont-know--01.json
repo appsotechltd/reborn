@@ -13,7 +13,8 @@
      "credit": "ESA and the Planck Collaboration (CC BY-SA 3.0 IGO)"
     },
     "headline": "What we still don't know",
-    "eyebrow": "Known"
+    "eyebrow": "Known",
+    "topWide": 470
    },
    "narration": "We know the universe is about thirteen point eight billion years old, to within about one percent."
   },
@@ -24,7 +25,8 @@
      "key": "images/space/heic1214a.jpg",
      "credit": "NASA, ESA, G. Illingworth, D. Magee, and P. Oesch (University of California, Santa Cruz), R. Bouwens (Leiden University), and the HUDF09 Team (CC BY 4.0)"
     },
-    "headline": "Only 5% is ordinary matter."
+    "headline": "Only 5% is ordinary matter.",
+    "topWide": 470
    },
    "narration": "Yet everything we have ever seen, every star, planet and person, makes up only about five percent of it."
   },
@@ -89,5 +91,6 @@
    "type": "end",
    "min_seconds": 4
   }
- ]
+ ],
+ "words": true
 }

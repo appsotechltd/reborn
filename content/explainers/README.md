@@ -14,8 +14,8 @@ Two kinds:
 Every video credits its source on screen the whole time, ends on a card with the full credit
 and licence, and health cards keep "General information, not medical advice" on screen plus
 the full disclaimer at the end. Illustrations are drawn from scratch: no book covers or
-copyrighted imagery. Videos have no captions, on screen or as a caption track, because they
-hide the picture. Each render writes the video and a `.jpg` poster (the title frame); upload both
+copyrighted imagery. Videos have no caption track. With `"words": true` in a script (all videos since 2026-12-12), the
+spoken words appear low in the frame one whole phrase at a time, gliding in and then holding still. Each render writes the video and a `.jpg` poster (the title frame); upload both
 to the media bucket with `reborn media-upload content/explainers/out explainers`.
 
 ## Setup
