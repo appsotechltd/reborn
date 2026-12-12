@@ -332,27 +332,28 @@ Future<ShareShape?> _pickShareShape(
   ),
 );
 
-/// The card's video in [shape]: straight from the media store in the app, and
-/// through the API in the browser (the media bucket sends no CORS headers).
+/// The card's video in [shape], through the API, which hands out the copy that
+/// ends on the Reborn closing frame (and works in the browser, where the media
+/// bucket sends no CORS headers). A member's card shares its own file.
 Uri videoShareUrl(IdeaCard card, ShareShape shape, {bool web = kIsWeb}) {
-  if (web) {
-    return Uri.parse(
-      resolveMediaUrl(
-        '/v1/cards/${Uri.encodeComponent(card.id)}/video?shape=${shape.name}',
-      ),
-    );
+  if (card.isMemberCard) {
+    final e = card.explainer!.cut(wide: shape == ShareShape.wide);
+    return Uri.parse(resolveMediaUrl(e.videoUrl));
   }
-  final e = card.explainer!.cut(wide: shape == ShareShape.wide);
-  return Uri.parse(resolveMediaUrl(e.videoUrl));
+  return Uri.parse(
+    resolveMediaUrl(
+      '/v1/cards/${Uri.encodeComponent(card.id)}/video?shape=${shape.name}',
+    ),
+  );
 }
 
-/// The card read aloud: straight from the media store in the app, and through
-/// the API in the browser (library cards only there). Null when there's none.
+/// The card read aloud, through the API, which ends it with a short spoken
+/// "Find more on Reborn" line. A member's card shares its own file in the app
+/// (none in the browser). Null when there's none.
 Uri? audioShareUrl(IdeaCard card, {bool web = kIsWeb}) {
   final a = card.audio;
   if (a == null || a.url.isEmpty) return null;
-  if (!web) return Uri.parse(resolveMediaUrl(a.url));
-  if (card.isMemberCard) return null;
+  if (card.isMemberCard) return web ? null : Uri.parse(resolveMediaUrl(a.url));
   return Uri.parse(
     resolveMediaUrl('/v1/cards/${Uri.encodeComponent(card.id)}/audio'),
   );

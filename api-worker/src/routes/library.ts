@@ -11,7 +11,7 @@ import { search } from "../store/search";
 import { circles } from "../store/circles";
 import { getPublicStash, publicStashes } from "../store/learning";
 import { profileByHandle } from "../store/social";
-import { audioFor, explainerFor, imageFor, postImageFor } from "../media";
+import { audioFor, explainerFor, imageFor, mediaURL, postImageFor } from "../media";
 import { TOPICS } from "../content";
 
 export const SUMMARY_EVERY = 6;
@@ -37,8 +37,32 @@ function parseTimelineCursor(cur: string | undefined): [Date, number] {
   return [new Date(parseInt(m[1], 10) * 1000), parseInt(m[2], 10)];
 }
 
-async function proxyMedia(src: string, contentType: string, fileName: string) {
-  const res = await fetch(src);
+/** The share copy of a media file (`<name>-share.mp4`, which ends on the Reborn closing frame), if there is one. */
+const shareCopy = (src: string) => src.replace(/\.mp4$/, "-share.mp4");
+
+/**
+ * Hides a LAME/ffmpeg "Info"/"Xing" header in the first frame of [mp3], so players count the
+ * frames that follow (an appended outro) instead of trusting the header's frame count.
+ */
+export function unlockMp3Length(mp3: Uint8Array) {
+  let off = 0;
+  if (mp3[0] === 0x49 && mp3[1] === 0x44 && mp3[2] === 0x33) {
+    off = 10 + ((mp3[6] << 21) | (mp3[7] << 14) | (mp3[8] << 7) | mp3[9]);
+  }
+  const end = Math.min(mp3.length - 4, off + 200);
+  for (let i = off; i < end; i++) {
+    const tag = String.fromCharCode(mp3[i], mp3[i + 1], mp3[i + 2], mp3[i + 3]);
+    if (tag === "Info" || tag === "Xing") {
+      mp3.fill(0, i, i + 4);
+      break;
+    }
+  }
+  return mp3;
+}
+
+async function proxyMedia(src: string, contentType: string, fileName: string, fallback?: string) {
+  let res = await fetch(src);
+  if (!res.ok && fallback) res = await fetch(fallback);
   if (!res.ok) throw new ApiError(502, "upstream", `the media store answered ${res.status}`);
   const h = new Headers({
     "Content-Type": contentType,
@@ -95,14 +119,25 @@ export function libraryRoutes(app: Hono<AppEnv>, authed: any) {
       if (!e.landscape) throw new ApiError(404, "not_found", "this video has no wide cut yet");
       src = e.landscape.video_url;
     } else throw bad("shape must be tall or wide");
-    return proxyMedia(src, "video/mp4", `reborn-${id}-${shape}.mp4`);
+    // The share copy ends on the Reborn closing frame; older videos may not have one yet.
+    return proxyMedia(shareCopy(src), "video/mp4", `reborn-${id}-${shape}.mp4`, src);
   });
 
   app.get("/v1/cards/:id/audio", async (c) => {
     const id = c.req.param("id");
     const a = audioFor(id);
     if (!a) throw new ApiError(404, "not_found", "this card has no audio");
-    return proxyMedia(a.url, "audio/mpeg", `reborn-${id}.mp3`);
+    // The narration, then a short line in the same voice: "Find more ideas like this on Reborn, at iamreborn.app."
+    const [main, outro] = await Promise.all([fetch(a.url), fetch(mediaURL(`audio/outro/${a.voice}.mp3`))]);
+    if (!main.ok) throw new ApiError(502, "upstream", `the media store answered ${main.status}`);
+    const head = { "Content-Type": "audio/mpeg", "Content-Disposition": `attachment; filename="reborn-${id}.mp3"`, "Cache-Control": "public, max-age=86400" };
+    if (!outro.ok) return new Response(main.body, { headers: head });
+    const body = new Uint8Array(await main.arrayBuffer());
+    const tail = new Uint8Array(await outro.arrayBuffer());
+    const out = new Uint8Array(body.length + tail.length);
+    out.set(unlockMp3Length(body));
+    out.set(tail, body.length);
+    return new Response(out, { headers: { ...head, "Content-Length": String(out.length) } });
   });
 
   app.get("/v1/cards/:id/picture", async (c) => {
