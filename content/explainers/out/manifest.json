@@ -239,6 +239,23 @@
         "height": 720
       }
     },
+    "guide-first-principles-thinking-zero-to-pro--01": {
+      "video": "guide-first-principles-thinking-zero-to-pro--01.mp4",
+      "poster": "guide-first-principles-thinking-zero-to-pro--01.jpg",
+      "duration_s": 128.7,
+      "width": 720,
+      "height": 1280,
+      "narrated": true,
+      "voice": "kokoro-82m/af_heart@0.9",
+      "kind": "animated",
+      "script": "scripts/guide-first-principles-thinking-zero-to-pro--01.json",
+      "landscape": {
+        "video": "guide-first-principles-thinking-zero-to-pro--01-wide.mp4",
+        "poster": "guide-first-principles-thinking-zero-to-pro--01-wide.jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
     "guide-speak-fluently--12": {
       "video": "guide-speak-fluently--12-v3.mp4",
       "poster": "guide-speak-fluently--12-v3.jpg",
