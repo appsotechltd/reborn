@@ -35,7 +35,8 @@ jobs:
           node-version: 22
       - name: Copy each file
         run: |
-          npm i -g wrangler@4 >/dev/null
+          npm i --prefix "$RUNNER_TEMP/wr" wrangler@4 >/dev/null
+          wrangler="$RUNNER_TEMP/wr/node_modules/.bin/wrangler"
           prefix="${PREFIX%/}"
           mkdir files && cd files
           n=0
@@ -47,7 +48,7 @@ jobs:
               *) type=application/octet-stream ;;
             esac
             curl -fsSL --retry 3 -o "$f" "${SOURCE%/}/$prefix/$f"
-            wrangler r2 object put "reborn-media/$prefix/$f" --file "$f" --content-type "$type" --remote >/dev/null
+            "$wrangler" r2 object put "reborn-media/$prefix/$f" --file "$f" --content-type "$type" --remote >/dev/null
             n=$((n+1))
           done
           echo "Copied $n files to $prefix/"
