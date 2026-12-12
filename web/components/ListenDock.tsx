@@ -1,11 +1,11 @@
 "use client";
 
+import { CardImg } from "./CardPicture";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { topicName } from "@/lib/content";
 import { useListen } from "@/lib/listen";
 import { formatTime, SLEEP_MINUTES, sourceLine, SPEEDS, type ListenPlayer, type ListenState } from "@/lib/listen-player";
-import { mediaUrl } from "@/lib/config";
 import { coverColorsFor } from "@/lib/polish";
 import type { Card } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -334,8 +334,7 @@ function ListenThumb({ card }: { card: Card }) {
       style={{ background: `linear-gradient(135deg, ${top}, ${bottom})` }}
     >
       {card.image ? (
-        // eslint-disable-next-line @next/next/no-img-element -- media comes from R2, not next/image's optimiser
-        <img src={mediaUrl(card.image.url)} alt="" className="size-full object-cover" />
+        <CardImg image={card.image} alt="" lazy={false} className="size-full object-cover" />
       ) : (
         <Icon name="headphones" className="size-5" />
       )}
@@ -358,8 +357,7 @@ function ListenArtwork({ card }: { card: Card }) {
       style={{ background: `linear-gradient(135deg, ${top}, ${bottom})` }}
     >
       {card.image ? (
-        // eslint-disable-next-line @next/next/no-img-element -- media comes from R2, not next/image's optimiser
-        <img src={mediaUrl(card.image.url)} alt="" className="size-full object-cover" />
+        <CardImg image={card.image} alt="" lazy={false} className="size-full object-cover" />
       ) : (
         <div className="flex size-full flex-col justify-between p-6 text-[#f3e4ca]">
           <Icon name="fire" className="size-9 text-[#f3b65a]" />

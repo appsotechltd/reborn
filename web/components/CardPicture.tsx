@@ -1,7 +1,24 @@
 import { mediaUrl } from "@/lib/config";
 import type { CardImage } from "@/lib/types";
 
-const TYPE_LABEL: Record<string, string> = { illustration: "Illustration", "3d": "3D", chart: "Chart", photo: "Photo" };
+const TYPE_LABEL: Record<string, string> = { illustration: "Illustration", "3d": "3D", chart: "Chart", photo: "Photo", drawing: "Drawing" };
+
+/**
+ * A card picture's <img>. Drawings are gently animated; readers who ask for reduced motion get the still frame instead.
+ */
+export function CardImg({ image, alt, className = "", lazy = true }: { image: CardImage; alt: string; className?: string; lazy?: boolean }) {
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element -- media comes from R2, not next/image's optimiser
+    <img src={mediaUrl(image.url)} alt={alt} loading={lazy ? "lazy" : undefined} decoding="async" className={className} />
+  );
+  if (!image.still_url) return img;
+  return (
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcSet={mediaUrl(image.still_url)} />
+      {img}
+    </picture>
+  );
+}
 
 /** True when a chart only pictures an idea rather than plotting measured figures. */
 export function isConceptChart(image: CardImage): boolean {
@@ -23,14 +40,7 @@ export function CardPicture({ image, className = "" }: { image: CardImage; class
   return (
     <figure className={`mb-6 ${className}`} data-testid="card-image">
       <div className="relative aspect-[3/2] overflow-hidden rounded-card bg-[#14110e]">
-        {/* eslint-disable-next-line @next/next/no-img-element -- media comes from R2, not next/image's optimiser */}
-        <img
-          src={mediaUrl(image.url)}
-          alt={image.caption}
-          loading="lazy"
-          decoding="async"
-          className="size-full object-cover"
-        />
+        <CardImg image={image} alt={image.caption} className="size-full object-cover" />
         <span
           aria-hidden="true"
           className="absolute left-2.5 top-2.5 rounded-full bg-[rgba(20,17,14,0.72)] px-2.5 py-0.5 text-xs font-semibold text-[#e9a23b]"

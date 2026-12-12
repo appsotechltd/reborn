@@ -77,7 +77,9 @@ export interface CardImage {
   /** Absolute, or a path relative to the API base URL (as explainer URLs are). */
   url: string;
   full_url?: string | null;
-  type: "illustration" | "3d" | "chart" | string;
+  /** Animated pictures (drawings): a still frame, shown instead when the reader asks for reduced motion. */
+  still_url?: string | null;
+  type: "illustration" | "3d" | "chart" | "drawing" | string;
   caption: string;
   /** Charts only: "data" when drawn from real figures, "illustration" when it shows a concept. */
   basis?: string | null;

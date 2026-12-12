@@ -3,7 +3,8 @@
 // which media.iamreborn.app serves. Run after build:media; needs wrangler's Cloudflare login.
 // DRY_RUN=1 only lists what is missing.
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +20,7 @@ for (const e of Object.values(media.explainers)) {
   for (const k of [e.video, e.poster, e.landscape?.video, e.landscape?.poster]) if (k) keys.add(k);
 }
 for (const a of Object.values(media.audio)) keys.add(a[0]);
-for (const e of Object.values(media.images)) for (const k of [e.file, e.full]) if (k) keys.add(k);
+for (const e of Object.values(media.images)) for (const k of [e.file, e.full, e.still]) if (k) keys.add(k);
 for (const e of Object.values(media.posts)) keys.add(e.file);
 
 const types = { mp4: "video/mp4", jpg: "image/jpeg", png: "image/png", webp: "image/webp", mp3: "audio/mpeg" };
@@ -48,21 +49,28 @@ if (process.env.DRY_RUN) { for (const k of missing) console.log(`missing ${k}`);
 const dir = mkdtempSync(join(tmpdir(), "media-"));
 let copied = 0;
 const failed = [];
-for (const key of missing) {
-  const r = await fetch(`${staging}/${key}`);
-  if (!r.ok) { failed.push(`${key} (not in staging: ${r.status})`); continue; }
-  const file = join(dir, "f");
-  writeFileSync(file, Buffer.from(await r.arrayBuffer()));
-  const ext = key.split(".").pop().toLowerCase();
-  try {
-    execFileSync("npx", ["wrangler", "r2", "object", "put", `${bucket}/${key}`, "--remote", "--file", file,
-      ...(types[ext] ? ["--content-type", types[ext]] : [])], { stdio: ["ignore", "ignore", "inherit"] });
-    copied++;
-    console.log(`copied ${key}`);
-  } catch {
-    failed.push(`${key} (upload failed)`);
+// Several uploads at once: a new batch of card pictures is thousands of files.
+const run = promisify(execFile);
+let next = 0;
+async function copyOne(slot) {
+  while (next < missing.length) {
+    const key = missing[next++];
+    const r = await fetch(`${staging}/${key}`).catch(() => null);
+    if (!r?.ok) { failed.push(`${key} (not in staging: ${r?.status ?? "error"})`); continue; }
+    const file = join(dir, `f${slot}`);
+    writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+    const ext = key.split(".").pop().toLowerCase();
+    try {
+      await run("npx", ["wrangler", "r2", "object", "put", `${bucket}/${key}`, "--remote", "--file", file,
+        ...(types[ext] ? ["--content-type", types[ext]] : [])]);
+      copied++;
+      if (copied % 100 === 0 || missing.length < 200) console.log(`copied ${key} (${copied}/${missing.length})`);
+    } catch {
+      failed.push(`${key} (upload failed)`);
+    }
   }
 }
+await Promise.all(Array.from({ length: Number(process.env.COPY_JOBS || 8) }, (_, i) => copyOne(i)));
 rmSync(dir, { recursive: true, force: true });
 console.log(`media: copied ${copied}, failed ${failed.length}`);
 for (const f of failed) console.warn(`  ${f}`);
