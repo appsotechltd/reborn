@@ -1,14 +1,13 @@
-import 'dart:io';
-
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 
+import '../../api/api_client.dart';
 import 'listen_audio.dart';
 
-/// The app icon, shown as the lock-screen artwork.
-const kListenArtworkAsset = 'assets/audio/artwork.png';
+/// The Reborn mark, shown as the notification and lock-screen artwork for a
+/// card with no picture. Served by the website so it can change without an
+/// app release; the system downloads it once and keeps it.
+final Uri kListenArtworkUri = Uri.parse('$webBaseUrl/listen-artwork.png');
 
 /// Listen mode's lock-screen, notification and headphone controls, on
 /// audio_service. Start it once with [AudioServiceListenSession.start].
@@ -18,7 +17,6 @@ class AudioServiceListenSession extends BaseAudioHandler
   AudioServiceListenSession._();
 
   ListenMediaControls? _controls;
-  Uri? _artUri;
 
   /// Starts the background service. Returns null when it can't start (e.g.
   /// an unsupported platform): Listen mode then plays in the app only.
@@ -29,8 +27,10 @@ class AudioServiceListenSession extends BaseAudioHandler
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'com.appsotech.reborn.listen',
           androidNotificationChannelName: 'Listen mode',
-          // White R + flame: Android shows status-bar icons as a silhouette.
-          androidNotificationIcon: 'drawable/ic_stat_reborn',
+          // Stays on the launcher icon so this file can ship in a Shorebird
+          // patch to 1.0.0+2, which has no drawable/ic_stat_reborn. Switch to
+          // 'drawable/ic_stat_reborn' (white R + flame) in the next full release.
+          androidNotificationIcon: 'mipmap/ic_launcher',
           androidNotificationOngoing: true,
           // Hand Listen mode to the 10 s back button on headphones and the
           // lock screen's seek buttons.
@@ -39,30 +39,10 @@ class AudioServiceListenSession extends BaseAudioHandler
         ),
         // Never hold up the app's start for it.
       ).timeout(const Duration(seconds: 5));
-      await session._loadArtwork();
       return session;
     } catch (e) {
       debugPrint('Listen mode: no media session ($e)');
       return null;
-    }
-  }
-
-  /// Copies the artwork out of the bundle so the system can show it.
-  Future<void> _loadArtwork() async {
-    try {
-      if (kIsWeb) {
-        _artUri = Uri.base.resolve('assets/$kListenArtworkAsset');
-        return;
-      }
-      final bytes = await rootBundle.load(kListenArtworkAsset);
-      final dir = await getApplicationSupportDirectory();
-      final file = File('${dir.path}/listen_artwork.png');
-      if (!await file.exists()) {
-        await file.writeAsBytes(bytes.buffer.asUint8List(), flush: true);
-      }
-      _artUri = file.uri;
-    } catch (_) {
-      // No artwork.
     }
   }
 
@@ -75,6 +55,7 @@ class AudioServiceListenSession extends BaseAudioHandler
     required String title,
     required String subtitle,
     Duration? duration,
+    Uri? artUri,
   }) {
     mediaItem.add(
       MediaItem(
@@ -83,7 +64,7 @@ class AudioServiceListenSession extends BaseAudioHandler
         artist: subtitle,
         album: 'Reborn',
         duration: duration,
-        artUri: _artUri,
+        artUri: artUri ?? kListenArtworkUri,
       ),
     );
   }

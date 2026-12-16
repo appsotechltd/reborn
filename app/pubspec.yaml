@@ -79,10 +79,10 @@ flutter:
     - assets/fonts/Fraunces-OFL.txt
     - assets/fonts/Figtree-OFL.txt
     # Listen mode: the chime between cards, the optional background music
-    # (a CC0 Chopin recording) and the lock-screen artwork.
+    # (a CC0 Chopin recording). The lock-screen artwork comes from the
+    # website (web/public/listen-artwork.png).
     - assets/audio/chime.mp3
     - assets/audio/listen-music.mp3
-    - assets/audio/artwork.png
     # Shorebird code push: the app id (see android/PLAY_RELEASE.md).
     - shorebird.yaml
 
