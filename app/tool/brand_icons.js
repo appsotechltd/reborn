@@ -47,6 +47,8 @@ job(`${APP}/web/icons/Icon-192.png`, 192, 192, mark(1), UMBER, '22%');
 job(`${APP}/web/icons/Icon-512.png`, 512, 512, mark(1), UMBER, '22%');
 job(`${APP}/web/icons/Icon-maskable-192.png`, 192, 192, mark(0.85), UMBER);
 job(`${APP}/web/icons/Icon-maskable-512.png`, 512, 512, mark(0.85), UMBER);
+// Listen mode's notification / lock-screen artwork for cards with no picture (app and website).
+job(`${WEB}/public/listen-artwork.png`, 512, 512, mark(1), UMBER);
 job(`${WEB}/app/apple-icon.png`, 180, 180, mark(1.05), UMBER);
 // Web favicon as SVG: rounded umber tile, mark without glow so it stays crisp at 16px.
 fs.writeFileSync(`${WEB}/app/icon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="224" fill="${UMBER}"/><g transform="translate(512 512) scale(1.3) translate(-512 -488)">${noGlow.replace(/\s*\n\s*/g, '')}</g></svg>\n`);

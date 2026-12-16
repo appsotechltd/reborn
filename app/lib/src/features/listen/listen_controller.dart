@@ -534,6 +534,7 @@ class ListenController extends Notifier<ListenState> {
       title: card.title,
       subtitle: subtitleOf(card),
       duration: state.duration,
+      artUri: listenArtUri(card),
     );
     _prefetch();
     unawaited(_maybeLoadMore());
@@ -946,3 +947,17 @@ class ListenTarget {
 final listenProvider = NotifierProvider<ListenController, ListenState>(
   ListenController.new,
 );
+
+/// The card's picture for the media notification and lock screen: a still
+/// frame (animated drawings are webp, which the system can't animate), or
+/// null for a card with no picture (the session then shows the Reborn mark).
+Uri? listenArtUri(IdeaCard card) {
+  final image = card.image;
+  if (image == null) return null;
+  final src = [
+    image.stillUrl,
+    image.fullUrl,
+    image.url,
+  ].whereType<String>().firstWhere((u) => u.isNotEmpty, orElse: () => '');
+  return src.isEmpty ? null : Uri.tryParse(resolveMediaUrl(src));
+}

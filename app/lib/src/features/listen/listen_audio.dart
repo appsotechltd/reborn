@@ -56,12 +56,15 @@ abstract class ListenMediaSession {
   /// Wires the session's buttons to Listen mode.
   void bind(ListenMediaControls controls);
 
-  /// What's playing: the card title, "Source title · Author", and its length.
+  /// What's playing: the card title, "Source title · Author", its length,
+  /// and its picture for the notification and lock screen ([artUri]; the
+  /// Reborn mark when null).
   void setItem({
     required String id,
     required String title,
     required String subtitle,
     Duration? duration,
+    Uri? artUri,
   });
 
   void setPlayback({
@@ -106,6 +109,7 @@ class NoListenMediaSession implements ListenMediaSession {
     required String title,
     required String subtitle,
     Duration? duration,
+    Uri? artUri,
   }) {}
 
   @override
