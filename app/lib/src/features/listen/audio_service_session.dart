@@ -29,7 +29,8 @@ class AudioServiceListenSession extends BaseAudioHandler
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'com.appsotech.reborn.listen',
           androidNotificationChannelName: 'Listen mode',
-          androidNotificationIcon: 'mipmap/ic_launcher',
+          // White R + flame: Android shows status-bar icons as a silhouette.
+          androidNotificationIcon: 'drawable/ic_stat_reborn',
           androidNotificationOngoing: true,
           // Hand Listen mode to the 10 s back button on headphones and the
           // lock screen's seek buttons.
